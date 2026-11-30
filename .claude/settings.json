@@ -1,5 +1,8 @@
 {
-  "env": { "CLAUDE_CODE_SUBAGENT_MODEL": "sonnet" },
+  "env": {
+    "CLAUDE_CODE_SUBAGENT_MODEL": "claude-opus-5-5",
+    "CLAUDE_CODE_EFFORT_LEVEL": "medium"
+  },
   "autoCompactWindow": 200000,
   "hooks": {
     "Stop": [
@@ -13,5 +16,7 @@
         ]
       }
     ]
-  }
+  },
+  "model": "claude-opus-5-5",
+  "effortLevel": "medium"
 }
