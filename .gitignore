@@ -1,0 +1,3 @@
+# Worktrees de Claude: son repositorios aparte; el autoguardado no debe meterlos (encargo 495)
+.claude/worktrees/
+__pycache__/

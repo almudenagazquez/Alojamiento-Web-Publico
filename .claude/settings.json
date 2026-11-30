@@ -19,7 +19,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "P=python3; command -v python3 >/dev/null 2>&1 || P=python; \"$P\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/autoguardado.py\" || true",
+            "command": "P=python3; \"$P\" -c '' >/dev/null 2>&1 || P=python; \"$P\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/autoguardado.py\" || true",
             "timeout": 300
           }
         ]
@@ -30,7 +30,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "P=python3; command -v python3 >/dev/null 2>&1 || P=python; \"$P\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/guardado_periodico.py\" || true",
+            "command": "P=python3; \"$P\" -c '' >/dev/null 2>&1 || P=python; \"$P\" \"$CLAUDE_PROJECT_DIR/.claude/hooks/guardado_periodico.py\" || true",
             "timeout": 300
           }
         ]
