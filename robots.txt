@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /guia/
+Disallow: /regalos/pdf/
 
 Sitemap: https://almudenagazquez.com/sitemap.xml
