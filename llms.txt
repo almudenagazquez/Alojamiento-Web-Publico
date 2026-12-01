@@ -28,6 +28,7 @@ Estudios públicos sobre el efecto de la IA en el trabajo: Brynjolfsson, Li y Ra
 - Teléfono: 613 86 59 25
 
 ## Blog
+- [Herramientas de IA sueltas en la empresa: más de 12.500 €](https://almudenagazquez.com/blog/herramientas-de-ia-sueltas-en-la-empresa/): Cada persona usa su herramienta de IA y el resultado se copia a mano en el Excel. La cuenta de tener herramientas de IA sueltas en la empresa.
 - [Información que se pierde en la empresa: cuánto cuesta](https://almudenagazquez.com/blog/informacion-que-se-pierde-en-la-empresa/): La información que se pierde en la empresa te hace pagar dos veces el mismo trabajo. Una hora al día rehaciendo son más de 6.500 € al año.
 - [La IA tendrá que llevar una marca invisible: qué cambia en tu empresa](https://almudenagazquez.com/blog/marca-invisible-de-la-ia/): Desde el 2 de diciembre, lo que crea una IA lleva una marca invisible. Qué te toca hacer, más n8n 3 y la IA europea de Mistral.
 - [Cuánto dinero pierde una fábrica de 120 empleados en tareas a mano: un caso de ejemplo](https://almudenagazquez.com/blog/fabrica-120-empleados-dinero-perdido-tareas-a-mano/): Un caso de ejemplo: una fábrica de 120 empleados pierde 248 horas al mes en tareas a mano. Más de 81.700 € al año con el coste del INE.
