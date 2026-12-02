@@ -74,7 +74,12 @@ def guardar(repo):
                 "Norma de Almudena del 30/11/2026: nada trabajado espera a que el encargo avance (MANUAL.md 0.6).")
 
     # 2. Traer main y ver si hay algo que fusionar.
-    codigo, salida = git(repo, "fetch", "-q", "origin", "main", timeout=90)
+    # Reintenta si otro git (el disparador de usuario y el del repositorio corren a la vez) tiene el ref bloqueado.
+    for espera in (0, 3, 6):
+        time.sleep(espera)
+        codigo, salida = git(repo, "fetch", "-q", "origin", "main", timeout=90)
+        if not codigo or "lock" not in salida:
+            break
     if codigo:
         return problemas + [f"{nombre}: no se pudo traer main ({salida[-200:]})."]
     if git(repo, "rev-list", "--count", "origin/main..HEAD")[1] == "0":
