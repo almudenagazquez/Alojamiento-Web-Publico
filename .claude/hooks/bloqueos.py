@@ -34,7 +34,7 @@ PROTEGIDAS = {
     "ia para pymes",            # carpeta raíz de Drive sincronizada desde el PC
     "otros ordenadores",        # Drive en el portátil: G:\Otros ordenadores\Mi PC\…
     "mi unidad", "my drive",    # Drive montado (G:\Mi unidad)
-    "mi pc",                    # el PC principal visto desde Drive
+    "mi pc",                    # HP visto desde Drive
     "retirado",                 # lo retirado del disco externo
     "copias del repositorio",
     "fotos años",
