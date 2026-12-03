@@ -3,7 +3,7 @@
     "CLAUDE_CODE_SUBAGENT_MODEL": "claude-opus-5-5",
     "CLAUDE_CODE_EFFORT_LEVEL": "medium"
   },
-  "autoCompactWindow": 200000,
+  "autoCompactWindow": 400000,
   "hooks": {
     "Stop": [
       {
