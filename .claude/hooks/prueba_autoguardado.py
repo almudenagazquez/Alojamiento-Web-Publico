@@ -1,6 +1,7 @@
 """Prueba de autoguardado.py con repositorios de juguete (no toca nada real). Uso: python Automatizacion/hooks/prueba_autoguardado.py"""
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -16,9 +17,9 @@ def git(cwd, *args):
     return sh(cwd, "git", "-c", "user.name=t", "-c", "user.email=t@t", *args)
 
 
-def lanzar(proyecto):
+def lanzar(proyecto, script=SCRIPT):
     env = dict(os.environ, CLAUDE_PROJECT_DIR=proyecto)
-    r = subprocess.run([sys.executable, SCRIPT], input="{}", capture_output=True, text=True, env=env)
+    r = subprocess.run([sys.executable, script], input="{}", capture_output=True, text=True, env=env)
     return r.stdout.strip()
 
 
@@ -72,6 +73,24 @@ def main():
             fallos.append(f"4: no bloqueó el conflicto ({salida[:200]})")
         if os.path.exists(os.path.join(local, ".git", "MERGE_HEAD")):
             fallos.append("4: dejó la fusión a medias")
+    with tempfile.TemporaryDirectory() as base:
+        # 5. Chat sin carpeta de proyecto (la carpeta no es un repositorio): guarda el repositorio donde vive el script.
+        remoto, local = montar(base)
+        copia = shutil.copy(SCRIPT, local)
+        lanzar(base, copia)
+        if "autoguardado.py" not in sh(base, "git", "--git-dir", remoto, "ls-tree", "-r", "--name-only", "main"):
+            fallos.append("5: sin carpeta de proyecto no guardó nada")
+    with tempfile.TemporaryDirectory() as base:
+        # 6. Otro disparador sube el mismo commit a la vez: el push propio se rechaza, pero ya está en main y no avisa.
+        remoto, local = montar(base)
+        git(local, "checkout", "-q", "main")
+        gancho = os.path.join(local, ".git", "hooks", "pre-push")
+        open(gancho, "w", newline="\n").write("#!/bin/sh\ngit push -q --no-verify origin HEAD:main\n")
+        os.chmod(gancho, 0o755)
+        open(os.path.join(local, "e.md"), "w").write("a la vez\n")
+        salida = lanzar(local)
+        if salida or "e.md" not in sh(base, "git", "--git-dir", remoto, "ls-tree", "-r", "--name-only", "main"):
+            fallos.append(f"6: dos a la vez ({salida[:300]})")
     print("OK" if not fallos else "FALLOS:\n" + "\n".join(fallos))
     sys.exit(1 if fallos else 0)
 

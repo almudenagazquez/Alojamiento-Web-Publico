@@ -91,20 +91,27 @@ def guardar(repo):
         return problemas + [f"{nombre}: conflicto al fusionar main en «{rama}»; resuélvelo y sube a main ({salida[-300:]})."]
 
     # 3. Subir la rama y fusionarla en main.
+    fallos = []
     if rama != "main":
         ok, salida = subir(repo, "-u", "origin", rama)
         if not ok:
-            problemas.append(f"{nombre}: no se pudo subir la rama «{rama}» ({salida[-200:]}).")
+            fallos.append(f"{nombre}: no se pudo subir la rama «{rama}» ({salida[-200:]}).")
     ok, salida = subir(repo, "origin", "HEAD:main")
     if not ok:
-        problemas.append(f"{nombre}: la rama «{rama}» no se pudo fusionar en main ({salida[-300:]}); hazlo antes de acabar.")
+        fallos.append(f"{nombre}: la rama «{rama}» no se pudo fusionar en main ({salida[-300:]}); hazlo antes de acabar.")
+    if fallos:  # si el otro disparador subió este mismo commit a la vez, el push se rechaza pero ya está en main
+        git(repo, "fetch", "-q", "origin", "main", timeout=90)
+        if git(repo, "merge-base", "--is-ancestor", "HEAD", "origin/main")[0]:
+            problemas += fallos
     return problemas
 
 
 def repositorios():
     base = os.environ.get("CLAUDE_PROJECT_DIR") or os.getcwd()
-    raiz = git(base, "rev-parse", "--show-toplevel")[1] if os.path.isdir(base) else ""
-    if not raiz:
+    codigo, raiz = git(base, "rev-parse", "--show-toplevel") if os.path.isdir(base) else (1, "")
+    if codigo:  # chat sin carpeta de proyecto: el repositorio donde vive este script
+        codigo, raiz = git(os.path.dirname(os.path.abspath(__file__)), "rev-parse", "--show-toplevel")
+    if codigo:
         return []
     lista = []
     for ruta in [raiz] + [os.path.join(os.path.dirname(raiz), h) for h in HERMANOS]:
