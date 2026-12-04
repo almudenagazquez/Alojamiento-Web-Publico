@@ -35,6 +35,17 @@
           }
         ]
       }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo 'Acabas de compactar. Antes de seguir, relee lo que manda en tu tarea en curso: el Estado.md del cliente entero, o la fila y el texto de tu encargo con python Automatizacion/pendientes.py --fila N en almudena-gazquez-sistema (no abras encargos_pc.md entero), y tu nota de estado si la escribiste. El resumen no lo trae todo.'"
+          }
+        ]
+      }
     ]
   },
   "model": "claude-opus-5-5",
