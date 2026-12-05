@@ -97,6 +97,7 @@
     <a class="btn btn-calc" data-destino="calculadora" href="../calculadora/?origen=enlaces">Calcula horas y dinero perdidos →</a>
     <span class="nota">Gratis · 2 minutos · Datos del INE</span>
     <a class="btn btn-burdeos" data-destino="diagnostico" href="https://docs.google.com/forms/d/e/1FAIpQLSd7LJzN3R7xlhTs985ao5KVqieJXNlXOk1srVrcomaGP_C2lA/viewform?usp=pp_url&amp;entry.1998185425=enlaces" target="_blank" rel="noopener">Reservar Diagnóstico 360º →</a>
+    <a class="btn btn-linea" data-destino="libro" href="../libro/?origen=enlaces">Guía gratis: El impuesto invisible →</a>
     <a class="btn btn-linea" href="almudena-gazquez.vcf" download>Guardar mi contacto</a>
   </section>
 
@@ -163,6 +164,7 @@
   var o = new URLSearchParams(location.search).get('origen');
   if (!o || !/^[a-z0-9-]{1,40}$/.test(o)) return;
   document.querySelectorAll('a[data-destino="calculadora"]').forEach(function (a) { a.href = '../calculadora/?origen=' + o; });
+  document.querySelectorAll('a[data-destino="libro"]').forEach(function (a) { a.href = '../libro/?origen=' + o; });
   document.querySelectorAll('a[data-destino="diagnostico"]').forEach(function (a) { a.href = a.href.replace(/entry\.1998185425=[^&]*/, 'entry.1998185425=' + o); });
 })();
 </script>
