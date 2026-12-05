@@ -343,6 +343,8 @@
      burdeos una sola banda · oro cepillado solo en los botones de la calculadora, con letras negras (14/10/2026) */
   .btn-calc { background: var(--oro-cepillado); color: var(--tinta); border: 1px solid #7E5F25; box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 6px 18px rgba(0,0,0,.28); font-weight: 600; }
   .btn-calc:hover { filter: brightness(1.06); }
+  .btn-guia { background: repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 1px, transparent 1px 2px, rgba(40,0,10,.06) 2px 3px), linear-gradient(115deg, #6A1027 0%, #94203F 22%, #C2475F 42%, #DA7A8B 50%, #B23A55 64%, #7E1832 84%, #A42D49 100%); color: #FFF6F2; border: 1px solid #C9707F; box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 0 0 1px rgba(0,0,0,.25), 0 6px 18px rgba(0,0,0,.28); font-weight: 600; text-shadow: 0 1px 1px rgba(60,0,15,.55); }
+  .btn-guia:hover { filter: brightness(1.08); }
   .nav-calc { background: var(--oro-cepillado); color: var(--tinta) !important; border: 1px solid #7E5F25; padding: 7px 12px; border-radius: 2px; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 12px; letter-spacing: 0.08em; text-decoration: none; }
   .franja-calc { display: none; background: var(--oro-cepillado); text-align: center; padding: 10px 20px; }
   .franja-calc a { color: var(--tinta); text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -396,7 +398,7 @@
     .banda-calc .acc { justify-items: stretch; }
     .btn { white-space: normal; }
     .nav .btn { white-space: nowrap; }
-    .btn-calc { font-size: 12px; padding: 0 12px; letter-spacing: 0.06em; }
+    .btn-calc, .btn-guia { font-size: 12px; padding: 0 12px; letter-spacing: 0.06em; }
     .banda-calc h3 { font-size: 24px; }
     .areas, .estudios { grid-template-columns: 1fr; }
   }
@@ -436,6 +438,8 @@
           <span class="label hero-nota">Gratuito · sin compromiso</span></div>
           <div class="par"><a class="btn btn-calc" href="calculadora/?origen=web-hero">CALCULA HORAS Y DINERO PERDIDOS →</a>
           <span class="label hero-nota">Gratis · 2 minutos · datos del INE</span></div>
+          <div class="par"><a class="btn btn-guia" href="libro/?origen=web-hero">GUÍA: EL IMPUESTO INVISIBLE →</a>
+          <span class="label hero-nota">Gratis · PDF · 25 minutos</span></div>
         </div>
       </div>
       <div class="hero-foto">
