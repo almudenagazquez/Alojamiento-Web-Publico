@@ -1,4 +1,4 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -7,68 +7,19 @@
 <title>Margen por cliente</title>
 <meta name="description" content="Calculadora gratuita del margen real de cada cliente de una empresa de transporte frigorífico: kilómetros, esperas y días de cobro.">
 <!-- Regalo 2 del encargo 403 (transporte frigorífico). Archivo único: se abre sin servidor. Cálculo en calcular(); prueba: abrir con #prueba y mirar la consola. -->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=IBM+Plex+Mono:wght@500&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
-<style>
-:root{--hueso:#EDE9E0;--tinta:#141210;--burdeos:#5C1A28;--oliva:#565C34;--rosa:#D9A9B0;--oro:#9A7228;--gris:#5a544d;--linea:#bdb6a8}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--hueso);color:var(--tinta);font:400 16px/1.5 "Work Sans",sans-serif}
-main{max-width:720px;margin:0 auto;padding:24px 16px 64px}
-.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
-.sello{width:34px;height:34px;background:var(--burdeos);color:var(--hueso);border-radius:2px;display:grid;place-items:center;font:600 15px Fraunces,serif}
-.mono{font:500 12px "IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
-h1{font:600 clamp(30px,7vw,42px)/1.1 Fraunces,serif;margin:10px 0 14px}
-h2{font:600 24px/1.2 Fraunces,serif;margin:0 0 6px}
-p.sub{margin-bottom:8px}
-section{border-top:1px solid var(--tinta);padding:24px 0 8px;margin-top:24px}
-.ayuda{font-size:14px;color:var(--gris);margin-bottom:16px}
-label{display:block;margin:14px 0 0;font-weight:600;font-size:15px}
-label small{display:block;font-weight:400;font-size:13px;color:var(--gris);margin-top:2px}
-.campo{display:flex;align-items:center;border:1px solid var(--tinta);border-radius:2px;background:#fff;margin-top:6px;min-height:48px}
-.campo input{flex:1;border:0;background:transparent;font:500 17px "IBM Plex Mono",monospace;padding:12px;min-width:0;color:var(--tinta)}
-.campo input:focus{outline:2px solid var(--burdeos);outline-offset:-2px}
-.campo span{font:500 13px "IBM Plex Mono",monospace;padding:0 12px;color:var(--gris);white-space:nowrap}
-.dos{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
-@media(max-width:520px){.dos{grid-template-columns:1fr}}
-.falta{border-left:2px solid var(--burdeos);padding:6px 0 6px 12px;font-size:14px;margin:18px 0}
-.cifra{font:600 clamp(40px,10vw,56px)/1 Fraunces,serif;color:var(--burdeos);margin:8px 0 4px}
-.cifra-t{font:600 20px/1.2 Fraunces,serif;margin-bottom:16px}
-.res{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
-@media(max-width:520px){.res{grid-template-columns:1fr}}
-.caja{border:1px solid var(--tinta);border-radius:2px;padding:14px;background:#fff}
-.caja b{display:block;font:600 26px Fraunces,serif;margin-top:4px}
-.barra{margin:10px 0}
-.barra .l{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px;gap:8px}
-.barra .l b{font:500 13px "IBM Plex Mono",monospace;white-space:nowrap}
-.barra .t{height:6px;background:#d6d0c4}
-.barra .t i{display:block;height:6px;background:var(--oliva)}
-.barra.max .t i{background:var(--burdeos)}
-.rojo{color:var(--burdeos)}
-.btn{display:block;width:100%;min-height:48px;background:var(--burdeos);color:var(--hueso);text-align:center;font:600 16px "Work Sans",sans-serif;padding:14px;border:0;border-radius:2px;text-decoration:none;cursor:pointer;margin-top:12px}
-.btn2{background:transparent;color:var(--tinta);border:1px solid var(--tinta)}
-.peq{font-size:12.5px;line-height:1.45;color:var(--gris);margin-top:10px}
-footer{border-top:1px solid var(--tinta);margin-top:40px;padding-top:16px;font-size:13px;color:var(--gris)}
-@media print{
-  body{background:#fff}
-  .campo,.caja{background:#fff}
-  .noimp{display:none!important}
-  section{break-inside:avoid}
-  main{max-width:none;padding:0}
-}
-.cli{border:1px solid var(--tinta);border-radius:2px;background:#fff;padding:4px 14px 14px;margin-top:16px}
-.cli .cab{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
-.quitar{background:none;border:0;font:500 13px "IBM Plex Mono",monospace;color:var(--burdeos);min-height:44px;padding:0 4px;cursor:pointer}
-table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
-th{font:500 11px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;text-align:right;padding:8px 4px;border-bottom:1px solid var(--tinta)}
-th:first-child,td:first-child{text-align:left}
-td{padding:10px 4px;vertical-align:top;border-bottom:1px solid var(--linea);text-align:right;font-family:"IBM Plex Mono",monospace;font-size:13px}
-td:first-child{font-family:"Work Sans",sans-serif;font-size:15px;font-weight:600}
-tr.pierde td{color:var(--burdeos)}
-</style>
+<link rel="preload" href="/fuentes/InstrumentSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/maquetas.css">
+<link rel="stylesheet" href="/css/opcion-b.css">
+<link rel="stylesheet" href="/css/extra.css">
 </head>
-<body>
-<main>
-  <div class="top"><span class="sello">AG</span><span class="mono">IA para empresas · transporte</span></div>
+<body class="b b-regalo">
+<header class="cab"><div class="wrap">
+  <a class="marca" href="/"><img src="/img/ag-oro-viejo.svg" alt="AG" width="63" height="30"><span>Almudena Gázquez<i>IA para empresas</i></span></a>
+  <nav class="menu" aria-label="Principal"><a href="/#areas">Por áreas</a><a href="/#trabajamos">Cómo trabajamos</a><a href="/diagnostico/">Diagnóstico 360º</a><a href="/#sobre">Sobre mí</a><a href="/#preguntas">Preguntas</a><a href="/blog/">Blog</a></nav>
+  <a class="btn btn-oro sm" href="/calculadora/?origen=regalo-margen-por-cliente" data-evento="clic_calculadora">Horas y dinero →</a>
+  <details class="menu-movil"><summary class="burger" aria-label="Menú"><i></i></summary><nav aria-label="Menú del móvil"><a href="/#areas">Por áreas</a><a href="/#trabajamos">Cómo trabajamos</a><a href="/diagnostico/">Diagnóstico 360º</a><a href="/#sobre">Sobre mí</a><a href="/#preguntas">Preguntas</a><a href="/blog/">Blog</a><a href="/calculadora/?origen=regalo-margen-por-cliente-movil" data-evento="clic_calculadora">Calcula horas y dinero perdidos →</a></nav></details>
+</div></header>
+<main class="regalo-app"><div class="wrap">
   <p class="mono" style="color:var(--oliva)">Calculadora · 10 minutos con tus números</p>
   <h1>Qué cliente te da dinero y cuál te lo quita</h1>
   <p class="sub">Un cliente que factura mucho puede dejarte poco: kilómetros en vacío, horas de espera en el muelle y meses para pagar. Mete tus clientes y ve lo que te deja cada uno.</p>
@@ -95,7 +46,7 @@ tr.pierde td{color:var(--burdeos)}
     <h2>Cliente a cliente, en un año</h2>
     <p class="ayuda">Los kilómetros, de la rotación entera: ida, vuelta y lo que haces en vacío por culpa de ese cliente.</p>
     <div id="clientes"></div>
-    <button class="btn btn2 noimp" type="button" id="anadir">Añadir otro cliente</button>
+    <button class="btn btn-linea noimp" type="button" id="anadir">Añadir otro cliente</button>
   </section>
 
   <section id="resultado" aria-live="polite">
@@ -114,16 +65,22 @@ tr.pierde td{color:var(--burdeos)}
   </section>
 
   <section class="noimp">
-    <button class="btn btn2" type="button" onclick="window.print()">Imprimir o guardar en PDF</button>
+    <button class="btn btn-linea" type="button" onclick="window.print()">Imprimir o guardar en PDF</button>
     <p class="peq" style="margin-top:20px">¿Quieres mirar estos números con alguien que conoce el sector? En el Diagnóstico 360º, gratuito, vemos dónde se va el margen de tu empresa y qué parte se puede recuperar con IA.</p>
-    <a class="btn btn2" href="https://docs.google.com/forms/d/e/1FAIpQLSd7LJzN3R7xlhTs985ao5KVqieJXNlXOk1srVrcomaGP_C2lA/viewform" rel="noopener">Reservar mi Diagnóstico 360º</a>
+    <a class="btn btn-linea" href="/diagnostico/?origen=regalo-margen-por-cliente" data-evento="clic_diagnostico">Reservar mi Diagnóstico 360º</a>
   </section>
 
-  <footer>
+  <div class="nota-r">
     <p><b>Almudena Gázquez</b> · IA para empresas · almudenagazquez.com · ag@almudenagazquez.com · 613 86 59 25</p>
     <p class="peq">Referencias del sector (estudio del sector frigorífico del sureste, octubre de 2026): margen neto habitual del 1 al 3 %; cobro a 52 días de media y un 38 % de clientes que paga a más de 60. El resultado depende de los datos que metas.</p>
-  </footer>
-</main>
+  </div>
+</div></main>
+<footer class="pie"><div class="wrap">
+  <div><img src="/img/ag-oro-viejo.svg" alt="AG" style="height:34px;margin-bottom:12px"><p><b>Almudena Gázquez · IA para empresas</b></p><p class="small">Implantación de IA en empresas de 20 a 400 empleados.</p><p class="small" style="margin-top:8px">Web sin cookies ni rastreadores.</p></div>
+  <div><h4>Síguenos en</h4><a href="https://www.instagram.com/almudena.gazquez.ia/" target="_blank" rel="noopener" data-evento="clic_red">Instagram · @almudena.gazquez.ia</a><a href="https://www.youtube.com/@almudenagazquez" target="_blank" rel="noopener" data-evento="clic_red">YouTube · un vídeo corto cada día</a><a href="https://www.facebook.com/profile.php?id=61594792235784" target="_blank" rel="noopener" data-evento="clic_red">Facebook · Almudena Gázquez</a><a href="https://www.linkedin.com/in/almudena-g%C3%A1zquez-580327439" target="_blank" rel="noopener" data-evento="clic_red">LinkedIn · Almudena Gázquez</a></div>
+  <div><h4>Contacto</h4><a href="mailto:ag@almudenagazquez.com" data-evento="clic_correo">ag@almudenagazquez.com</a><a href="tel:+34613865925" data-evento="clic_telefono">613 86 59 25</a><a href="https://wa.me/34613865925?text=Hola%2C%20Almudena.%20Vengo%20de%20tu%20web%20y%20tengo%20una%20duda%20antes%20de%20reservar%20el%20Diagn%C3%B3stico%20360%C2%BA" target="_blank" rel="noopener" data-evento="clic_reservar_whatsapp">WhatsApp (dudas antes de reservar)</a><a href="/calculadora/?origen=regalo-margen-por-cliente" data-evento="clic_calculadora">Calculadora de horas perdidas</a><a href="/blog/">Blog</a></div>
+  <div class="legal"><span>© 2026 Almudena Gázquez</span><span><a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/cookies.html">Cookies</a></span></div>
+</div></footer>
 <script>
 // Acepta 1,35 · 1.35 · 1.000 · 120.000 · 120000 (el punto con 3 cifras detrás es de miles).
 const num = v => { let s = String(v).replace(/\s|€|%/g,''); if (s.includes(',')) s = s.replace(/\./g,'').replace(',','.'); else if (/^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g,''); const n = parseFloat(s); return isFinite(n) && n >= 0 ? n : 0; };

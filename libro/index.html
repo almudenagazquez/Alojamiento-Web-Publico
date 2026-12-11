@@ -37,193 +37,72 @@
   "workTranslation": { "@type": "Book", "name": "The Invisible Tax", "inLanguage": "en", "url": "https://almudenagazquez.com/guia/The-Invisible-Tax.pdf" }
 }
 </script>
-<style>
-  /* Tipografías alojadas en la propia web: sin llamadas a terceros ni cookies */
-  @font-face { font-family: 'Fraunces'; src: url('../fuentes/Fraunces.ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
-  @font-face { font-family: 'Work Sans'; src: url('../fuentes/WorkSans.ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
-  @font-face { font-family: 'IBM Plex Mono'; src: url('../fuentes/IBMPlexMono-Medium.ttf') format('truetype'); font-weight: 500; font-display: swap; }
-  :root { --burdeos: #5C1A28; --rosa: #D9A9B0; --tinta: #141210; --hueso: #EDE9E0; --papel: #F6F3EC; --texto2: #4A453D; --gris: #6E675C;
-          --linea: rgba(20, 18, 16, 0.14); --linea-osc: rgba(237, 233, 224, 0.14);
-    --oro-cepillado: repeating-linear-gradient(0deg, rgba(255,255,255,.07) 0 1px, transparent 1px 2px, rgba(70,45,10,.05) 2px 3px), linear-gradient(115deg, #A47C35 0%, #C9A458 22%, #E6CC8C 42%, #F1DFAA 50%, #D9B871 64%, #B48D42 84%, #CFAF68 100%); }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--hueso); color: var(--tinta); font: 17px/1.6 'Work Sans', system-ui, sans-serif; }
-  img { max-width: 100%; height: auto; display: block; }
-  a { color: inherit; }
-  h1, h2, h3, p { margin: 0; }
-  .wrap { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
-  .label { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-weight: 500; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
-  h2 { font-weight: 600; font-size: 32px; line-height: 1.2; letter-spacing: -0.01em; }
-  .sello-ag { display: block; height: 24px; width: auto; flex-shrink: 0; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border-radius: 2px; border: 0; cursor: pointer; font: 500 13px/1.2 'IBM Plex Mono', monospace; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none; text-align: center; }
-  .btn-oro { background: var(--oro-cepillado); color: var(--tinta); border: 1px solid #7E5F25; box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 6px 18px rgba(0,0,0,.18); font-weight: 600; }
-  .btn-oro:hover { filter: brightness(1.06); }
-  .btn-claro { background: var(--burdeos); color: var(--hueso); }
-  .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 20px 0; border-bottom: 1px solid var(--linea); }
-  .marca { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-  .marca b { display: block; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.2; }
-  .marca small { font: 500 10px 'IBM Plex Mono', monospace; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gris); }
-  .links { display: flex; gap: 26px; font-size: 15px; align-items: center; }
-  .links a { text-decoration: none; }
-  .nav .btn { min-height: 42px; padding: 0 18px; font-size: 12px; }
-  .hero { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 56px; align-items: center; padding: 56px 0 80px; }
-  .portada { box-shadow: 10px 10px 0 var(--tinta); border: 1px solid var(--tinta); background: var(--hueso); }
-  .hero .label { color: var(--burdeos); }
-  .hero h1 { font: 600 56px/1.05 'Fraunces', Georgia, serif; letter-spacing: -0.015em; margin: 16px 0 20px; text-wrap: balance; }
-  .hero .sub { font-size: 19px; color: var(--texto2); max-width: 560px; margin-bottom: 28px; }
-  .ficha { background: #fff; border: 1px solid var(--tinta); border-radius: 2px; padding: 26px; max-width: 560px; }
-  .campo { margin-bottom: 16px; }
-  .campo label { display: block; font-weight: 600; font-size: 15px; }
-  .campo label span { font-weight: 400; color: var(--gris); }
-  .campo input { display: block; width: 100%; margin-top: 6px; padding: 11px 12px; font: inherit; font-size: 16px; color: inherit; background: var(--papel); border: 1px solid var(--linea); border-radius: 2px; }
-  .campo input:focus, .casilla input:focus { outline: 2px solid var(--burdeos); outline-offset: 1px; }
-  .casilla { display: grid; grid-template-columns: 20px 1fr; gap: 10px; align-items: start; font-size: 14px; color: var(--texto2); margin-bottom: 12px; }
-  .casilla input { width: 18px; height: 18px; margin: 3px 0 0; accent-color: var(--burdeos); }
-  .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-  .ficha .btn { width: 100%; margin-top: 8px; }
-  .ficha .nota { font-size: 13px; color: var(--gris); margin-top: 12px; }
-  .listo h2 { font: 600 28px/1.2 'Fraunces', Georgia, serif; margin-bottom: 10px; }
-  .listo p { color: var(--texto2); margin-bottom: 18px; }
-  .listo .acciones { display: grid; gap: 12px; }
-  .firma { display: flex; align-items: center; gap: 12px; margin-top: 24px; font-size: 14px; color: var(--texto2); }
-  .firma img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; object-position: top; }
-  [hidden] { display: none !important; }
-  section { padding: 88px 0; }
-  .alt { background: var(--papel); }
-  .escena { max-width: 720px; margin: 0 auto; }
-  .escena .label { color: var(--burdeos); display: block; margin-bottom: 18px; }
-  .escena p { font: 400 22px/1.55 'Fraunces', Georgia, serif; margin-bottom: 16px; }
-  .escena p.cierre { font: 17px/1.6 'Work Sans', system-ui, sans-serif; color: var(--texto2); margin-top: 24px; }
-  .cabecera .label { color: var(--burdeos); display: block; margin-bottom: 14px; }
-  .cabecera { margin-bottom: 36px; max-width: 720px; }
-  .capitulos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .capitulo { background: #fff; border: 1px solid var(--linea); border-radius: 2px; padding: 20px; display: grid; gap: 8px; align-content: start; }
-  .capitulo .label { color: var(--burdeos); }
-  .capitulo h3 { font-size: 17px; font-weight: 600; line-height: 1.3; }
-  .capitulo p { color: var(--texto2); font-size: 14.5px; }
-  .oscuro { background: var(--tinta); color: var(--hueso); }
-  .final { text-align: center; padding: 96px 0; }
-  .final .label { color: var(--rosa); display: block; margin-bottom: 18px; }
-  .final h2 { font: 600 44px/1.1 'Fraunces', Georgia, serif; margin-bottom: 16px; text-wrap: balance; }
-  .final p { color: #CFC8BA; max-width: 600px; margin: 0 auto 32px; }
-  .final .en { margin-top: 28px; font-size: 14px; }
-  footer { border-top: 1px solid var(--linea-osc); padding: 40px 0; font-size: 14px; color: #A39B8E; }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; }
-  footer a { text-decoration: none; }
-  footer a:hover { color: var(--hueso); }
-  @media (max-width: 900px) {
-    body { font-size: 16px; }
-    .wrap { padding: 0 20px; }
-    .links a:not(.btn) { display: none; }
-    .marca b { font-size: 13px; }
-    .hero { grid-template-columns: 1fr; gap: 32px; padding: 28px 0 56px; }
-    .portada { max-width: 220px; box-shadow: 6px 6px 0 var(--tinta); }
-    .hero h1 { font-size: 38px; }
-    .hero .sub { font-size: 17px; margin-bottom: 22px; }
-    .ficha { padding: 20px; }
-    section { padding: 64px 0; }
-    h2 { font-size: 26px; }
-    .escena p { font-size: 19px; }
-    .capitulos { grid-template-columns: 1fr; }
-    .final h2 { font-size: 32px; }
-    .final .btn { width: 100%; }
-    .nav .btn { white-space: nowrap; padding: 0 14px; }
-  }
-</style>
+<link rel="preload" href="/fuentes/InstrumentSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/maquetas.css">
+<link rel="stylesheet" href="/css/opcion-b.css">
+<link rel="stylesheet" href="/css/extra.css">
 </head>
-<body>
-
-<header>
-  <div class="wrap">
-    <div class="nav">
-      <a class="marca" href="/"><img class="sello-ag" src="/img/ag-oro-viejo.svg" alt="" aria-hidden="true" width="50" height="24" style="height:24px"><span><b>Almudena Gázquez</b><small>IA para empresas</small></span></a>
-      <nav class="links" aria-label="Principal">
-        <a href="/#areas">Por áreas</a><a href="/calculadora/">Calculadora</a><a href="/blog/">Blog</a>
-        <a class="btn btn-claro" href="#descargar">Descargar →</a>
-      </nav>
-    </div>
-  </div>
-</header>
-
+<body class="b b-libro">
+<header class="cab"><div class="wrap">
+  <a class="marca" href="/"><img src="/img/ag-oro-viejo.svg" alt="AG" width="63" height="30"><span>Almudena Gázquez<i>IA para empresas</i></span></a>
+  <nav class="menu" aria-label="Principal"><a href="/#areas">Por áreas</a><a href="/#trabajamos">Cómo trabajamos</a><a href="/diagnostico/">Diagnóstico 360º</a><a href="/#sobre">Sobre mí</a><a href="/#preguntas">Preguntas</a><a href="/blog/">Blog</a></nav>
+  <a class="btn btn-oro sm" href="/calculadora/?origen=libro-cabecera" data-evento="clic_calculadora">Horas y dinero →</a>
+  <details class="menu-movil"><summary class="burger" aria-label="Menú"><i></i></summary><nav aria-label="Menú del móvil"><a href="/#areas">Por áreas</a><a href="/#trabajamos">Cómo trabajamos</a><a href="/diagnostico/">Diagnóstico 360º</a><a href="/#sobre">Sobre mí</a><a href="/#preguntas">Preguntas</a><a href="/blog/">Blog</a><a href="/calculadora/?origen=libro-cabecera-movil" data-evento="clic_calculadora">Calcula horas y dinero perdidos →</a></nav></details>
+</div></header>
 <main>
-  <div class="wrap">
-    <div class="hero">
-      <img class="portada" src="/img/libro-impuesto-invisible.jpg" alt="Portada de la guía El impuesto invisible, de Almudena Gázquez" width="952" height="1348">
-      <div id="descargar">
-        <span class="label">Guía gratuita para gerentes · PDF</span>
-        <h1>El impuesto invisible</h1>
-        <p class="sub">Cuánto dinero pierde tu empresa por hacer las cosas como siempre, y cómo dejar de perderlo. 17 páginas que se leen en unos veinticinco minutos.</p>
-
-        <div class="ficha">
-          <form id="pedir" novalidate>
-            <div class="campo"><label for="nombre">Tu nombre</label><input id="nombre" name="nombre" autocomplete="given-name" maxlength="80" required></div>
-            <div class="campo"><label for="correo">Tu correo</label><input id="correo" name="correo" type="email" autocomplete="email" maxlength="120" required></div>
-            <div class="campo"><label for="empresa">Tu empresa <span>(si quieres)</span></label><input id="empresa" name="empresa" autocomplete="organization" maxlength="120"></div>
-            <div class="trampa" aria-hidden="true"><label for="web">No rellenes este campo</label><input id="web" name="web" tabindex="-1" autocomplete="off"></div>
-            <label class="casilla"><input type="checkbox" id="privacidad" required><span>He leído la <a href="/privacidad.html" target="_blank" rel="noopener">política de privacidad</a> y acepto que Almudena Gázquez guarde mi nombre y mi correo para darme la guía y contactar conmigo sobre ella.</span></label>
-            <label class="casilla"><input type="checkbox" id="comunicaciones"><span>Quiero recibir por correo ideas y recursos sobre IA para empresas. Puedo darme de baja cuando quiera.</span></label>
-            <p class="nota" id="aviso" role="alert" hidden></p>
-            <button class="btn btn-oro" type="submit">Descargar la guía gratis →</button>
-            <p class="nota">Gratis. Tu correo se queda con nosotros: no lo cedemos a nadie.</p>
-          </form>
-          <div class="listo" id="listo" hidden tabindex="-1">
-            <h2>Aquí la tienes</h2>
-            <p>Si la descarga no empieza sola, pulsa el botón. Ten a mano un papel y un boli: en el capítulo 7 los vas a usar.</p>
-            <div class="acciones">
-              <a class="btn btn-oro" id="pdf" href="/guia/El-impuesto-invisible.pdf" download>Descargar el PDF →</a>
-              <a class="btn btn-claro" href="/guia/El-impuesto-invisible-imprimir.pdf" download>Versión para imprimir (fondo blanco)</a>
-            </div>
-            <p>¿Quieres saber cuánto le cuesta a tu empresa? <a href="https://docs.google.com/forms/d/e/1FAIpQLSd7LJzN3R7xlhTs985ao5KVqieJXNlXOk1srVrcomaGP_C2lA/viewform?usp=pp_url&amp;entry.1998185425=libro-descarga" target="_blank" rel="noopener">Reservar Diagnóstico 360º →</a></p>
-          </div>
-        </div>
-        <div class="firma"><img src="../img/almudena.jpg" alt="" width="44" height="44"><span>Almudena Gázquez · Implantación de IA en empresas de 20 a 400 empleados</span></div>
-      </div>
+<section class="hero blanco"><div class="wrap">
+  <div>
+    <span class="label">Guía gratuita para gerentes · PDF</span><h1>El impuesto invisible</h1><span class="hilo"></span>
+    <p class="lead">Cuánto dinero pierde tu empresa por hacer las cosas como siempre, y cómo dejar de perderlo. 17 páginas que se leen en unos veinticinco minutos.</p>
+    <img class="portada-libro" src="/img/libro-impuesto-invisible.jpg" alt="Portada de la guía El impuesto invisible, de Almudena Gázquez" width="952" height="1348">
+  </div>
+  <div id="descargar" class="form-guia dest">
+    <form id="pedir" novalidate>
+      <span class="label">Descárgala gratis</span><h3 class="dest-tit">Te la mando ahora</h3><span class="hilo"></span>
+      <label for="nombre">Tu nombre<input id="nombre" name="nombre" autocomplete="given-name" maxlength="80" required></label>
+      <label for="correo">Tu correo<input id="correo" name="correo" type="email" autocomplete="email" maxlength="120" required></label>
+      <label for="empresa">Tu empresa (si quieres)<input id="empresa" name="empresa" autocomplete="organization" maxlength="120"></label>
+      <div class="trampa" aria-hidden="true"><label for="web">No rellenes este campo</label><input id="web" name="web" tabindex="-1" autocomplete="off"></div>
+      <label class="casilla"><input type="checkbox" id="privacidad" required><span>He leído la <a href="/privacidad.html" target="_blank" rel="noopener">política de privacidad</a> y acepto que Almudena Gázquez guarde mi nombre y mi correo para darme la guía y contactar conmigo sobre ella.</span></label>
+      <label class="casilla"><input type="checkbox" id="comunicaciones"><span>Quiero recibir por correo ideas y recursos sobre IA para empresas. Puedo darme de baja cuando quiera.</span></label>
+      <p class="aviso" id="aviso" role="alert" hidden></p>
+      <button class="btn btn-oro" type="submit" data-evento="guia_descargada">Descargar la guía gratis →</button>
+      <span class="btn-sub">Gratis. Tu correo se queda con nosotros: no lo cedemos a nadie.</span>
+    </form>
+    <div class="listo" id="listo" hidden tabindex="-1">
+      <span class="label">Guía gratuita</span><h3 class="dest-tit">Aquí la tienes</h3><span class="hilo"></span>
+      <p>Si la descarga no empieza sola, pulsa el botón. Ten a mano un papel y un boli: en el capítulo 7 los vas a usar.</p>
+      <p><a class="btn btn-linea" id="pdf" href="/guia/El-impuesto-invisible.pdf" download>Descargar el PDF →</a></p>
+      <p><a href="/guia/El-impuesto-invisible-imprimir.pdf" download>Versión para imprimir (fondo blanco)</a></p>
+      <p style="margin-top:18px">¿Cuánto es en tu empresa? 2 minutos.</p>
+      <a class="btn btn-oro" href="/calculadora/?origen=libro-descarga" data-evento="clic_calculadora">Calcula horas y dinero perdidos →</a>
+      <p style="margin-top:12px"><a href="/diagnostico/?origen=libro-descarga" data-evento="clic_diagnostico">Reservar Diagnóstico 360º →</a></p>
     </div>
   </div>
-
-  <section class="alt">
-    <div class="wrap">
-      <div class="escena">
-        <span class="label">Cómo empieza</span>
-        <p>Son las 20:07 de un lunes.</p>
-        <p>La oficina está vacía. Solo se oye el zumbido del fluorescente y el ventilador del ordenador, que lleva horas encendido. El café se enfrió hace rato.</p>
-        <p>Tú sigues ahí, con un Excel de once pestañas.</p>
-        <p class="cierre">Si esta escena te suena, la guía es para ti. Pensada para gerentes de empresas de 20 a 400 empleados, con historias de una fábrica, una empresa de transporte y una agroalimentaria.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="cabecera"><span class="label">Lo que vas a leer</span><h2>Nueve capítulos, de tu oficina a tu primer paso</h2></div>
-      <div class="capitulos">
-        <div class="capitulo"><span class="label">01 · 02</span><h3>Lo que ya conoces y lo que cuesta</h3><p>El pedido que se copia tres veces, lo que solo sabe una persona y cómo poner precio a una tarea hecha a mano.</p></div>
-        <div class="capitulo"><span class="label">03 · 04</span><h3>Lo que ya has probado</h3><p>Más horas, más gente, un programa, un curso. Por qué no bastaron y qué hacer con el «siempre se ha hecho así».</p></div>
-        <div class="capitulo"><span class="label">05 · 06</span><h3>Lo que la IA es en una empresa</h3><p>Lo que no es, lo que sí y tres empresas que se parecen a la tuya.</p></div>
-        <div class="capitulo"><span class="label">07</span><h3>Tu diagnóstico de empresa</h3><p>Cuentas tu empresa con tu voz, en unos audios de 5 o 10 minutos desde el móvil, con tu ficha de trabajo en papel.</p></div>
-        <div class="capitulo"><span class="label">08</span><h3>Lo que recibirás</h3><p>Un informe personalizado con las zonas de tu empresa por orden: primero, las que más tiempo restan.</p></div>
-        <div class="capitulo"><span class="label">09</span><h3>El siguiente paso</h3><p>Cómo se aborda, con quién trabajas y el Diagnóstico 360º: una reunión uno a uno y gratuita, si quieres seguir.</p></div>
-      </div>
-    </div>
-  </section>
+</div></section>
+<section class="crema"><div class="wrap escena"><span class="label">Cómo empieza</span><p>Son las 20:07 de un lunes.</p><p>La oficina está vacía. Solo se oye el zumbido del fluorescente y el ventilador del ordenador, que lleva horas encendido. El café se enfrió hace rato.</p><p>Tú sigues ahí, con un Excel de once pestañas.</p><p>Si esta escena te suena, la guía es para ti. Pensada para gerentes de empresas de 20 a 400 empleados, con historias de una fábrica, una empresa de transporte y una agroalimentaria.</p></div></section>
+<section class="blanco"><div class="wrap"><span class="label">Lo que vas a leer</span><h2>Nueve capítulos, de tu oficina a tu primer paso</h2><span class="hilo"></span><div class="grid3"><div class="card"><span class="label">01 · 02</span><h3>Lo que ya conoces y lo que cuesta</h3><p>El pedido que se copia tres veces, lo que solo sabe una persona y cómo poner precio a una tarea hecha a mano.</p></div><div class="card"><span class="label">03 · 04</span><h3>Lo que ya has probado</h3><p>Más horas, más gente, un programa, un curso. Por qué no bastaron y qué hacer con el «siempre se ha hecho así».</p></div><div class="card"><span class="label">05 · 06</span><h3>Lo que la IA es en una empresa</h3><p>Lo que no es, lo que sí y tres empresas que se parecen a la tuya.</p></div><div class="card"><span class="label">07</span><h3>Tu diagnóstico de empresa</h3><p>Cuentas tu empresa con tu voz, en unos audios de 5 o 10 minutos desde el móvil, con tu ficha de trabajo en papel.</p></div><div class="card"><span class="label">08</span><h3>Lo que recibirás</h3><p>Un informe personalizado con las zonas de tu empresa por orden: primero, las que más tiempo restan.</p></div><div class="card"><span class="label">09</span><h3>El siguiente paso</h3><p>Cómo se aborda, con quién trabajas y el Diagnóstico 360º: una reunión uno a uno y gratuita, si quieres seguir.</p></div></div></div></section>
+<section class="crema"><div class="wrap"><div class="banda-calc" style="margin-top:0">
+    <div><span class="label">Calculadora gratuita</span><h3>¿Cuánto dinero se te va en tareas a mano?</h3><p>Responde con unos toques y mira cuántas horas y euros se van cada mes, con el coste real por hora de tu sector.</p></div>
+    <div><a class="btn btn-oro" href="/calculadora/?origen=libro" data-evento="clic_calculadora">Calcula horas y dinero perdidos →</a><span class="btn-sub">Gratis · 2 minutos · datos del INE</span></div>
+  </div></div></section>
+<section class="cierre"><div class="wrap">
+  <span class="label">Gratis · PDF · 25 minutos</span>
+  <h2>Léela esta semana, con la puerta cerrada</h2>
+  <p>Lo que no encaje con tu empresa, déjalo. Lo que sí, ya sabrás cuánto te está costando.</p>
+  <div class="acciones">
+    <a class="btn btn-oro" href="#descargar" data-evento="clic_guia">Descargar la guía gratis →</a>
+    <a class="btn btn-linea" href="/diagnostico/?origen=libro-cierre" data-evento="clic_diagnostico">Reservar Diagnóstico 360º →</a>
+  </div>
+  <p style="margin-top:22px">In English: <a href="/guia/The-Invisible-Tax.pdf">The Invisible Tax (PDF)</a></p>
+</div></section>
 </main>
-
-<div class="oscuro">
-  <div class="wrap final">
-    <span class="label">Gratis · PDF · 25 minutos</span>
-    <h2>Léela esta semana, con la puerta cerrada</h2>
-    <p>Lo que no encaje con tu empresa, déjalo. Lo que sí, ya sabrás cuánto te está costando.</p>
-    <a class="btn btn-oro" href="#descargar">Descargar la guía gratis →</a>
-    <p>¿Prefieres verlo con tu empresa delante? <a href="https://docs.google.com/forms/d/e/1FAIpQLSd7LJzN3R7xlhTs985ao5KVqieJXNlXOk1srVrcomaGP_C2lA/viewform?usp=pp_url&amp;entry.1998185425=libro-cierre" target="_blank" rel="noopener">Reservar Diagnóstico 360º →</a></p>
-    <p class="en">In English: <a href="/guia/The-Invisible-Tax.pdf">The Invisible Tax (PDF)</a></p>
-  </div>
-  <footer>
-    <div class="wrap">
-      <span>Almudena Gázquez · <a href="/">implantación de IA en empresas</a> de 20 a 400 empleados · ag@almudenagazquez.com · 613 86 59 25</span>
-      <span><a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/cookies.html">Cookies</a></span>
-    </div>
-  </footer>
-</div>
-
+<footer class="pie"><div class="wrap">
+  <div><img src="/img/ag-oro-viejo.svg" alt="AG" style="height:34px;margin-bottom:12px"><p><b>Almudena Gázquez · IA para empresas</b></p><p class="small">Implantación de IA en empresas de 20 a 400 empleados.</p><p class="small" style="margin-top:8px">Web sin cookies ni rastreadores.</p></div>
+  <div><h4>Síguenos en</h4><a href="https://www.instagram.com/almudena.gazquez.ia/" target="_blank" rel="noopener" data-evento="clic_red">Instagram · @almudena.gazquez.ia</a><a href="https://www.youtube.com/@almudenagazquez" target="_blank" rel="noopener" data-evento="clic_red">YouTube · un vídeo corto cada día</a><a href="https://www.facebook.com/profile.php?id=61594792235784" target="_blank" rel="noopener" data-evento="clic_red">Facebook · Almudena Gázquez</a><a href="https://www.linkedin.com/in/almudena-g%C3%A1zquez-580327439" target="_blank" rel="noopener" data-evento="clic_red">LinkedIn · Almudena Gázquez</a></div>
+  <div><h4>Contacto</h4><a href="mailto:ag@almudenagazquez.com" data-evento="clic_correo">ag@almudenagazquez.com</a><a href="tel:+34613865925" data-evento="clic_telefono">613 86 59 25</a><a href="https://wa.me/34613865925?text=Hola%2C%20Almudena.%20Vengo%20de%20tu%20web%20y%20tengo%20una%20duda%20antes%20de%20reservar%20el%20Diagn%C3%B3stico%20360%C2%BA" target="_blank" rel="noopener" data-evento="clic_reservar_whatsapp">WhatsApp (dudas antes de reservar)</a><a href="/calculadora/?origen=web-pie" data-evento="clic_calculadora">Calculadora de horas perdidas</a><a href="/blog/">Blog</a></div>
+  <div class="legal"><span>© 2026 Almudena Gázquez</span><span><a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/cookies.html">Cookies</a></span></div>
+</div></footer>
 <script>
 /* Cada descarga entra como contacto en el CRM (hoja «Contactos», doPost de Automatizacion/crm_contactos.gs) con el origen de la visita (?origen=instagram-bio…). Sin cookies. */
 (function () {
