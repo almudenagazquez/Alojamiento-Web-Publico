@@ -196,3 +196,10 @@
 /* En la portada el compromiso es tarjeta blanca: la regla general del texto blanco (más específica por el :is) no debe ganarle */
 .b.b-portada .compromiso p{color:var(--verde-t)!important}
 .b.b-portada .compromiso .label{color:var(--burdeos)!important}
+/* Almudena, 11/12/2026: todo recuadro de pérdidas en horas o dinero, burdeos con malla de triángulos dorados y la cifra grande en oro */
+.b .cuerpo-art .dato,.b .cifra-art.dest{background:var(--b-dest)!important;border:0!important;border-radius:18px!important;box-shadow:0 0 0 1px rgba(242,213,122,.45),0 16px 36px rgba(62,10,24,.25);padding:26px 28px!important}
+.b .cuerpo-art .dato b,.b .cifra-art.dest b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(44px,9vw,58px);line-height:1.05;background:var(--oro-t);-webkit-background-clip:text;background-clip:text;color:transparent}
+.b .cuerpo-art .dato span,.b .cifra-art.dest :is(p,.label){color:rgba(255,255,255,.88)!important}
+.b .regalo-app #resultado .cifra{font-size:clamp(48px,11vw,66px);background:var(--oro-t);-webkit-background-clip:text;background-clip:text;color:transparent!important}
+/* Lista del blog: número y «Artículo» en rojo (Almudena, 11/12/2026) */
+.art-fila .n,.art-fila .n b,.b .art-fila .n,.b .art-fila .n b{color:var(--granate)!important}

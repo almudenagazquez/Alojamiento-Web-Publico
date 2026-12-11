@@ -122,11 +122,6 @@
 /* En la portada el bloque burdeos es la calculadora: el compromiso pasa a tarjeta blanca con filo burdeos */
 .b-portada .compromiso{background:#fff!important;color:var(--tinta);border:1px solid var(--borde);border-left:4px solid var(--granate);box-shadow:none}
 .b-portada .compromiso p{color:var(--verde-t)}.b-portada .compromiso .label{color:var(--burdeos)}
-/* El artículo: la cifra en blanco con filo; el burdeos queda para la calculadora */
-.b .cifra-art.dest{background:#fff!important;box-shadow:none;border:1px solid var(--borde)!important;border-left:4px solid var(--granate)!important;border-radius:8px!important}
-.b .cifra-art.dest :is(p,.label){color:#3a2f30}.b .cifra-art.dest .label{color:var(--burdeos)}
-.b .cifra-art.dest b{color:var(--burdeos);font-family:var(--serif);font-style:italic;font-weight:400}
-.b .cifra-art.dest .dest-tit::before{display:none}
 .b .reserva{box-shadow:0 10px 30px rgba(15,42,32,.08)}
 
 /* Almudena, 11/12/2026: «el fondo verde claro, ponlo directamente blanco nuclear» */
@@ -161,7 +156,6 @@
 .b .sobre.rosa h2 *{-webkit-text-fill-color:transparent}
 .b .compromiso.dest p,.b-diagnostico .compromiso p{color:#fff}
 .b-portada .compromiso :is(p,span){color:var(--verde-t)}.b-portada .compromiso .label{color:var(--burdeos)}
-.b .cifra-art.dest :is(p,span){color:#3a2f30}.b .cifra-art.dest .label{color:var(--burdeos)}
 /* Tarjetas blancas dentro de una sección oscura: letra oscura (gana al blanco luminoso de la sección) */
 .b :is(.osc-v,.osc-g) :is(.card,.paso,details,.tabla,.pasos,.lista>li) :is(p,span,div,small,li,b,a,em,summary,td,th){color:#3a2f30}
 .b :is(.osc-v,.osc-g) :is(details summary,.card h3,.paso h3){color:var(--verde-t)}
