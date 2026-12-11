@@ -185,7 +185,7 @@
 .b .regalo-app #resultado td{border-bottom-color:rgba(255,255,255,.18)}
 .b .regalo-app #resultado :is(tr.pierde td,.rojo){color:#F7DC8C}
 .b .regalo-app #resultado .falta{border-left-color:#F2D57A}
-@media (max-width:520px){.regalo-app .dos,.regalo-app .res{grid-template-columns:1fr}.regalo-app section{padding:22px 18px}}
+@media (max-width:520px){.regalo-app .res{grid-template-columns:1fr}.regalo-app .dos{gap:0 10px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.regalo-app .dos .campo,.regalo-app .dos input{min-width:0}.regalo-app section{padding:22px 18px}}
 @media print{
   .cab,.pie,.barra-movil,.regalo-app .noimp{display:none!important}
   .regalo-app{background:#fff;padding:0}
