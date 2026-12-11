@@ -106,85 +106,25 @@
  ]
 }
 </script>
-<style>
-@font-face{font-family:'Fraunces';src:url('/fuentes/Fraunces.ttf') format('truetype');font-weight:100 900;font-display:swap}
-@font-face{font-family:'Work Sans';src:url('/fuentes/WorkSans.ttf') format('truetype');font-weight:100 900;font-display:swap}
-@font-face{font-family:'IBM Plex Mono';src:url('/fuentes/IBMPlexMono-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
-:root{--burdeos:#5C1A28;--rosa:#D9A9B0;--tinta:#141210;--hueso:#EDE9E0;--papel:#F6F3EC;--gris:#6E675C;--linea:rgba(20,18,16,.14);--linea-osc:rgba(237,233,224,.14);--max:1080px}
-*{box-sizing:border-box}
-body{margin:0;background:var(--hueso);color:var(--tinta);font-family:'Work Sans',system-ui,sans-serif;font-size:17px;line-height:1.65}
-a{color:var(--burdeos)}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-.oscuro{background:var(--tinta);color:var(--hueso)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0;border-bottom:1px solid var(--linea-osc)}
-.marca{display:flex;align-items:center;gap:12px;color:var(--hueso);text-decoration:none;font-weight:600}
-.sello-ag{display:block;height:20px;width:auto;flex-shrink:0}
-.links{display:flex;gap:26px;font-size:15px}
-.links a{color:#CFC8BA;text-decoration:none}.links a:hover,.links a.on{color:var(--hueso)}
-.links a.on{border-bottom:1px solid var(--rosa)}
-.hero{padding:52px 0 44px}
-.hero .mono{color:var(--rosa)}
-.hero h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(34px,5vw,54px);line-height:1.06;margin:14px 0 14px;max-width:780px}
-.hero p{color:#CFC8BA;max-width:640px;margin:0}
-.lista{padding:8px 0 0}
-.art{display:grid;grid-template-columns:110px 1fr 180px;gap:26px;padding:26px 0;border-bottom:1px solid var(--linea);text-decoration:none;color:inherit}
-.art:hover h2{color:var(--burdeos)}
-.art .n{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--gris)}
-.art .n b{display:block;font-size:30px;color:var(--burdeos);font-weight:500;margin-bottom:2px}
-.art h2{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:25px;line-height:1.2;margin:0 0 8px}
-.art p{margin:0;color:#3d3830;font-size:15.5px}
-.art .meta{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--gris);text-align:right;line-height:1.9;text-transform:uppercase}
-.cta{margin:40px 0 56px;background:var(--burdeos);color:var(--hueso);padding:26px 30px;display:flex;justify-content:space-between;align-items:center;gap:18px;border-radius:2px;flex-wrap:wrap}
-.cta .t{font-family:'Fraunces',Georgia,serif;font-size:23px;font-weight:600}
-.btn{display:inline-block;background:var(--hueso);color:var(--burdeos);padding:12px 20px;font-weight:600;border-radius:2px;font-size:15px;text-decoration:none}
-.cab{padding:44px 0 36px}
-.cab .mono{color:var(--rosa)}
-.cab h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(32px,4.6vw,48px);line-height:1.1;margin:14px 0 18px;max-width:800px}
-.autor{display:flex;align-items:center;gap:12px;font-size:14px;color:#CFC8BA}
-.autor img{width:40px;height:40px;border-radius:50%;object-fit:cover}
-article.cuerpo{max-width:720px;margin:0 auto;padding:36px 24px 8px}
-article.cuerpo h2{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:27px;line-height:1.2;margin:34px 0 10px}
-article.cuerpo h3{font-size:19px;margin:26px 0 8px}
-article.cuerpo p{margin:0 0 18px}
-.volver{display:inline-block;margin:0 0 8px;color:#CFC8BA;text-decoration:none}
-.reel{display:inline-block;margin:6px 0 22px;font-family:'IBM Plex Mono',monospace;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
-.dato{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:16px 0;margin:10px 0 24px;display:flex;gap:18px;align-items:baseline}
-.dato b{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:36px;color:var(--burdeos);white-space:nowrap}
-.dato span{font-size:14px;color:var(--gris)}
-.frase{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:25px;line-height:1.25;border-left:2px solid var(--burdeos);padding-left:16px;margin:26px 0 28px}
-.faq{max-width:720px;margin:0 auto;padding:0 24px}
-.faq h2{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:25px;margin:24px 0 6px}
-.faq details{border-bottom:1px solid var(--linea);padding:14px 0}
-.faq summary{cursor:pointer;font-weight:600}
-.faq details p{margin:10px 0 0}
-.estrecho{max-width:720px;margin:0 auto;padding:0 24px}
-footer{border-top:1px solid var(--linea-osc)}
-.pie{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:26px 24px;font-size:14px;color:#CFC8BA}
-.pie a{color:#CFC8BA;text-decoration:none;margin-left:18px}
-.pie nav{display:flex;flex-wrap:wrap;row-gap:8px}
-@media (max-width:760px){
- .links a:not(.on){display:none}
- .art{grid-template-columns:1fr;gap:6px}
- .art .n b{display:inline;font-size:22px;margin-right:8px}
- .art .meta{text-align:left}
- .cta{padding:20px}
- .pie a{margin:0 14px 0 0}
-}
-</style>
+<link rel="preload" href="/fuentes/InstrumentSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/maquetas.css">
+<link rel="stylesheet" href="/css/opcion-b.css">
+<link rel="stylesheet" href="/css/extra.css">
 </head>
-<body>
-<header class="oscuro"><div class="wrap"><div class="nav">
- <a class="marca" href="/"><img class="sello-ag" src="/img/ag-oro.svg" alt="" aria-hidden="true" width="42" height="20" style="height:20px"><span>Almudena Gázquez</span></a>
- <nav class="links" aria-label="Principal"><a href="/#caso">Casos</a><a href="/#proceso">Cómo trabajo</a><a class="on" href="/blog/">Blog</a><a href="/#faq">Preguntas</a></nav>
-</div>
-<div class="cab"><a class="volver mono" href="/blog/">← Blog</a>
- <div class="mono">Persona clave · 4 min de lectura</div>
- <h1>Interrupciones en el trabajo: todos acuden a quien más sabe</h1>
- <div class="autor"><img src="/img/almudena.jpg" alt="Almudena Gázquez, consultora de implantación de IA en empresas">Almudena Gázquez · 14 oct 2026</div>
-</div></div></header>
+<body class="b b-articulo">
+<header class="cab"><div class="wrap">
+  <a class="marca" href="/"><img src="/img/ag-oro-viejo.svg" alt="AG" width="63" height="30"><span>Almudena Gázquez<i>IA para empresas</i></span></a>
+  <nav class="menu" aria-label="Principal"><a href="/#areas">Por áreas</a><a href="/#trabajamos">Cómo trabajamos</a><a href="/diagnostico/">Diagnóstico 360º</a><a href="/#sobre">Sobre mí</a><a href="/#preguntas">Preguntas</a><a href="/blog/">Blog</a></nav>
+  <a class="btn btn-oro sm" href="/calculadora/?origen=blog-cabecera" data-evento="clic_calculadora">Horas y dinero →</a>
+  <details class="menu-movil"><summary class="burger" aria-label="Menú"><i></i></summary><nav aria-label="Menú del móvil"><a href="/#areas">Por áreas</a><a href="/#trabajamos">Cómo trabajamos</a><a href="/diagnostico/">Diagnóstico 360º</a><a href="/#sobre">Sobre mí</a><a href="/#preguntas">Preguntas</a><a href="/blog/">Blog</a><a href="/calculadora/?origen=blog-cabecera-movil" data-evento="clic_calculadora">Calcula horas y dinero perdidos →</a></nav></details>
+</div></header>
 <main>
-<article class="cuerpo">
+<section class="blanco" style="padding:56px 0 30px"><div class="wrap articulo">
+  <p class="volver"><a class="btn-texto" href="/blog/">← Blog</a></p><span class="label" style="display:block;margin-top:22px">Persona clave · 4 min de lectura</span><h1>Interrupciones en el trabajo: todos acuden a quien más sabe</h1><span class="hilo"></span>
+  <div class="autor"><img src="/img/almudena.jpg" alt="Almudena Gázquez, consultora de implantación de IA en empresas">Almudena Gázquez · 14 oct 2026</div>
+</div></section>
+<section class="blanco" style="padding-top:0"><div class="wrap articulo">
+<article class="cuerpo-art">
 
 <p>Si mañana se va quien más sabe de tu empresa, ¿qué se para? Casi todo, porque lo que sabe no está escrito en ningún sitio. Pero no hace falta que se vaya para que cueste dinero: las <strong>interrupciones en el trabajo</strong> se lo están quitando hoy.</p>
 <div class="dato"><b>más de 7.500 €</b><span>Una hora y media al día contestando dudas son más de 7.500 € al año con el coste laboral medio en España (26,18 € por hora efectiva, INE, 2.º trimestre de 2026).</span></div>
@@ -211,12 +151,20 @@ footer{border-top:1px solid var(--linea-osc)}
 <ul><li><a href="https://www.ine.es/dyngs/Prensa/ETCL2T26.htm">INE, Encuesta Trimestral de Coste Laboral, 2.º trimestre de 2026 (nota de prensa)</a></li><li><a href="https://www.microsoft.com/en-us/worklab/work-trend-index/breaking-down-infinite-workday">Microsoft, Work Trend Index 2025, «Breaking down the infinite workday»</a></li><li><a href="https://www.atlassian.com/blog/state-of-teams-2025">Atlassian, State of Teams 2025</a></li></ul>
 
 </article>
-<section class="faq"><h2>Preguntas frecuentes</h2><details><summary>¿Cuánto cuestan las interrupciones en el trabajo de quien más sabe?</summary><p>Si pierde una hora y media al día contestando dudas, son 39,27 € al día, 628,32 € al mes y 7.539,84 € al año con el coste laboral medio en España (26,18 € por hora efectiva, INE, 2.º trimestre de 2026). Es una estimación que valora su hora como la de cualquier empleado.</p></details><details><summary>¿De dónde salen los 26,18 € por hora?</summary><p>Del INE (Encuesta Trimestral de Coste Laboral, 2.º trimestre de 2026). A la empresa un empleado medio le cuesta 3.388 € al mes con la Seguridad Social, y el INE lo reparte entre las horas que se trabajan de verdad. Es una media de España, no la de un puesto concreto.</p></details><details><summary>¿Por qué todo el mundo pregunta a la misma persona?</summary><p>Porque lo que sabe no está escrito en ningún sitio, así que la forma más rápida de conseguirlo es preguntarle. Según Atlassian (State of Teams 2025, 12.000 trabajadores del conocimiento y 200 directivos), equipos y directivos dedican en torno al 25 % de su semana a buscar respuestas.</p></details></section>
-<div class="estrecho"><div class="cta"><span class="t">¿Te pasa en tu empresa?</span><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSd7LJzN3R7xlhTs985ao5KVqieJXNlXOk1srVrcomaGP_C2lA/viewform?usp=pp_url&entry.1998185425=blog-interrupciones-en-el-trabajo" target="_blank" rel="noopener">Diagnóstico 360º gratuito · Reservar</a></div></div>
+<div class="faq-art"><h2>Preguntas frecuentes</h2><details><summary>¿Cuánto cuestan las interrupciones en el trabajo de quien más sabe?</summary><p>Si pierde una hora y media al día contestando dudas, son 39,27 € al día, 628,32 € al mes y 7.539,84 € al año con el coste laboral medio en España (26,18 € por hora efectiva, INE, 2.º trimestre de 2026). Es una estimación que valora su hora como la de cualquier empleado.</p></details><details><summary>¿De dónde salen los 26,18 € por hora?</summary><p>Del INE (Encuesta Trimestral de Coste Laboral, 2.º trimestre de 2026). A la empresa un empleado medio le cuesta 3.388 € al mes con la Seguridad Social, y el INE lo reparte entre las horas que se trabajan de verdad. Es una media de España, no la de un puesto concreto.</p></details><details><summary>¿Por qué todo el mundo pregunta a la misma persona?</summary><p>Porque lo que sabe no está escrito en ningún sitio, así que la forma más rápida de conseguirlo es preguntarle. Según Atlassian (State of Teams 2025, 12.000 trabajadores del conocimiento y 200 directivos), equipos y directivos dedican en torno al 25 % de su semana a buscar respuestas.</p></details></div>
+</div></section>
+<section class="crema"><div class="wrap"><div class="banda-calc dest" style="margin-top:0">
+    <div><span class="label">Calculadora gratuita</span><h3 class="dest-tit">¿Cuánto dinero se te va en tareas a mano?</h3><p>Responde con unos toques y mira cuántas horas y euros se van cada mes, con el coste real por hora de tu sector.</p></div>
+    <div><a class="btn btn-oro" href="/calculadora/?origen=blog-interrupciones-en-el-trabajo" data-evento="clic_calculadora">Calcula horas y dinero perdidos →</a><span class="btn-sub">Gratis · 2 minutos · datos del INE</span></div>
+  </div>
+  <p class="mas-diag">¿Te pasa en tu empresa? <a class="btn-texto" href="/diagnostico/?origen=blog-interrupciones-en-el-trabajo" data-evento="clic_diagnostico">Reservar Diagnóstico 360º →</a></p>
+</div></section>
 </main>
-<footer class="oscuro"><div class="wrap pie">
- <span>Almudena Gázquez · IA para empresas</span>
- <nav aria-label="Legal y contacto"><a href="mailto:ag@almudenagazquez.com">ag@almudenagazquez.com</a><a href="https://www.instagram.com/almudena.gazquez.ia/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@almudenagazquez" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/profile.php?id=61594792235784" target="_blank" rel="noopener">Facebook</a><a href="https://www.linkedin.com/in/almudena-g%C3%A1zquez-580327439" target="_blank" rel="noopener">LinkedIn</a><a href="/calculadora/?origen=blog-pie">Calculadora</a><a href="/aviso-legal.html">Aviso legal</a><a href="/privacidad.html">Privacidad</a><a href="/cookies.html">Cookies</a></nav>
+<footer class="pie"><div class="wrap">
+  <div><img src="/img/ag-oro-viejo.svg" alt="AG" style="height:34px;margin-bottom:12px"><p><b>Almudena Gázquez · IA para empresas</b></p><p class="small">Implantación de IA en empresas de 20 a 400 empleados.</p><p class="small" style="margin-top:8px">Web sin cookies ni rastreadores.</p></div>
+  <div><h4>Síguenos en</h4><a href="https://www.instagram.com/almudena.gazquez.ia/" target="_blank" rel="noopener" data-evento="clic_red">Instagram · @almudena.gazquez.ia</a><a href="https://www.youtube.com/@almudenagazquez" target="_blank" rel="noopener" data-evento="clic_red">YouTube · un vídeo corto cada día</a><a href="https://www.facebook.com/profile.php?id=61594792235784" target="_blank" rel="noopener" data-evento="clic_red">Facebook · Almudena Gázquez</a><a href="https://www.linkedin.com/in/almudena-g%C3%A1zquez-580327439" target="_blank" rel="noopener" data-evento="clic_red">LinkedIn · Almudena Gázquez</a></div>
+  <div><h4>Contacto</h4><a href="mailto:ag@almudenagazquez.com" data-evento="clic_correo">ag@almudenagazquez.com</a><a href="tel:+34613865925" data-evento="clic_telefono">613 86 59 25</a><a href="https://wa.me/34613865925?text=Hola%2C%20Almudena.%20Vengo%20de%20tu%20web%20y%20tengo%20una%20duda%20antes%20de%20reservar%20el%20Diagn%C3%B3stico%20360%C2%BA" target="_blank" rel="noopener" data-evento="clic_reservar_whatsapp">WhatsApp (dudas antes de reservar)</a><a href="/calculadora/?origen=blog-pie" data-evento="clic_calculadora">Calculadora de horas perdidas</a><a href="/blog/">Blog</a></div>
+  <div class="legal"><span>© 2026 Almudena Gázquez</span><span><a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/cookies.html">Cookies</a></span></div>
 </div></footer>
 </body>
 </html>

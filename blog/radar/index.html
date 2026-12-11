@@ -54,91 +54,32 @@
  ]
 }
 </script>
-<style>
-@font-face{font-family:'Fraunces';src:url('/fuentes/Fraunces.ttf') format('truetype');font-weight:100 900;font-display:swap}
-@font-face{font-family:'Work Sans';src:url('/fuentes/WorkSans.ttf') format('truetype');font-weight:100 900;font-display:swap}
-@font-face{font-family:'IBM Plex Mono';src:url('/fuentes/IBMPlexMono-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
-:root{--burdeos:#5C1A28;--rosa:#D9A9B0;--tinta:#141210;--hueso:#EDE9E0;--papel:#F6F3EC;--gris:#6E675C;--linea:rgba(20,18,16,.14);--linea-osc:rgba(237,233,224,.14);--max:1080px}
-*{box-sizing:border-box}
-body{margin:0;background:var(--hueso);color:var(--tinta);font-family:'Work Sans',system-ui,sans-serif;font-size:17px;line-height:1.65}
-a{color:var(--burdeos)}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase}
-.oscuro{background:var(--tinta);color:var(--hueso)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0;border-bottom:1px solid var(--linea-osc)}
-.marca{display:flex;align-items:center;gap:12px;color:var(--hueso);text-decoration:none;font-weight:600}
-.sello-ag{display:block;height:20px;width:auto;flex-shrink:0}
-.links{display:flex;gap:26px;font-size:15px}
-.links a{color:#CFC8BA;text-decoration:none}.links a:hover,.links a.on{color:var(--hueso)}
-.links a.on{border-bottom:1px solid var(--rosa)}
-.hero{padding:52px 0 44px}
-.hero .mono{color:var(--rosa)}
-.hero h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(34px,5vw,54px);line-height:1.06;margin:14px 0 14px;max-width:780px}
-.hero p{color:#CFC8BA;max-width:640px;margin:0}
-.lista{padding:8px 0 0}
-.art{display:grid;grid-template-columns:110px 1fr 180px;gap:26px;padding:26px 0;border-bottom:1px solid var(--linea);text-decoration:none;color:inherit}
-.art:hover h2{color:var(--burdeos)}
-.art .n{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--gris)}
-.art .n b{display:block;font-size:30px;color:var(--burdeos);font-weight:500;margin-bottom:2px}
-.art h2{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:25px;line-height:1.2;margin:0 0 8px}
-.art p{margin:0;color:#3d3830;font-size:15.5px}
-.art .meta{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--gris);text-align:right;line-height:1.9;text-transform:uppercase}
-.cta{margin:40px 0 56px;background:var(--burdeos);color:var(--hueso);padding:26px 30px;display:flex;justify-content:space-between;align-items:center;gap:18px;border-radius:2px;flex-wrap:wrap}
-.cta .t{font-family:'Fraunces',Georgia,serif;font-size:23px;font-weight:600}
-.btn{display:inline-block;background:var(--hueso);color:var(--burdeos);padding:12px 20px;font-weight:600;border-radius:2px;font-size:15px;text-decoration:none}
-.cab{padding:44px 0 36px}
-.cab .mono{color:var(--rosa)}
-.cab h1{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:clamp(32px,4.6vw,48px);line-height:1.1;margin:14px 0 18px;max-width:800px}
-.autor{display:flex;align-items:center;gap:12px;font-size:14px;color:#CFC8BA}
-.autor img{width:40px;height:40px;border-radius:50%;object-fit:cover}
-article.cuerpo{max-width:720px;margin:0 auto;padding:36px 24px 8px}
-article.cuerpo h2{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:27px;line-height:1.2;margin:34px 0 10px}
-article.cuerpo h3{font-size:19px;margin:26px 0 8px}
-article.cuerpo p{margin:0 0 18px}
-.volver{display:inline-block;margin:0 0 8px;color:#CFC8BA;text-decoration:none}
-.reel{display:inline-block;margin:6px 0 22px;font-family:'IBM Plex Mono',monospace;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
-.dato{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:16px 0;margin:10px 0 24px;display:flex;gap:18px;align-items:baseline}
-.dato b{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:36px;color:var(--burdeos);white-space:nowrap}
-.dato span{font-size:14px;color:var(--gris)}
-.frase{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:25px;line-height:1.25;border-left:2px solid var(--burdeos);padding-left:16px;margin:26px 0 28px}
-.faq{max-width:720px;margin:0 auto;padding:0 24px}
-.faq h2{font-family:'Fraunces',Georgia,serif;font-weight:600;font-size:25px;margin:24px 0 6px}
-.faq details{border-bottom:1px solid var(--linea);padding:14px 0}
-.faq summary{cursor:pointer;font-weight:600}
-.faq details p{margin:10px 0 0}
-.estrecho{max-width:720px;margin:0 auto;padding:0 24px}
-footer{border-top:1px solid var(--linea-osc)}
-.pie{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;padding:26px 24px;font-size:14px;color:#CFC8BA}
-.pie a{color:#CFC8BA;text-decoration:none;margin-left:18px}
-.pie nav{display:flex;flex-wrap:wrap;row-gap:8px}
-@media (max-width:760px){
- .links a:not(.on){display:none}
- .art{grid-template-columns:1fr;gap:6px}
- .art .n b{display:inline;font-size:22px;margin-right:8px}
- .art .meta{text-align:left}
- .cta{padding:20px}
- .pie a{margin:0 14px 0 0}
-}
-</style>
+<link rel="preload" href="/fuentes/InstrumentSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/maquetas.css">
+<link rel="stylesheet" href="/css/opcion-b.css">
+<link rel="stylesheet" href="/css/extra.css">
 </head>
-<body>
-<header class="oscuro"><div class="wrap"><div class="nav">
- <a class="marca" href="/"><img class="sello-ag" src="/img/ag-oro.svg" alt="" aria-hidden="true" width="42" height="20" style="height:20px"><span>Almudena Gázquez</span></a>
- <nav class="links" aria-label="Principal"><a href="/#caso">Casos</a><a href="/#proceso">Cómo trabajo</a><a class="on" href="/blog/">Blog</a><a href="/#faq">Preguntas</a></nav>
-</div>
-<div class="hero"><div class="mono">El Radar · Noticiero IA</div>
- <h1>Lo importante de la IA para tu empresa esta semana.</h1>
- <p>Cada martes, las noticias de IA que le interesan a tu empresa, con su fuente oficial.</p>
-</div></div></header>
-<main class="wrap">
-<div class="lista">
-<a class="art" href="/blog/marca-invisible-de-la-ia/"><div class="n"><b>4</b>Vol.</div><div><h2>La IA tendrá que llevar una marca invisible: qué cambia en tu empresa</h2><p>Lo que crea una inteligencia artificial va a llevar una marca invisible. Si tu empresa hace anuncios, fotos o textos con IA, la respuesta corta es esta: no la pones tú, la pone la herramienta. Lo que te toca es elegir…</p></div><div class="meta">03 nov 2026<br>3 min de lectura</div></a>
-<a class="art" href="/blog/claude-en-gemini-enterprise/"><div class="n"><b>1</b>Vol.</div><div><h2>Claude ya está dentro de Gemini Enterprise: qué cambia</h2><p>Si tu empresa usa Google y te preguntas si puedes usar Claude, la respuesta corta es esta: sí, siempre que tengáis Gemini Enterprise, la suscripción de empresa de Google. Desde el 15 de octubre de 2026, quien administra…</p></div><div class="meta">27 oct 2026<br>4 min de lectura</div></a>
-</div>
+<body class="b b-radar">
+<header class="cab"><div class="wrap">
+  <a class="marca" href="/"><img src="/img/ag-oro-viejo.svg" alt="AG" width="63" height="30"><span>Almudena Gázquez<i>IA para empresas</i></span></a>
+  <nav class="menu" aria-label="Principal"><a href="/#areas">Por áreas</a><a href="/#trabajamos">Cómo trabajamos</a><a href="/diagnostico/">Diagnóstico 360º</a><a href="/#sobre">Sobre mí</a><a href="/#preguntas">Preguntas</a><a href="/blog/">Blog</a></nav>
+  <a class="btn btn-oro sm" href="/calculadora/?origen=radar-cabecera" data-evento="clic_calculadora">Horas y dinero →</a>
+  <details class="menu-movil"><summary class="burger" aria-label="Menú"><i></i></summary><nav aria-label="Menú del móvil"><a href="/#areas">Por áreas</a><a href="/#trabajamos">Cómo trabajamos</a><a href="/diagnostico/">Diagnóstico 360º</a><a href="/#sobre">Sobre mí</a><a href="/#preguntas">Preguntas</a><a href="/blog/">Blog</a><a href="/calculadora/?origen=radar-cabecera-movil" data-evento="clic_calculadora">Calcula horas y dinero perdidos →</a></nav></details>
+</div></header>
+<main>
+<section class="hero blanco" style="padding:72px 0"><div class="wrap" style="display:block">
+  <span class="label">El Radar · Noticiero IA</span><h1>Lo importante de la IA para tu empresa esta semana.</h1><span class="hilo"></span><p class="lead">Cada martes, las noticias de IA que le interesan a tu empresa, con su fuente oficial.</p>
+</div></section>
+<section class="crema"><div class="wrap"><div class="arts">
+<a class="art-fila destacada" href="/blog/marca-invisible-de-la-ia/"><div class="n"><b>4</b>Vol.</div><div><h2 class="t">La IA tendrá que llevar una marca invisible: qué cambia en tu empresa</h2><p class="d">Lo que crea una inteligencia artificial va a llevar una marca invisible. Si tu empresa hace anuncios, fotos o textos con IA, la respuesta corta es esta: no la pones tú, la pone la herramienta. Lo que te toca es elegir…</p></div><div class="meta">03 nov 2026<br>3 min de lectura</div></a>
+<a class="art-fila" href="/blog/claude-en-gemini-enterprise/"><div class="n"><b>1</b>Vol.</div><div><h2 class="t">Claude ya está dentro de Gemini Enterprise: qué cambia</h2><p class="d">Si tu empresa usa Google y te preguntas si puedes usar Claude, la respuesta corta es esta: sí, siempre que tengáis Gemini Enterprise, la suscripción de empresa de Google. Desde el 15 de octubre de 2026, quien administra…</p></div><div class="meta">27 oct 2026<br>4 min de lectura</div></a>
+</div><p style="margin-top:22px"><a class="btn-texto" href="/blog/">← Todo el blog</a></p></div></section>
 </main>
-<footer class="oscuro"><div class="wrap pie">
- <span>Almudena Gázquez · IA para empresas</span>
- <nav aria-label="Legal y contacto"><a href="mailto:ag@almudenagazquez.com">ag@almudenagazquez.com</a><a href="https://www.instagram.com/almudena.gazquez.ia/" target="_blank" rel="noopener">Instagram</a><a href="https://www.youtube.com/@almudenagazquez" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/profile.php?id=61594792235784" target="_blank" rel="noopener">Facebook</a><a href="https://www.linkedin.com/in/almudena-g%C3%A1zquez-580327439" target="_blank" rel="noopener">LinkedIn</a><a href="/calculadora/?origen=blog-pie">Calculadora</a><a href="/aviso-legal.html">Aviso legal</a><a href="/privacidad.html">Privacidad</a><a href="/cookies.html">Cookies</a></nav>
+<footer class="pie"><div class="wrap">
+  <div><img src="/img/ag-oro-viejo.svg" alt="AG" style="height:34px;margin-bottom:12px"><p><b>Almudena Gázquez · IA para empresas</b></p><p class="small">Implantación de IA en empresas de 20 a 400 empleados.</p><p class="small" style="margin-top:8px">Web sin cookies ni rastreadores.</p></div>
+  <div><h4>Síguenos en</h4><a href="https://www.instagram.com/almudena.gazquez.ia/" target="_blank" rel="noopener" data-evento="clic_red">Instagram · @almudena.gazquez.ia</a><a href="https://www.youtube.com/@almudenagazquez" target="_blank" rel="noopener" data-evento="clic_red">YouTube · un vídeo corto cada día</a><a href="https://www.facebook.com/profile.php?id=61594792235784" target="_blank" rel="noopener" data-evento="clic_red">Facebook · Almudena Gázquez</a><a href="https://www.linkedin.com/in/almudena-g%C3%A1zquez-580327439" target="_blank" rel="noopener" data-evento="clic_red">LinkedIn · Almudena Gázquez</a></div>
+  <div><h4>Contacto</h4><a href="mailto:ag@almudenagazquez.com" data-evento="clic_correo">ag@almudenagazquez.com</a><a href="tel:+34613865925" data-evento="clic_telefono">613 86 59 25</a><a href="https://wa.me/34613865925?text=Hola%2C%20Almudena.%20Vengo%20de%20tu%20web%20y%20tengo%20una%20duda%20antes%20de%20reservar%20el%20Diagn%C3%B3stico%20360%C2%BA" target="_blank" rel="noopener" data-evento="clic_reservar_whatsapp">WhatsApp (dudas antes de reservar)</a><a href="/calculadora/?origen=radar-pie" data-evento="clic_calculadora">Calculadora de horas perdidas</a><a href="/blog/">Blog</a></div>
+  <div class="legal"><span>© 2026 Almudena Gázquez</span><span><a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/cookies.html">Cookies</a></span></div>
 </div></footer>
 </body>
 </html>

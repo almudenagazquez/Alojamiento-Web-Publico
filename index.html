@@ -96,671 +96,236 @@
   ]
 }
 </script>
-
-<style>
-  /* Tipografías alojadas en la propia web: sin llamadas a terceros ni cookies */
-  @font-face { font-family: 'Fraunces'; src: url('fuentes/Fraunces.ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
-  @font-face { font-family: 'Work Sans'; src: url('fuentes/WorkSans.ttf') format('truetype'); font-weight: 100 900; font-display: swap; }
-  @font-face { font-family: 'IBM Plex Mono'; src: url('fuentes/IBMPlexMono-Medium.ttf') format('truetype'); font-weight: 500; font-display: swap; }
-
-  :root {
-    --burdeos: #5C1A28;
-    --rosa: #D9A9B0;
-    --oliva: #565C34;
-    --tinta: #141210;
-    --hueso: #EDE9E0;
-    --papel: #F6F3EC;
-    --texto2: #4A453D;
-    --gris: #6E675C;
-    --linea: rgba(20, 18, 16, 0.14);
-    --linea-osc: rgba(237, 233, 224, 0.14);
-    --oro: #C9A253; /* oro cepillado: botones de la calculadora y AG (Almudena, 14/10/2026) */ --oro-claro: #D8B568;
-    --oro-cepillado: repeating-linear-gradient(0deg, rgba(255,255,255,.07) 0 1px, transparent 1px 2px, rgba(70,45,10,.05) 2px 3px), linear-gradient(115deg, #A47C35 0%, #C9A458 22%, #E6CC8C 42%, #F1DFAA 50%, #D9B871 64%, #B48D42 84%, #CFAF68 100%);
-    --max: 1160px;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body { margin: 0; background: var(--hueso); color: var(--tinta); font-family: 'Work Sans', system-ui, sans-serif; font-size: 17px; line-height: 1.6; }
-  img { max-width: 100%; display: block; }
-  a { color: inherit; }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 32px; }
-  .serif { font-family: 'Fraunces', Georgia, serif; font-weight: 600; letter-spacing: -0.015em; }
-  .mono { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-weight: 500; }
-  .label { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-weight: 500; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
-  h1, h2, h3 { margin: 0; }
-  h2 { font-family: 'Work Sans', sans-serif; font-weight: 600; font-size: 32px; line-height: 1.2; letter-spacing: -0.01em; }
-  p { margin: 0; }
-
-  /* Sello */
-  .sello { width: 40px; height: 40px; border-radius: 2px; display: inline-flex; align-items: center; justify-content: center; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 18px; flex-shrink: 0; }
-  .sello-ag { display: block; height: 24px; width: auto; flex-shrink: 0; }
-  .sello-claro { background: var(--burdeos); color: var(--hueso); }
-  .sello-osc { background: var(--hueso); color: var(--burdeos); }
-
-  /* Botones (el burdeos nunca sobre negro: en oscuro se invierte) */
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 0 26px; border-radius: 2px; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; white-space: nowrap; }
-  .btn-claro { background: var(--burdeos); color: var(--hueso); }
-  .btn-claro:hover { background: #4A1420; }
-  .btn-osc { background: var(--hueso); color: var(--burdeos); }
-  .btn-osc:hover { background: #fff; }
-
-  /* Cabecera + hero (banda oscura) */
-  .oscuro { background: var(--tinta); color: var(--hueso); }
-  .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 22px 0; border-bottom: 1px solid var(--linea-osc); }
-  .marca { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-  .marca-nombre { font-weight: 600; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; line-height: 1.2; }
-  .marca-servicio { font-size: 10px; color: #A39B8E; }
-  .nav-links { display: flex; align-items: center; gap: 26px; font-size: 15px; white-space: nowrap; }
-  .marca-nombre { white-space: nowrap; }
-  @media (max-width: 1180px) { .nav-links { gap: 16px; font-size: 14px; } }
-  .nav-links a { text-decoration: none; color: #CFC8BA; }
-  .nav-links a:hover { color: var(--hueso); }
-
-  .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 56px; align-items: end; padding-top: 72px; }
-  .hero-texto { padding-bottom: 80px; display: flex; flex-direction: column; gap: 28px; }
-  .hero h1 { font-size: 60px; line-height: 1.04; }
-  .hero h1 em { font-style: normal; color: var(--rosa); }
-  .hero-sub { font-size: 19px; color: #CFC8BA; max-width: 520px; }
-  .hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 18px; }
-  .hero-nota { color: #A39B8E; font-size: 11px; }
-  .hero-foto { align-self: end; }
-  .hero-foto img { width: 100%; max-width: 440px; margin-left: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; }
-
-  /* Franja de cifras */
-  .cifras { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--linea-osc); }
-  .cifras > div { padding: 22px 0; border-right: 1px solid var(--linea-osc); padding-left: 24px; }
-  .cifras > div:first-child { padding-left: 0; }
-  .cifras > div:last-child { border-right: 0; }
-  .cifras .mono { font-size: 22px; color: var(--hueso); }
-  .cifras .txt { font-size: 13px; color: #A39B8E; }
-
-  /* Secciones claras */
-  section { padding: 104px 0; }
-  .alt { background: var(--papel); }
-  .cabecera { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 56px; margin-bottom: 56px; align-items: end; }
-  .cabecera .label { color: var(--burdeos); margin-bottom: 14px; display: block; }
-  .cabecera p { color: var(--texto2); }
-
-  /* Sección Casos: fondo burdeos, tarjeta blanca sin tocar */
-  #caso { background: var(--burdeos); }
-  #caso .cabecera .label { color: var(--rosa); }
-  #caso h2 { color: var(--papel); }
-  #caso .cabecera p { color: var(--papel); opacity: 0.9; }
-
-  /* Síntomas */
-  .sintomas { border-top: 1px solid var(--tinta); }
-  .sintoma { display: grid; grid-template-columns: 140px 1fr 1fr; gap: 32px; padding: 28px 0; border-bottom: 1px solid var(--linea); align-items: baseline; }
-  .sintoma .label { color: var(--gris); }
-  .sintoma h3 { font-size: 21px; font-weight: 600; line-height: 1.3; }
-  .sintoma p { color: var(--texto2); font-size: 16px; }
-
-  /* Ficha de caso */
-  .ficha { background: #fff; border: 1px solid var(--linea); }
-  .ficha-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 24px 32px; border-bottom: 1px solid var(--linea); }
-  .ficha-cab .serif { font-size: 22px; }
-  .ficha-cab .label { color: var(--burdeos); }
-  .ficha-cifras { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--linea); }
-  .ficha-cifras > div { padding: 28px 32px; border-right: 1px solid var(--linea); }
-  .ficha-cifras > div:last-child { border-right: 0; }
-  .ficha-cifras .mono { font-size: 40px; line-height: 1.1; color: var(--burdeos); }
-  .ficha-cifras .txt { font-size: 14px; color: var(--gris); margin-top: 6px; }
-  .ficha-cuerpo { padding: 28px 32px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
-  .ficha-cuerpo .label { color: var(--oliva); display: block; margin-bottom: 8px; }
-  .ficha-cuerpo p { font-size: 15.5px; color: var(--texto2); }
-
-  /* Proceso como informe */
-  .pasos { border-top: 1px solid var(--tinta); }
-  .paso { display: grid; grid-template-columns: 80px 260px 1fr 180px; gap: 32px; padding: 30px 0; border-bottom: 1px solid var(--linea); align-items: baseline; }
-  .paso .num { color: var(--burdeos); font-size: 15px; }
-  .paso h3 { font-size: 21px; font-weight: 600; }
-  .paso p { color: var(--texto2); font-size: 16px; }
-  .paso .dur { color: var(--gris); text-align: right; }
-
-  /* Diagnóstico 360º */
-  .diag { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
-  .diag h2 { margin-bottom: 20px; }
-  .diag-intro p { color: var(--texto2); margin-bottom: 16px; }
-  .tabla { width: 100%; border-collapse: collapse; background: #fff; border: 1px solid var(--linea); }
-  .tabla th, .tabla td { text-align: left; padding: 18px 24px; border-bottom: 1px solid var(--linea); vertical-align: top; }
-  .tabla th { width: 38%; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gris); }
-  .tabla td { font-size: 16px; }
-  .tabla td.mono { color: var(--burdeos); font-size: 17px; }
-  .tabla tr:last-child th, .tabla tr:last-child td { border-bottom: 0; }
-
-  /* Sobre mí */
-  .sobre { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 64px; align-items: center; }
-  .sobre img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: top; }
-  .sobre .label { color: var(--burdeos); display: block; margin-bottom: 14px; }
-  .sobre h2 { margin-bottom: 22px; }
-  .sobre p { color: var(--texto2); margin-bottom: 16px; }
-  .principios { list-style: none; padding: 0; margin: 28px 0 0; border-top: 1px solid var(--linea); }
-  .principios li { padding: 14px 0; border-bottom: 1px solid var(--linea); display: flex; gap: 18px; font-size: 16px; }
-  .principios .mono { color: var(--oliva); font-size: 13px; padding-top: 2px; }
-  .sobre-izq { display: flex; flex-direction: column; }
-  .sobre .sobre-foto { width: 100%; height: auto; aspect-ratio: 826 / 1130; object-fit: cover; object-position: center bottom; }
-  .trayectoria { background: var(--tinta); color: var(--hueso); padding: 8px 32px; }
-  .tray-fila { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 20px 0; border-bottom: 1px solid var(--linea-osc); }
-  .tray-fila:last-child { border-bottom: 0; }
-  .tray-fila .label { color: #A39B8E; font-size: 11px; }
-  .tray-fila .mono { font-size: 22px; }
-  .tray-fila .txt { font-size: 14px; color: #CFC8BA; }
-  .tray-grande { padding: 28px 0; }
-  .tray-grande .mono { font-size: 44px; line-height: 1.1; color: var(--rosa); }
-  .foto-pendiente { aspect-ratio: 4 / 5; border: 1px dashed rgba(92,26,40,0.45); background: #F3E3E6; color: var(--burdeos); display: flex; flex-direction: column; justify-content: center; gap: 10px; padding: 32px; font-size: 15px; }
-  .pendiente { background: #F3E3E6; color: var(--burdeos); padding: 0 4px; }
-
-  /* FAQ */
-  .faq { border-top: 1px solid var(--tinta); }
-  .faq details { border-bottom: 1px solid var(--linea); }
-  .faq summary { list-style: none; cursor: pointer; display: block; position: relative; padding: 24px 40px 24px 0; font-size: 18px; font-weight: 600; }
-  .faq summary::-webkit-details-marker { display: none; }
-  .faq summary::after { content: "+"; position: absolute; right: 0; top: 26px; font-family: 'IBM Plex Mono', monospace; color: var(--burdeos); font-size: 22px; line-height: 1; }
-  .faq details[open] summary::after { content: "–"; }
-  .faq details p { padding: 0 0 24px; color: var(--texto2); max-width: 760px; }
-
-  /* CTA final */
-  .final { text-align: center; padding: 120px 0; }
-  .final .label { color: var(--rosa); display: block; margin-bottom: 20px; }
-  .final h2 { font-family: 'Fraunces', Georgia, serif; font-size: 48px; line-height: 1.1; margin-bottom: 20px; }
-  .final p { color: #CFC8BA; max-width: 560px; margin: 0 auto 36px; }
-
-  footer { border-top: 1px solid var(--linea-osc); padding: 56px 0 40px; font-size: 14px; color: #A39B8E; }
-  .pie { display: grid; grid-template-columns: 1.2fr 1.4fr 1fr; gap: 48px; align-items: start; }
-  .pie a { text-decoration: none; }
-  .pie a:hover { color: var(--hueso); }
-  .pie .marca { display: flex; align-items: center; gap: 12px; color: var(--hueso); }
-  .pie-lema { margin: 16px 0 0; max-width: 300px; line-height: 1.5; }
-  .pie-col .label { display: block; color: var(--rosa); margin-bottom: 18px; }
-  .pie-col ul { list-style: none; margin: 0; padding: 0; }
-  .pie-links li { margin-bottom: 10px; }
-  /* Redes: fichas grandes y claras, una debajo de otra */
-  .redes li { margin-bottom: 12px; }
-  .red { display: flex; align-items: center; gap: 14px; padding: 12px 16px; border: 1px solid var(--linea-osc); border-radius: 2px; color: var(--hueso); transition: border-color .2s, background .2s; }
-  .red:hover { border-color: var(--hueso); background: rgba(237, 233, 224, 0.05); }
-  .red-ico { width: 40px; height: 40px; border-radius: 2px; background: var(--hueso); color: var(--burdeos); display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
-  .red-ico svg { width: 22px; height: 22px; }
-  .red-txt { display: flex; flex-direction: column; line-height: 1.3; }
-  .red-txt strong { font-weight: 600; font-size: 16px; }
-  .red-txt small { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; color: #A39B8E; }
-  .red-ir { margin-left: auto; font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--rosa); }
-  @media (max-width: 900px) {
-    .pie { grid-template-columns: 1fr; gap: 36px; }
-  }
-
-  /* Móvil */
-  @media (max-width: 900px) {
-    .wrap { padding: 0 20px; }
-    .nav-links { display: none; }
-    .nav .btn { padding: 0 16px; font-size: 11px; }
-    .hero { grid-template-columns: 1fr; gap: 0; padding-top: 44px; }
-    .hero-texto { padding-bottom: 40px; }
-    .hero h1 { font-size: 40px; }
-    .hero-foto img { max-width: 100%; margin: 0; aspect-ratio: 1 / 1; }
-    .cifras { grid-template-columns: 1fr 1fr; }
-    .cifras > div { padding: 18px 0 18px 16px; border-bottom: 1px solid var(--linea-osc); }
-    .cifras > div:nth-child(odd) { padding-left: 0; }
-    .cifras > div:nth-child(2) { border-right: 0; }
-    section { padding: 72px 0; }
-    h2 { font-size: 26px; }
-    .cabecera, .diag, .sobre { grid-template-columns: 1fr; gap: 28px; }
-    .sintoma { grid-template-columns: 1fr; gap: 8px; }
-    .ficha-cab { flex-direction: column; padding: 20px; }
-    .ficha-cifras { grid-template-columns: 1fr 1fr; }
-    .ficha-cifras > div { padding: 20px; border-bottom: 1px solid var(--linea); }
-    .ficha-cifras > div:nth-child(2) { border-right: 0; }
-    .ficha-cifras .mono { font-size: 30px; }
-    .ficha-cuerpo { grid-template-columns: 1fr; padding: 20px; gap: 20px; }
-    .paso { grid-template-columns: 48px 1fr; gap: 8px 16px; }
-    .paso p, .paso .dur { grid-column: 2; text-align: left; }
-    .tabla th, .tabla td { display: block; width: 100%; padding: 12px 18px; }
-    .tabla th { border-bottom: 0; padding-bottom: 0; }
-    .final h2 { font-size: 34px; }
-  }
-  /* Acordeón solo en móvil (síntomas y ficha del caso), con <details> nativo: funciona en cualquier navegador y sin JavaScript. En escritorio no se ve.
-     El <summary> NUNCA con display:flex/grid: en iPhone (Safari, Instagram, Chrome de iOS) deja de abrir. El «+» va con position:absolute. */
-  .sintomas-movil, .ficha-cuerpo-movil { display: none; }
-  .acordeon summary { list-style: none; cursor: pointer; display: block; position: relative; -webkit-tap-highlight-color: rgba(92,26,40,0.08); }
-  .acordeon summary::-webkit-details-marker { display: none; }
-  .acordeon summary::after { content: "+"; position: absolute; right: 0; top: 50%; margin-top: -12px; font-family: 'IBM Plex Mono', monospace; font-weight: 500; color: var(--burdeos); font-size: 24px; line-height: 1; }
-  .acordeon[open] summary::after { content: "–"; }
-  .sintomas-movil { border-top: 1px solid var(--tinta); }
-  .sintomas-movil .acordeon { border-bottom: 1px solid var(--linea); }
-  .sintomas-movil summary { padding: 22px 40px 22px 0; }
-  .sintomas-movil summary .label { display: block; color: var(--gris); margin-bottom: 6px; }
-  .sintomas-movil .acordeon-h { display: block; font-size: 20px; font-weight: 600; line-height: 1.3; }
-  .sintomas-movil .acordeon p { color: var(--texto2); font-size: 16px; padding: 0 0 22px; }
-  .ficha-cuerpo-movil { padding: 4px 20px; }
-  .ficha-cuerpo-movil .acordeon { border-bottom: 1px solid var(--linea); }
-  .ficha-cuerpo-movil .acordeon:last-child { border-bottom: 0; }
-  .ficha-cuerpo-movil summary { padding: 16px 40px 16px 0; }
-  .ficha-cuerpo-movil summary .label { color: var(--oliva); }
-  .ficha-cuerpo-movil .acordeon p { font-size: 15.5px; color: var(--texto2); padding: 0 0 16px; }
-  @media (max-width: 900px) {
-    .sintomas, .ficha-cuerpo { display: none; }
-    .sintomas-movil, .ficha-cuerpo-movil { display: block; }
-  }
-  /* Rediseño 08/10/2026 (Manual/2-web-y-embudo.md, «Rediseño de la web»): tinta enmarca · hueso para leer · blanco para la prueba ·
-     burdeos una sola banda · oro cepillado solo en los botones de la calculadora, con letras negras (14/10/2026) */
-  .btn-calc { background: var(--oro-cepillado); color: var(--tinta); border: 1px solid #7E5F25; box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 6px 18px rgba(0,0,0,.28); font-weight: 600; }
-  .btn-calc:hover { filter: brightness(1.06); }
-  .btn-guia { background: repeating-linear-gradient(0deg, rgba(255,255,255,.06) 0 1px, transparent 1px 2px, rgba(40,0,10,.06) 2px 3px), linear-gradient(115deg, #6A1027 0%, #94203F 22%, #C2475F 42%, #DA7A8B 50%, #B23A55 64%, #7E1832 84%, #A42D49 100%); color: #FFF6F2; border: 1px solid #C9707F; box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 0 0 1px rgba(0,0,0,.25), 0 6px 18px rgba(0,0,0,.28); font-weight: 600; text-shadow: 0 1px 1px rgba(60,0,15,.55); }
-  .btn-guia:hover { filter: brightness(1.08); }
-  .nav-calc { background: var(--oro-cepillado); color: var(--tinta) !important; border: 1px solid #7E5F25; padding: 7px 12px; border-radius: 2px; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 12px; letter-spacing: 0.08em; text-decoration: none; }
-  .franja-calc { display: none; background: var(--oro-cepillado); text-align: center; padding: 10px 20px; }
-  .franja-calc a { color: var(--tinta); text-decoration: none; font-family: 'IBM Plex Mono', monospace; font-weight: 500; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; }
-  .hero-cta { display: grid !important; gap: 18px; justify-items: start; }
-  .par { display: grid; gap: 8px; justify-items: start; }
-  .hero-foto { position: relative; align-self: stretch; display: flex; align-items: flex-end; justify-content: flex-end; margin-right: -32px; }
-  .hero-foto img { max-width: none !important; width: 118% !important; height: 100%; max-height: 640px; aspect-ratio: auto !important; object-fit: cover; object-position: top center;
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 30%, #000 82%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 14%, #000 72%, transparent 100%);
-    -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent 0%, #000 30%, #000 82%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 14%, #000 72%, transparent 100%); mask-composite: intersect; }
-  .hero-texto { position: relative; z-index: 1; }
-  .banda-calc { margin-top: 48px; border: 1px solid var(--tinta); border-radius: 2px; padding: 32px 36px; display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: center; background: #fff; }
-  .banda-calc .label { color: var(--burdeos); display: block; margin-bottom: 10px; }
-  .banda-calc h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 28px; line-height: 1.15; margin-bottom: 8px; }
-  .banda-calc p { color: var(--texto2); }
-  .banda-calc .acc { display: grid; gap: 10px; justify-items: center; }
-  .banda-calc .acc .label { color: var(--gris); margin: 0; font-size: 11px; }
-  .depto { background: var(--burdeos); color: var(--hueso); }
-  .depto .cabecera .label { color: var(--rosa); }
-  .depto .cabecera p { color: #E9DCDD; }
-  .areas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .area { background: #fff; color: var(--tinta); border-radius: 2px; padding: 24px; display: grid; gap: 12px; align-content: start; }
-  .area .label { color: var(--oliva); }
-  .area h3 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 25px; line-height: 1.15; }
-  .area .dolor { color: var(--texto2); font-size: 15.5px; }
-  .area .caja { border-top: 1px solid var(--linea); padding-top: 14px; display: grid; gap: 4px; font-size: 14.5px; color: var(--texto2); }
-  .area .caja .label { color: var(--gris); font-size: 10.5px; }
-  .area .caja .mono { font-size: 28px; color: var(--burdeos); }
-  .area .caja small { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--gris); }
-  .pie-ej { margin-top: 18px; font-size: 14px; max-width: 80ch; color: #E9DCDD; opacity: .85; }
-  .estudios { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .estudio { background: #fff; border: 1px solid var(--linea); border-radius: 2px; padding: 22px; display: grid; gap: 10px; align-content: start; }
-  .estudio .mono { font-size: 36px; line-height: 1.1; color: var(--burdeos); }
-  .estudio p { color: var(--texto2); font-size: 15px; }
-  .estudio .fuente { font-family: 'IBM Plex Mono', monospace; font-size: 11px; line-height: 1.5; color: var(--gris); }
-  .estudio .fuente a { color: var(--burdeos); }
-  .pie-datos { margin-top: 18px; font-size: 14px; color: var(--gris); max-width: 80ch; }
-  .tras { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
-  .sin-cookies { margin-top: 28px; font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #8E867A; }
-  .final .acciones { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; }
-  @media (max-width: 900px) {
-    .franja-calc { display: block; }
-    .nav-calc { display: none; }
-    .hero-foto { margin: 0 -20px; }
-    .hero-foto img { width: 100% !important; height: auto; max-height: none; aspect-ratio: 4 / 5 !important;
-      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 12%, #000 70%, transparent 100%);
-      mask-image: linear-gradient(to right, transparent 0%, #000 14%, #000 86%, transparent 100%), linear-gradient(to bottom, transparent 0%, #000 12%, #000 70%, transparent 100%); }
-    .hero-cta, .par { justify-items: stretch; }
-    .hero-cta .btn, .banda-calc .btn, .tras .btn, .final .btn { width: 100%; }
-    .banda-calc { grid-template-columns: minmax(0, 1fr); padding: 24px 20px; }
-    .banda-calc > div { min-width: 0; }
-    .banda-calc .acc { justify-items: stretch; }
-    .btn { white-space: normal; }
-    .nav .btn { white-space: nowrap; }
-    .btn-calc, .btn-guia { font-size: 12px; padding: 0 12px; letter-spacing: 0.06em; }
-    .banda-calc h3 { font-size: 24px; }
-    .areas, .estudios { grid-template-columns: 1fr; }
-  }
-</style>
+<link rel="preload" href="/fuentes/InstrumentSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/maquetas.css">
+<link rel="stylesheet" href="/css/opcion-b.css">
+<link rel="stylesheet" href="/css/extra.css">
 </head>
-<body>
-
-<header class="oscuro">
-  <div class="franja-calc"><a href="calculadora/?origen=web-menu">Horas y dinero → calcula lo que pierdes</a></div>
-  <div class="wrap">
-    <div class="nav">
-      <a class="marca" href="#">
-        <img class="sello-ag" src="/img/ag-oro.svg" alt="" aria-hidden="true" width="50" height="24" style="height:24px">
-        <span>
-          <span class="marca-nombre" style="display:block">Almudena Gázquez</span>
-          <span class="label marca-servicio" style="display:block">IA para empresas</span>
-        </span>
-      </a>
-      <nav class="nav-links" aria-label="Principal">
-        <a href="#areas">Por áreas</a>
-        <a href="#proceso">Cómo trabajamos</a>
-        <a href="#sobre">Sobre mí</a>
-        <a href="#faq">Preguntas</a>
-        <a href="blog/">Blog</a>
-        <a class="nav-calc" href="calculadora/?origen=web-menu">HORAS Y DINERO →</a>
-      </nav>
-      <a class="btn btn-osc" href="https://docs.google.com/forms/d/e/1FAIpQLSd7LJzN3R7xlhTs985ao5KVqieJXNlXOk1srVrcomaGP_C2lA/viewform?usp=pp_url&entry.1998185425=web-cabecera" target="_blank" rel="noopener">Reservar →</a>
-    </div>
-
-    <div class="hero">
-      <div class="hero-texto">
-        <span class="label" style="color:var(--rosa)">Implantación de IA en empresas de 20 a 400 empleados</span>
-        <h1 class="serif">Tu empresa no escala porque <em>TODO</em> depende de ti.</h1>
-        <p class="hero-sub">Implanto IA con tu equipo, sobre lo que ya tienes, para recuperar horas y dinero y que la empresa no dependa de ti.</p>
-        <div class="hero-cta">
-          <div class="par"><a class="btn btn-osc" href="https://docs.google.com/forms/d/e/1FAIpQLSd7LJzN3R7xlhTs985ao5KVqieJXNlXOk1srVrcomaGP_C2lA/viewform?usp=pp_url&entry.1998185425=web-hero" target="_blank" rel="noopener">Reservar Diagnóstico 360º →</a>
-          <span class="label hero-nota">Gratuito · sin compromiso</span></div>
-          <div class="par"><a class="btn btn-calc" href="calculadora/?origen=web-hero">CALCULA HORAS Y DINERO PERDIDOS →</a>
-          <span class="label hero-nota">Gratis · 2 minutos · datos del INE</span></div>
-          <div class="par"><a class="btn btn-guia" href="libro/?origen=web-hero">GUÍA: EL IMPUESTO INVISIBLE →</a>
-          <span class="label hero-nota">Gratis · PDF · 25 minutos</span></div>
-        </div>
-      </div>
-      <div class="hero-foto">
-        <img src="img/almudena.jpg" alt="Almudena Gázquez" width="544" height="680">
-      </div>
-    </div>
-
-    <div class="cifras">
-      <div><div class="mono">GRATIS</div><div class="txt">Diagnóstico 360º</div></div>
-      <div><div class="mono">20–400</div><div class="txt">empleados, cualquier sector</div></div>
-      <div><div class="mono">0 DESPIDOS</div><div class="txt">mi principio: la IA potencia al equipo</div></div>
-      <div><div class="mono">26,18 €/H</div><div class="txt">coste medio de una hora de trabajo en España (INE)</div></div>
-    </div>
-  </div>
-</header>
-
+<body class="b b-portada">
+<header class="cab"><div class="wrap">
+  <a class="marca" href="/"><img src="/img/ag-oro-viejo.svg" alt="AG" width="63" height="30"><span>Almudena Gázquez<i>IA para empresas</i></span></a>
+  <nav class="menu" aria-label="Principal"><a href="/#areas">Por áreas</a><a href="/#trabajamos">Cómo trabajamos</a><a href="/diagnostico/">Diagnóstico 360º</a><a href="/#sobre">Sobre mí</a><a href="/#preguntas">Preguntas</a><a href="/blog/">Blog</a></nav>
+  <a class="btn btn-oro sm" href="/calculadora/?origen=web-cabecera" data-evento="clic_calculadora">Horas y dinero →</a>
+  <details class="menu-movil"><summary class="burger" aria-label="Menú"><i></i></summary><nav aria-label="Menú del móvil"><a href="/#areas">Por áreas</a><a href="/#trabajamos">Cómo trabajamos</a><a href="/diagnostico/">Diagnóstico 360º</a><a href="/#sobre">Sobre mí</a><a href="/#preguntas">Preguntas</a><a href="/blog/">Blog</a><a href="/calculadora/?origen=web-cabecera-movil" data-evento="clic_calculadora">Calcula horas y dinero perdidos →</a></nav></details>
+</div></header>
 <main>
-
-  <section id="sintomas">
-    <div class="wrap">
-      <div class="cabecera">
-        <div>
-          <span class="label">El cuello de botella</span>
-          <h2>Si te reconoces en dos de estos síntomas, el problema no es la tecnología.</h2>
-        </div>
-        <p>Es cómo está montado el trabajo. Antes de implantar nada, se mide dónde están los cuellos de botella que te hacen perder tiempo y dinero. Lo que no se pueda medir, no se automatiza.</p>
+<!-- 1 · Portada -->
+<section class="hero" id="inicio"><div class="wrap">
+  <div>
+    <span class="label">Implantación de IA en empresas de 20 a 400 empleados</span>
+    <h1>Tu empresa no escala porque TODO depende de ti.</h1>
+    <p class="lead">Implanto IA con tu equipo, sobre lo que ya tienes, para recuperar horas y dinero y que la empresa no dependa de ti.</p>
+    <div class="hero-acciones">
+      <a class="btn btn-oro" href="/calculadora/?origen=web-portada" data-evento="clic_calculadora">Calcula horas y dinero perdidos →</a>
+      <span class="btn-sub">Gratis · 2 minutos · datos del INE</span>
+      <div class="hero-secundarias">
+        <a class="btn-texto" href="/diagnostico/?origen=web-portada" data-evento="clic_diagnostico">Reservar Diagnóstico 360º →</a>
+        <a class="btn btn-guia" href="/libro/?origen=web-hero" data-evento="clic_guia">Guía: el impuesto invisible →</a>
       </div>
-      <div class="sintomas">
-        <div class="sintoma">
-          <span class="label">Síntoma 01</span>
-          <h3>Si te vas dos semanas, ¿qué se para?</h3>
-          <p>Las decisiones, las aprobaciones y las dudas pasan por tu mesa. Tu agenda marca el ritmo de toda la empresa.</p>
-        </div>
-        <div class="sintoma">
-          <span class="label">Síntoma 02</span>
-          <h3>Todo pasa por la persona que más sabe.</h3>
-          <p>No siempre eres tú. En finanzas, en compras o en producción, los nuevos esperan a que la misma persona les resuelva cada paso.</p>
-        </div>
-        <div class="sintoma">
-          <span class="label">Síntoma 03</span>
-          <h3>Los errores se descubren tarde.</h3>
-          <p>Cuando alguien se da cuenta, el pedido ya salió, la factura ya se envió o el cliente ya se quejó.</p>
-        </div>
-      </div>
-      <div class="sintomas-movil">
-        <details class="acordeon">
-          <summary><span><span class="label">Síntoma 01</span><span class="acordeon-h">Si te vas dos semanas, ¿qué se para?</span></span></summary>
-          <p>Las decisiones, las aprobaciones y las dudas pasan por tu mesa. Tu agenda marca el ritmo de toda la empresa.</p>
-        </details>
-        <details class="acordeon">
-          <summary><span><span class="label">Síntoma 02</span><span class="acordeon-h">Todo pasa por la persona que más sabe.</span></span></summary>
-          <p>No siempre eres tú. En finanzas, en compras o en producción, los nuevos esperan a que la misma persona les resuelva cada paso.</p>
-        </details>
-        <details class="acordeon">
-          <summary><span><span class="label">Síntoma 03</span><span class="acordeon-h">Los errores se descubren tarde.</span></span></summary>
-          <p>Cuando alguien se da cuenta, el pedido ya salió, la factura ya se envió o el cliente ya se quejó.</p>
-        </details>
-      </div>
-      <div class="banda-calc">
-        <div><span class="label">Calculadora gratuita</span><h3>¿Cuánto dinero se te va en tareas a mano?</h3>
-        <p>Responde con unos toques y mira cuántas horas y euros se van cada mes, con el coste real por hora de tu sector.</p></div>
-        <div class="acc"><a class="btn btn-calc" href="calculadora/?origen=web-sintomas">CALCULA HORAS Y DINERO PERDIDOS →</a><span class="label">Gratis · 2 minutos · datos del INE</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="areas" class="depto">
-    <div class="wrap">
-      <div class="cabecera">
-        <div>
-          <span class="label">Por áreas</span>
-          <h2>Somos el departamento de IA de tu empresa, área por área.</h2>
-        </div>
-        <p>Trabajamos con tu equipo, en tus procesos. Empezamos por donde más dinero se escapa cada día; estas son tres áreas habituales.</p>
-      </div>
-      <div class="areas">
-        <article class="area"><span class="label">Área</span><h3>Administración</h3><p class="dolor">Pedidos, albaranes y facturas que llegan por correo y alguien vuelve a teclear, mientras el resto del trabajo espera.</p>
-          <div class="caja"><span class="label">Ejemplo de cálculo · Distribución y logística · 85 empleados</span><span>La IA lee el correo, carga el pedido y tu equipo solo revisa las excepciones.</span><span class="label" style="color:var(--burdeos)">Dinero que dejas de perder</span><span class="mono">19.400 €/año</span><small>más de 1.600 € al mes · 3 personas × 60 min × 21 jornadas = 63 h × 25,77 €/h</small></div></article>
-        <article class="area"><span class="label">Área</span><h3>Atención y consultas internas</h3><p class="dolor">Cada «¿dónde está…?» y cada «¿cómo va mi expediente?» interrumpe a alguien que estaba haciendo otra cosa, y esas interrupciones se pagan igual.</p>
-          <div class="caja"><span class="label">Ejemplo de cálculo · Servicios profesionales · 40 empleados</span><span>Un asistente interno responde con los documentos de la propia empresa y nadie interrumpe a nadie.</span><span class="label" style="color:var(--burdeos)">Dinero que dejas de perder</span><span class="mono">22.000 €/año</span><small>más de 1.800 € al mes · 6 personas × 30 min × 21 jornadas = 63 h × 29,11 €/h</small></div></article>
-        <article class="area"><span class="label">Área</span><h3>Operaciones y dirección</h3><p class="dolor">El informe semanal se monta a mano copiando de varios Excel: horas de personas que sabrían qué hacer con los datos.</p>
-          <div class="caja"><span class="label">Ejemplo de cálculo · Industria · 150 empleados</span><span>El informe se monta solo y llega revisado.</span><span class="label" style="color:var(--burdeos)">Dinero que dejas de perder</span><span class="mono">31.100 €/año</span><small>más de 2.500 € al mes · 3 personas × 90 min × 21 jornadas = 94,5 h × 27,46 €/h</small></div></article>
-      </div>
-      <p class="pie-ej">Son ejemplos de cálculo con datos del INE (coste laboral por hora efectiva por sector, 2.º trimestre de 2026), no clientes. Se cuentan 21 jornadas al mes y se redondea hacia abajo: es lo que cuesta hoy la tarea, no una promesa de ahorro. En el Diagnóstico 360º lo calculamos con los datos de tu empresa.</p>
-    </div>
-  </section>
-
-  <section id="datos" class="alt">
-    <div class="wrap">
-      <div class="cabecera">
-        <div>
-          <span class="label">Lo que dicen los datos</span>
-          <h2>No hace falta creernos: lo han medido universidades, revistas científicas y el INE.</h2>
-        </div>
-        <p>Investigaciones públicas, con su muestra y su fuente, miden qué pasa cuando los equipos trabajan con IA y cuántas empresas españolas ya la usan.</p>
-      </div>
-      <div class="estudios">
-        <article class="estudio"><span class="mono">21,1 %</span><p>Empresas españolas que usaban IA a principios de 2025; entre las de 50 a 249 empleados, el 30,8 %. La mayoría aún no la usa.</p><span class="fuente">INE, Encuesta TIC en empresas, octubre de 2025. Empresas españolas de 10 o más empleados. <a href="https://ine.es/dyngs/Prensa/ETICCE20241T2025.htm" target="_blank" rel="noopener">Ver la fuente →</a></span></article>
-        <article class="estudio"><span class="mono">+14 %</span><p>Más casos resueltos por hora con asistente de IA en atención al cliente; +34 % en los menos experimentados. Ayuda sobre todo a quien aprende.</p><span class="fuente">Brynjolfsson, Li y Raymond (Stanford y MIT), The Quarterly Journal of Economics, 2025. 5.179 agentes, EE. UU. <a href="https://www.nber.org/papers/w31161" target="_blank" rel="noopener">Ver la fuente →</a></span></article>
-        <article class="estudio"><span class="mono">+12,2 %</span><p>Más tareas, 25,1 % más rápido y mejor, en trabajos adecuados para la IA. En uno que no lo era, 19 % menos aciertos: importa dónde se aplica.</p><span class="fuente">Dell'Acqua et al. (Harvard Business School y BCG), 2023. 758 consultores de BCG. <a href="https://doi.org/10.2139/ssrn.4573321" target="_blank" rel="noopener">Ver la fuente →</a></span></article>
-        <article class="estudio"><span class="mono">−40 %</span><p>Menos tiempo en tareas de redacción con ChatGPT, y un 18 % más de calidad. La IA da el primer borrador; la persona decide.</p><span class="fuente">Noy y Zhang (MIT), Science, 2023. 453 profesionales con estudios universitarios, EE. UU. <a href="https://www.science.org/doi/10.1126/science.adh2586" target="_blank" rel="noopener">Ver la fuente →</a></span></article>
-      </div>
-      <p class="pie-datos">Son estudios públicos y cada cifra enlaza a su fuente. En el Diagnóstico 360º medimos en tu empresa dónde se pierden horas y dónde encaja la IA.</p>
-      <div class="banda-calc">
-        <div><span class="label">Guía gratuita para gerentes</span><h3>Son las 20:07 y sigues en la oficina con un Excel de once pestañas.</h3>
-        <p>«El impuesto invisible» te enseña a poner precio a lo que tu empresa sigue haciendo a mano, para que dejes de pagarlo sin verlo. 17 páginas que se leen en unos 25 minutos.</p></div>
-        <div class="acc"><a class="btn btn-claro" href="libro/?origen=web-portada">DESCARGAR LA GUÍA GRATIS →</a><span class="label">Gratis · PDF · 25 minutos</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="proceso">
-    <div class="wrap">
-      <div class="cabecera">
-        <div>
-          <span class="label">Cómo trabajamos</span>
-          <h2>Cuatro pasos: tu equipo al frente, nosotros al lado.</h2>
-        </div>
-        <p>Del primer diagnóstico a tu equipo trabajando con IA. En cada paso medimos primero dónde se va el dinero y después integramos la IA en lo que ya tienes.</p>
-      </div>
-      <div class="pasos">
-        <div class="paso">
-          <span class="mono num">01</span>
-          <h3>Diagnóstico 360º</h3>
-          <p>Vemos dónde pierde tu empresa tiempo y dinero y cómo ordenar su gestión para que crezca sin depender de ti y con los datos protegidos.</p>
-          <span class="label dur">Gratis</span>
-        </div>
-        <div class="paso">
-          <span class="mono num">02</span>
-          <h3>Plan y presupuesto</h3>
-          <p>Te contamos qué se automatiza, en qué orden y cuántas horas y euros esperamos recuperar en cada paso, con presupuesto cerrado.</p>
-          <span class="label dur">2.ª reunión</span>
-        </div>
-        <div class="paso">
-          <span class="mono num">03</span>
-          <h3>Implantación con tu equipo</h3>
-          <p>Integramos la IA en lo que ya usáis y formamos a las personas que ya tienes: se potencia al equipo, nunca se sustituye.</p>
-          <span class="label dur">según el plan</span>
-        </div>
-        <div class="paso">
-          <span class="mono num">04</span>
-          <h3>Tu equipo, formado</h3>
-          <p>Cada área se entrega con su manual corto y una persona formada para usar lo montado, y el mantenimiento mensual la cuida. Si más adelante quieres abordar otro proceso, lo decides tú.</p>
-          <span class="label dur">al terminar</span>
-        </div>
-      </div>
-      <div class="tras"><a class="btn btn-claro" href="https://docs.google.com/forms/d/e/1FAIpQLSd7LJzN3R7xlhTs985ao5KVqieJXNlXOk1srVrcomaGP_C2lA/viewform?usp=pp_url&entry.1998185425=web-proceso" target="_blank" rel="noopener">Reservar Diagnóstico 360º →</a><a class="btn btn-calc" href="calculadora/?origen=web-proceso">CALCULA HORAS Y DINERO PERDIDOS →</a></div>
-    </div>
-  </section>
-
-  <section id="reservar" class="alt">
-    <div class="wrap">
-      <div class="diag">
-        <div class="diag-intro">
-          <span class="label" style="color:var(--burdeos);display:block;margin-bottom:14px">La puerta de entrada</span>
-          <h2>Diagnóstico 360º: gratuito no significa informal.</h2>
-          <p>Una presentación y una demo con una empresa de ejemplo (unos 30 minutos), y después el onboarding de tu empresa, en la misma visita o antes de la segunda reunión. Sales con tus fugas en euros, qué se arregla primero y un resumen escrito.</p>
-          <p>De ahí sale el presupuesto de la segunda reunión. Si no veo claro el retorno en tu caso, te lo digo en esa misma llamada.</p>
-          <p style="margin-top:28px"><a class="btn btn-claro" href="https://docs.google.com/forms/d/e/1FAIpQLSd7LJzN3R7xlhTs985ao5KVqieJXNlXOk1srVrcomaGP_C2lA/viewform?usp=pp_url&entry.1998185425=web-diagnostico360" target="_blank" rel="noopener">Elegir día y hora →</a></p>
-        </div>
-        <table class="tabla">
-          <tr><th scope="row">Duración</th><td class="mono">Sin duración fija</td></tr>
-          <tr><th scope="row">Precio</th><td class="mono">0 €</td></tr>
-          <tr><th scope="row">Formato</th><td>Videollamada</td></tr>
-          <tr><th scope="row">Para quién</th><td>Gerentes de empresas o directores de departamentos</td></tr>
-          <tr><th scope="row">Te llevas</th><td>Resumen escrito con los cuellos de botella detectados y su impacto estimado</td></tr>
-          <tr><th scope="row">Horario</th><td>Lunes a jueves, de 10:00 a 13:00 y de 16:00 a 19:00</td></tr>
-          <tr><th scope="row">Grabación</th><td>Con tu permiso, para preparar tu resumen</td></tr>
-          <tr><th scope="row">Compromiso</th><td>El mío es cerrar la fuga. El tuyo, decidir cuándo empezamos.</td></tr>
-        </table>
-      </div>
-    </div>
-  </section>
-
-  <section id="sobre">
-    <div class="wrap">
-      <div class="sobre">
-        <div class="sobre-izq">
-        <img class="sobre-foto" src="img/almudena-sobre-mi.jpg" alt="Almudena Gázquez" width="544" height="680" loading="lazy">
-        <div class="trayectoria">
-          <div class="tray-fila"><span class="label">Mi papel</span><span class="txt">Convertir lo que me cuentas en la reunión de onboarding en un plan de acción con implementaciones de IA que solucionen tus problemas de forma rápida y sencilla.</span></div>
-          <div class="tray-fila"><span class="label">Proyectos</span><span class="mono">TRANSFORMACIÓN POR ÁREAS</span><span class="txt">Tú nos señalas dónde se atasca tu equipo; nosotros lo convertimos en automatizaciones con impacto medible, área por área.</span></div>
-          <div class="tray-fila"><span class="label">Cómo</span><span class="mono">SIEMPRE EN EQUIPO</span><span class="txt">La plantilla y los colaboradores ejecutaron, confiaron y lo hicieron funcionar.</span></div>
-        </div>
-        </div>
-        <div>
-          <span class="label">Sobre mí</span>
-          <h2>Diez años encontrando dónde se atasca una empresa que crece.</h2>
-          <p>Fui directora de proyectos y desarrollo estratégico de negocio en una empresa industrial, dentro del equipo de gerencia. Mi trabajo era analizar los cuellos de botella que frenaban el crecimiento y proponer a gerencia cómo resolverlos, por fases.</p>
-          <p>Aprendí que lo que frena a una empresa casi nunca es el trabajo: son las tareas que se repiten a mano, lo que solo sabe una persona y la información que se pierde entre unos y otros. Y que cada hora perdida ahí es dinero.</p>
-          <p>Nada de lo que se consiguió fue un logro individual: detrás hubo un equipo extraordinario, de la propia plantilla y de colaboradores externos, que confió, ejecutó y lo hizo funcionar.</p>
-          <p>Eso es lo que llevo a tu empresa, ahora con IA: método para encontrar dónde se pierde el dinero, integrarla en lo que ya tienes y que tu equipo recupere horas, y respeto por las personas que lo hacen posible.</p>
-          <ul class="principios">
-            <li><span class="mono">01</span><span>El cuello de botella no siempre es el jefe: a veces es la persona que más sabe de un departamento.</span></li>
-            <li><span class="mono">02</span><span>Primero se mide, después se automatiza.</span></li>
-            <li><span class="mono">03</span><span>La IA potencia a tu equipo, no lo sustituye.</span></li>
-            <li><span class="mono">04</span><span>Un proyecto está terminado cuando tu equipo lo usa cada día.</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="faq" class="alt">
-    <div class="wrap">
-      <div class="cabecera">
-        <div>
-          <span class="label">Preguntas</span>
-          <h2>Antes de reservar.</h2>
-        </div>
-      </div>
-      <div class="faq">
-        <details>
-          <summary>Ya lo intentamos con IA y no funcionó.</summary>
-          <p>Es lo habitual. Suele fallar cómo se implanta, no la IA: se compra una herramienta y no se cambia el proceso. Aquí se mide primero dónde se atasca cada proceso y la IA se integra con tu equipo.</p>
-        </details>
-        <details>
-          <summary>¿Sirve para una empresa de 30 o 40 personas?</summary>
-          <p>Sí: de 20 a 400 empleados. Con 40, seis personas que pierden 30 minutos al día buscando documentos suman más de 1.300 € al mes. Si en tu caso no compensa, te lo digo en el Diagnóstico 360º.</p>
-        </details>
-        <details>
-          <summary>¿Qué pasa cuando terminamos?</summary>
-          <p>Cada área se entrega con un manual corto y una persona de tu equipo formada para usar lo montado. Después, el mantenimiento mensual vigila que todo funcione y lo ajusta. Si más adelante quieres otro proceso, lo decides tú.</p>
-        </details>
-        <details>
-          <summary>¿Necesito tener un equipo técnico?</summary>
-          <p>No. Trabajo con las personas y las herramientas que ya tienes. Si hace falta algo técnico, lo resuelve mi equipo técnico.</p>
-        </details>
-        <details>
-          <summary>¿Cuánto cuesta la implantación?</summary>
-          <p>Depende de los procesos que se intervengan. Tras el Diagnóstico 360º recibes un presupuesto cerrado en la segunda reunión.</p>
-        </details>
-        <details>
-          <summary>¿Cuánto tarda en notarse?</summary>
-          <p>Depende del proceso. En el Diagnóstico 360º te doy una estimación por proceso y, en la segunda reunión, un plan por fases con presupuesto cerrado.</p>
-        </details>
-        <details>
-          <summary>¿Qué pasa con mis datos y los de mis clientes?</summary>
-          <p>Se tratan conforme al RGPD y se decide contigo qué herramientas pueden acceder a cada dato antes de implantar nada.</p>
-        </details>
-        <details>
-          <summary>¿Por qué no pido la subvención del Kit Consulting y ya está?</summary>
-          <p>Puedes hacer las dos cosas, pero no confundas una cosa con la otra: el Kit Consulting financia asesoramiento, no implantación. Te vas con un informe de 12.000-24.000 € pagado por Red.es y los mismos procesos rotos que tenías. Aquí el diagnóstico es gratis y lo que se paga es que el proceso cambie de verdad.</p>
-        </details>
-        <details>
-          <summary>¿En qué te diferencias de una agencia de automatización con IA?</summary>
-          <p>Una agencia te vende un flujo (n8n, Make, un agente que "trabaja 24/7"). Si nadie lo mantiene, se rompe a los tres meses y no hay diagnóstico detrás, solo una herramienta. Aquí primero se mide el cuello de botella y solo después se decide qué automatizar; y tu equipo aprende a sostenerlo, no depende de un proveedor externo para arrancarlo cada vez.</p>
-        </details>
-        <details>
-          <summary>Ya tengo Microsoft Copilot incluido en mi licencia, ¿para qué te necesito?</summary>
-          <p>Tener la licencia activada no es lo mismo que haber cambiado el proceso. Por eso la mayoría de equipos abren Copilot dos veces y lo dejan. El trabajo aquí es rediseñar el proceso para que la herramienta —la que ya tienes o cualquier otra— se use de verdad, no venderte una licencia más.</p>
-        </details>
-        <details>
-          <summary>¿Y si lo que necesito es cumplir el AI Act o el RGPD, no "optimizar"?</summary>
-          <p>El cumplimiento normativo es una parte del trabajo, no el objetivo. Si tu única prioridad es blindarte frente a una sanción, hay boutiques especializadas en eso. Si además quieres que el proceso sea más rápido y rentable, el diagnóstico cubre ambas cosas: qué es obligatorio y qué te hace ganar tiempo o dinero.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="oscuro">
-  <section class="final">
-    <div class="wrap">
-      <span class="label">Diagnóstico 360º gratuito</span>
-      <h2>Tu empresa no necesita contratar un departamento de IA.</h2>
-      <p>Somos ese departamento mientras lo necesitéis: trabajamos con tu equipo, en tus procesos, hasta que lo llevéis vosotros. Empieza gratis: sabrás cuánto dinero se va, por dónde se cierra primero y cómo proteger tus datos.</p>
-      <div class="acciones"><a class="btn btn-osc" href="https://docs.google.com/forms/d/e/1FAIpQLSd7LJzN3R7xlhTs985ao5KVqieJXNlXOk1srVrcomaGP_C2lA/viewform?usp=pp_url&entry.1998185425=web-cierre" target="_blank" rel="noopener">Reservar Diagnóstico 360º →</a><a class="btn btn-calc" href="calculadora/?origen=web-cierre">CALCULA HORAS Y DINERO PERDIDOS →</a></div>
-    </div>
-  </section>
-  <div class="wrap">
-    <div class="pie">
-      <div>
-        <a class="marca" href="#">
-          <img class="sello-ag" src="/img/ag-oro.svg" alt="" aria-hidden="true" width="38" height="18" style="height:18px">
-          <span>Almudena Gázquez · IA para empresas</span>
-        </a>
-        <p class="pie-lema">Implantación de IA en empresas de 20 a 400 empleados.</p>
-        <p class="sin-cookies">Web sin cookies ni rastreadores</p>
-      </div>
-      <div class="pie-col">
-        <span class="label">Síguenos en</span>
-        <ul class="redes">
-            <li><a class="red" href="https://www.instagram.com/almudena.gazquez.ia/" target="_blank" rel="noopener">
-              <span class="red-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>
-              <span class="red-txt"><strong>Instagram</strong><small>@almudena.gazquez.ia</small></span>
-              <span class="red-ir">Seguir →</span>
-            </a></li>
-            <li><a class="red" href="https://www.youtube.com/@almudenagazquez" target="_blank" rel="noopener">
-              <span class="red-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.8 15.1V8.9L15.5 12l-5.7 3.1z"/></svg></span>
-              <span class="red-txt"><strong>YouTube</strong><small>Un vídeo corto cada día</small></span>
-              <span class="red-ir">Seguir →</span>
-            </a></li>
-            <li><a class="red" href="https://www.facebook.com/profile.php?id=61594792235784" target="_blank" rel="noopener">
-              <span class="red-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.6 1.6-1.6h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z"/></svg></span>
-              <span class="red-txt"><strong>Facebook</strong><small>Almudena Gázquez</small></span>
-              <span class="red-ir">Seguir →</span>
-            <li><a class="red" href="https://www.linkedin.com/in/almudena-g%C3%A1zquez-580327439" target="_blank" rel="noopener">
-              <span class="red-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.2 0-2.8-1.7-2.8s-2 1.3-2 2.7V21h-4z"/></svg></span>
-              <span class="red-txt"><strong>LinkedIn</strong><small>Almudena Gázquez</small></span>
-              <span class="red-ir">Seguir →</span>
-            </a></li>
-        </ul>
-      </div>
-      <nav class="pie-col" aria-label="Contacto y legal">
-        <span class="label">Contacto</span>
-        <ul class="pie-links">
-          <li><a href="mailto:ag@almudenagazquez.com">ag@almudenagazquez.com</a></li>
-          <li><a href="tel:+34613865925">613 86 59 25</a></li>
-          <li><a href="https://wa.me/34613865925?text=Hola%2C%20Almudena.%20Vengo%20de%20tu%20web%20y%20tengo%20una%20duda%20antes%20de%20reservar%20el%20Diagn%C3%B3stico%20360%C2%BA" target="_blank" rel="noopener">WhatsApp (dudas antes de reservar)</a></li>
-          <li><a href="calculadora/?origen=web-pie">Calculadora de horas perdidas</a></li>
-          <li><a href="blog/">Blog</a></li>
-          <li><a href="aviso-legal.html">Aviso legal</a></li>
-          <li><a href="privacidad.html">Privacidad</a></li>
-          <li><a href="cookies.html">Cookies</a></li>
-        </ul>
-      </nav>
     </div>
   </div>
-</footer>
+  <figure class="foto"><img src="/img/almudena.jpg" alt="Almudena Gázquez" width="544" height="680"><figcaption><b>Almudena Gázquez</b>Diagnóstico 360º · gratuito</figcaption></figure>
+</div></section>
 
+<!-- 2 · Cinta de cifras -->
+<div class="cinta"><div class="wrap">
+  <div class="cifra"><b class="oro-txt">Gratis</b><span>Diagnóstico 360º</span></div>
+  <div class="cifra"><b class="oro-txt">20–400</b><span>empleados, cualquier sector</span></div>
+  <div class="cifra"><b class="oro-txt">0 despidos</b><span>mi principio: la IA potencia al equipo</span></div>
+  <div class="cifra"><b class="oro-txt">26,18 €/h</b><span>coste medio de una hora de trabajo en España</span></div>
+  <div class="fuente">fuente: INE</div>
+</div></div>
+
+<!-- 3 · Síntomas -->
+<section class="sec-blanca crema" id="sintomas"><div class="wrap">
+  <span class="label">El cuello de botella</span>
+  <h2>Si te reconoces en dos de estos síntomas, el problema no es la tecnología.</h2>
+  <span class="hilo"></span>
+  <p class="lead">Es cómo está montado el trabajo. Antes de implantar nada, se mide dónde están los cuellos de botella que te hacen perder tiempo y dinero. Lo que no se pueda medir, no se automatiza.</p>
+  <div class="grid3 sintomas-escritorio" style="margin-top:34px">
+    <div class="card sintoma"><span class="label">Síntoma 01</span><h3>Si te vas dos semanas, ¿qué se para?</h3><p>Las decisiones, las aprobaciones y las dudas pasan por tu mesa. Tu agenda marca el ritmo de toda la empresa.</p></div>
+    <div class="card sintoma"><span class="label">Síntoma 02</span><h3>Todo pasa por la persona que más sabe.</h3><p>No siempre eres tú. En finanzas, en compras o en producción, los nuevos esperan a que la misma persona les resuelva cada paso.</p></div>
+    <div class="card sintoma"><span class="label">Síntoma 03</span><h3>Los errores se descubren tarde.</h3><p>Cuando alguien se da cuenta, el pedido ya salió, la factura ya se envió o el cliente ya se quejó.</p></div>
+  </div>
+  <!-- Acordeón solo en móvil, con <details> nativo y sin JavaScript. El <summary> nunca con display:flex/grid: en iPhone deja de abrir. -->
+  <div class="faq sintomas-movil" style="margin-top:28px">
+    <details><summary><span class="label">Síntoma 01</span><br>Si te vas dos semanas, ¿qué se para?</summary><p>Las decisiones, las aprobaciones y las dudas pasan por tu mesa. Tu agenda marca el ritmo de toda la empresa.</p></details>
+    <details><summary><span class="label">Síntoma 02</span><br>Todo pasa por la persona que más sabe.</summary><p>No siempre eres tú. En finanzas, en compras o en producción, los nuevos esperan a que la misma persona les resuelva cada paso.</p></details>
+    <details><summary><span class="label">Síntoma 03</span><br>Los errores se descubren tarde.</summary><p>Cuando alguien se da cuenta, el pedido ya salió, la factura ya se envió o el cliente ya se quejó.</p></details>
+  </div>
+  <div class="banda-calc dest">
+    <div><span class="label">Calculadora gratuita</span><h3 class="dest-tit">¿Cuánto dinero se te va en tareas a mano?</h3><p>Responde con unos toques y mira cuántas horas y euros se van cada mes, con el coste real por hora de tu sector.</p></div>
+    <div><a class="btn btn-oro" href="/calculadora/?origen=web-sintomas" data-evento="clic_calculadora">Calcula horas y dinero perdidos →</a><span class="btn-sub">Gratis · 2 minutos · datos del INE</span></div>
+  </div>
+</div></section>
+
+<!-- 4 · Por áreas -->
+<section class="sec-blanca blanco" id="areas"><div class="wrap">
+  <span class="label">Por áreas</span>
+  <h2>Somos el departamento de IA de tu empresa, área por área.</h2>
+  <span class="hilo"></span>
+  <p class="lead">Trabajamos con tu equipo, en tus procesos. Empezamos por donde más dinero se escapa cada día; estas son tres áreas habituales.</p>
+  <div class="grid3" style="margin-top:34px">
+    <div class="card area"><span class="chip">Área</span><h3>Administración</h3><p>Pedidos, albaranes y facturas que llegan por correo y alguien vuelve a teclear, mientras el resto del trabajo espera.</p>
+      <div class="ejemplo"><span class="label">Ejemplo de cálculo · Distribución y logística · 85 empleados</span><p>La IA lee el correo, carga el pedido y tu equipo solo revisa las excepciones.</p><div class="euros">19.400 €/año <small>dinero que dejas de perder</small></div><p class="small">más de 1.600 € al mes · 3 personas × 60 min × 21 jornadas = 63 h × 25,77 €/h</p></div></div>
+    <div class="card area"><span class="chip">Área</span><h3>Atención y consultas internas</h3><p>Cada «¿dónde está…?» y cada «¿cómo va mi expediente?» interrumpe a alguien que estaba haciendo otra cosa, y esas interrupciones se pagan igual.</p>
+      <div class="ejemplo"><span class="label">Ejemplo de cálculo · Servicios profesionales · 40 empleados</span><p>Un asistente interno responde con los documentos de la propia empresa y nadie interrumpe a nadie.</p><div class="euros">22.000 €/año <small>dinero que dejas de perder</small></div><p class="small">más de 1.800 € al mes · 6 personas × 30 min × 21 jornadas = 63 h × 29,11 €/h</p></div></div>
+    <div class="card area"><span class="chip">Área</span><h3>Operaciones y dirección</h3><p>El informe semanal se monta a mano copiando de varios Excel: horas de personas que sabrían qué hacer con los datos.</p>
+      <div class="ejemplo"><span class="label">Ejemplo de cálculo · Industria · 150 empleados</span><p>El informe se monta solo y llega revisado.</p><div class="euros">31.100 €/año <small>dinero que dejas de perder</small></div><p class="small">más de 2.500 € al mes · 3 personas × 90 min × 21 jornadas = 94,5 h × 27,46 €/h</p></div></div>
+  </div>
+  <p class="frase-calidad">Y no solo horas: menos errores y un trabajo que sale igual de bien lo haga quien lo haga.</p>
+  <p class="nota">Son ejemplos de cálculo con datos del INE (coste laboral por hora efectiva por sector, 2.º trimestre de 2026), no clientes. Se cuentan 21 jornadas al mes y se redondea hacia abajo: es lo que cuesta hoy la tarea, no una promesa de ahorro. En el Diagnóstico 360º lo calculamos con los datos de tu empresa.</p>
+</div></section>
+
+<!-- 5 · Cómo trabajamos -->
+<section id="trabajamos" class="crema"><div class="wrap" id="proceso">
+  <span class="label">Cómo trabajamos</span>
+  <h2>Cuatro pasos: tu equipo al frente, nosotros al lado.</h2>
+  <span class="hilo"></span>
+  <p class="lead">Del primer diagnóstico a tu equipo trabajando con IA. En cada paso medimos primero dónde se va el dinero y después integramos la IA en lo que ya tienes.</p>
+  <div class="pasos" style="margin-top:34px">
+    <div class="paso"><span class="n">01</span><h3>Diagnóstico 360º</h3><p>Vemos dónde pierde tu empresa tiempo y dinero y cómo ordenar su gestión para que crezca sin depender de ti y con los datos protegidos.</p><span class="tag">Gratis</span></div>
+    <div class="paso"><span class="n">02</span><h3>Plan y presupuesto</h3><p>Te contamos qué se automatiza, en qué orden y cuántas horas y euros esperamos recuperar en cada paso, con presupuesto cerrado.</p><span class="tag">2.ª reunión</span></div>
+    <div class="paso"><span class="n">03</span><h3>Implantación con tu equipo</h3><p>Integramos la IA en lo que ya usáis y formamos a las personas que ya tienes: se potencia al equipo, nunca se sustituye.</p><span class="tag">según el plan</span></div>
+    <div class="paso"><span class="n">04</span><h3>Tu equipo, formado</h3><p>Cada área se entrega con su manual corto y una persona formada para usar lo montado, y el mantenimiento mensual la cuida. Si más adelante quieres abordar otro proceso, lo decides tú.</p><span class="tag">al terminar</span></div>
+  </div>
+  <div class="capas">
+    <div class="tit">Lo que gana tu empresa, capa a capa</div>
+    <div class="capa"><b>Tiempo</b>Lo que se repite a mano lo hace la alta tecnología; tu equipo revisa.</div>
+    <div class="capa"><b>Datos conectados</b>Cada programa le pasa el dato al siguiente; nadie lo vuelve a teclear.</div>
+    <div class="capa"><b>Decisiones</b>Los números llegan a tiempo y revisados para decidir.</div>
+  </div>
+  <div style="margin-top:34px"><a class="btn btn-oro" href="/calculadora/?origen=web-trabajamos" data-evento="clic_calculadora">Calcula horas y dinero perdidos →</a></div>
+</div></section>
+
+<!-- 6 · Sobre mí -->
+<section class="sec-blanca sobre rosa" id="sobre"><div class="wrap">
+  <figure class="foto"><img src="/img/almudena-sobre-mi.jpg" alt="Almudena Gázquez" width="544" height="680" loading="lazy"></figure>
+  <div>
+    <span class="label">Sobre mí</span>
+    <h2>Diez años encontrando dónde se atasca una empresa que crece.</h2>
+    <span class="hilo"></span>
+    <p>Fui directora de proyectos y desarrollo estratégico de negocio en una empresa industrial, dentro del equipo de gerencia. Mi trabajo era analizar los cuellos de botella que frenaban el crecimiento y proponer a gerencia cómo resolverlos, por fases.</p>
+    <p>Aprendí que lo que frena a una empresa casi nunca es el trabajo: son las tareas que se repiten a mano, lo que solo sabe una persona y la información que se pierde entre unos y otros. Y que cada hora perdida ahí es dinero.</p>
+    <p>Nada de lo que se consiguió fue un logro individual: detrás hubo un equipo extraordinario, de la propia plantilla y de colaboradores externos, que confió, ejecutó y lo hizo funcionar.</p>
+    <p>Eso es lo que llevo a tu empresa, ahora con IA: método para encontrar dónde se pierde el dinero, integrarla en lo que ya tienes y que tu equipo recupere horas, y respeto por las personas que lo hacen posible.</p>
+    <div class="frases-sobre">
+      <div><b>01</b>El cuello de botella no siempre es el jefe: a veces es la persona que más sabe de un departamento.</div>
+      <div><b>02</b>Primero se mide, después se automatiza.</div>
+      <div><b>03</b>La IA potencia a tu equipo, no lo sustituye.</div>
+      <div><b>04</b>Un proyecto está terminado cuando tu equipo lo usa cada día.</div>
+    </div>
+  </div>
+</div></section>
+
+<!-- 7 · Lo que dicen los datos -->
+<section class="blanco" id="datos"><div class="wrap">
+  <span class="label">Lo que dicen los datos</span>
+  <h2>No hace falta creernos: lo han medido universidades, revistas científicas y el INE.</h2>
+  <span class="hilo"></span>
+  <p class="lead">Investigaciones públicas, con su muestra y su fuente, miden qué pasa cuando los equipos trabajan con IA y cuántas empresas españolas ya la usan.</p>
+  <div class="grid4" style="margin-top:34px">
+    <div class="card estudio"><b>21,1 %</b><p>Empresas españolas que usaban IA a principios de 2025; entre las de 50 a 249 empleados, el 30,8 %. La mayoría aún no la usa.</p><p class="fuente">INE, Encuesta TIC en empresas, octubre de 2025. Empresas españolas de 10 o más empleados.</p><p style="margin-top:10px"><a class="btn-texto" href="https://ine.es/dyngs/Prensa/ETICCE20241T2025.htm" target="_blank" rel="noopener">Ver la fuente →</a></p></div>
+    <div class="card estudio"><b>+14 %</b><p>Más casos resueltos por hora con asistente de IA en atención al cliente; +34 % en los menos experimentados. Ayuda sobre todo a quien aprende.</p><p class="fuente">Brynjolfsson, Li y Raymond (Stanford y MIT), The Quarterly Journal of Economics, 2025. 5.179 agentes, EE. UU.</p><p style="margin-top:10px"><a class="btn-texto" href="https://www.nber.org/papers/w31161" target="_blank" rel="noopener">Ver la fuente →</a></p></div>
+    <div class="card estudio"><b>+12,2 %</b><p>Más tareas, 25,1 % más rápido y mejor, en trabajos adecuados para la IA. En uno que no lo era, 19 % menos aciertos: importa dónde se aplica.</p><p class="fuente">Dell'Acqua et al. (Harvard Business School y BCG), 2023. 758 consultores de BCG.</p><p style="margin-top:10px"><a class="btn-texto" href="https://doi.org/10.2139/ssrn.4573321" target="_blank" rel="noopener">Ver la fuente →</a></p></div>
+    <div class="card estudio"><b>−40 %</b><p>Menos tiempo en tareas de redacción con ChatGPT, y un 18 % más de calidad. La IA da el primer borrador; la persona decide.</p><p class="fuente">Noy y Zhang (MIT), Science, 2023. 453 profesionales con estudios universitarios, EE. UU.</p><p style="margin-top:10px"><a class="btn-texto" href="https://www.science.org/doi/10.1126/science.adh2586" target="_blank" rel="noopener">Ver la fuente →</a></p></div>
+  </div>
+  <p class="nota">Son estudios públicos y cada cifra enlaza a su fuente. En el Diagnóstico 360º medimos en tu empresa dónde se pierden horas y dónde encaja la IA.</p>
+  <div class="banda-guia">
+    <img src="/img/libro-impuesto-invisible.jpg" alt="Guía El impuesto invisible" loading="lazy">
+    <div><span class="label">Guía gratuita para gerentes</span><h3>Son las 20:07 y sigues en la oficina con un Excel de once pestañas.</h3><p class="small" style="font-size:15px;margin-top:6px">«El impuesto invisible» te enseña a poner precio a lo que tu empresa sigue haciendo a mano, para que dejes de pagarlo sin verlo. 17 páginas que se leen en unos 25 minutos.</p></div>
+    <div><a class="btn btn-guia" style="font-size:14px;padding:14px 20px" href="/libro/?origen=web-portada" data-evento="clic_guia">Descargar la guía gratis →</a><span class="btn-sub">Gratis · PDF · 25 minutos</span></div>
+  </div>
+</div></section>
+
+<!-- 8 · Diagnóstico 360º -->
+<section class="diag crema" id="diagnostico"><div class="wrap" id="reservar">
+  <span class="label">La puerta de entrada</span>
+  <h2>Diagnóstico 360º: gratuito no significa informal.</h2>
+  <span class="hilo"></span>
+  <p class="lead">Una presentación y una demo con una empresa de ejemplo (unos 30 minutos), y después el onboarding de tu empresa, en la misma reunión o antes de la segunda. Sales con tus fugas en euros, qué se arregla primero y un resumen escrito. Si no compensa, te lo digo.</p>
+  <div class="diag-grid">
+    <div>
+      <table class="tabla">
+        <tr><th scope="row">Formato</th><td>Primera reunión online. Si tu empresa es industrial o más grande, la segunda puede ser en persona.</td></tr>
+        <tr><th scope="row">Duración</th><td>Una hora, adaptable a tu caso.</td></tr>
+        <tr><th scope="row">Precio</th><td>0 €</td></tr>
+        <tr><th scope="row">Para quién</th><td>Gerentes de empresas o directores de departamentos</td></tr>
+        <tr><th scope="row">Te llevas</th><td>Resumen escrito con los cuellos de botella detectados y su impacto estimado</td></tr>
+        <tr><th scope="row">Horario</th><td>Lunes a jueves, de 10:00 a 13:00 y de 16:00 a 19:00</td></tr>
+        <tr><th scope="row">Grabación</th><td>Con tu permiso, para preparar tu resumen</td></tr>
+      </table>
+      <div class="compromiso"><span class="label">Compromiso</span><p>El mío es cerrar la fuga. El tuyo, decidir cuándo empezamos.</p></div>
+    </div>
+    <div>
+      <a class="muestra" href="/diagnostico/#muestra" data-evento="clic_muestra">
+        <img class="hoja-img" src="/img/diagnostico/muestra-resumen-EJEMPLO-web.webp" alt="Muestra EJEMPLO del resumen escrito del Diagnóstico 360º: situación, tres cuellos de botella con horas y euros, fases y primer paso" loading="lazy">
+        <p class="hueco">EJEMPLO · empresa inventada, no es un cliente</p>
+      </a>
+      <p style="margin-top:14px"><a class="btn-texto" href="/diagnostico/#muestra" data-evento="clic_muestra">Ver la muestra →</a></p>
+    </div>
+  </div>
+  <div class="reserva">
+    <div><a class="btn btn-wa" href="https://wa.me/34613865925?text=Hola%2C%20quiero%20reservar%20el%20Diagn%C3%B3stico%20360%C2%BA.%20Ref.%20W8" target="_blank" rel="noopener" data-evento="clic_reservar_whatsapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></svg>Reservar por WhatsApp →</a></div>
+    <div class="lineas">
+      <p>Te contesta mi asistente; yo, cuando me lo pidas. <a class="privacidad" href="/privacidad.html">Privacidad</a></p>
+      <p class="small">¿No usas WhatsApp? Llámame al <a href="tel:+34613865925" data-evento="clic_telefono">613 86 59 25</a> o escríbeme a <a href="mailto:ag@almudenagazquez.com" data-evento="clic_correo">ag@almudenagazquez.com</a>.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- 9 · Preguntas -->
+<section class="blanco" id="preguntas"><div class="wrap" id="faq">
+  <span class="label">Preguntas</span>
+  <h2>Antes de reservar.</h2>
+  <span class="hilo"></span>
+  <div class="faq">
+    <details open><summary>¿Por dónde empiezo?</summary><p>Por el proceso que más dinero pierde hoy. La calculadora te da una primera cifra en 2 minutos y el Diagnóstico 360º te dice qué arreglar primero.</p></details>
+    <details><summary>Ya lo intentamos con IA y no funcionó.</summary><p>Es lo habitual. Suele fallar cómo se implanta, no la IA: se compra una herramienta y no se cambia el proceso. Aquí se mide primero dónde se atasca cada proceso y la IA se integra con tu equipo.</p></details>
+    <details><summary>¿Sirve para una empresa de 30 o 40 personas?</summary><p>Sí: de 20 a 400 empleados. Con 40, seis personas que pierden 30 minutos al día buscando documentos suman más de 1.300 € al mes. Si en tu caso no compensa, te lo digo en el Diagnóstico 360º.</p></details>
+    <details><summary>¿Qué pasa cuando terminamos?</summary><p>Cada área se entrega con un manual corto y una persona de tu equipo formada para usar lo montado. Después, el mantenimiento mensual vigila que todo funcione y lo ajusta. Si más adelante quieres otro proceso, lo decides tú.</p></details>
+    <details><summary>¿Necesito tener un equipo técnico?</summary><p>No. Trabajo con las personas y las herramientas que ya tienes. Si hace falta algo técnico, lo resuelve mi equipo técnico.</p></details>
+    <details><summary>¿Cuánto cuesta la implantación?</summary><p>Depende de los procesos que se intervengan. Tras el Diagnóstico 360º recibes un presupuesto cerrado en la segunda reunión.</p></details>
+    <details><summary>¿Cuánto tarda en notarse?</summary><p>Depende del proceso. En el Diagnóstico 360º te doy una estimación por proceso y, en la segunda reunión, un plan por fases con presupuesto cerrado.</p></details>
+    <details><summary>¿Qué pasa con mis datos y los de mis clientes?</summary><p>Se tratan conforme al RGPD y se decide contigo qué herramientas pueden acceder a cada dato antes de implantar nada.</p></details>
+    <details><summary>¿Por qué no pido la subvención del Kit Consulting y ya está?</summary><p>Puedes hacer las dos cosas, pero no confundas una cosa con la otra: el Kit Consulting financia asesoramiento, no implantación. Te vas con un informe de 12.000-24.000 € pagado por Red.es y los mismos procesos rotos que tenías. Aquí el diagnóstico es gratis y lo que se paga es que el proceso cambie de verdad.</p></details>
+    <details><summary>¿En qué te diferencias de una agencia de automatización con IA?</summary><p>Una agencia te vende una herramienta suelta que alguien tiene que mantener. Si nadie la mantiene, se rompe a los tres meses y no hay diagnóstico detrás. Aquí primero se mide el cuello de botella y solo después se decide qué automatizar; y tu equipo aprende a sostenerlo, no depende de un proveedor externo para arrancarlo cada vez.</p></details>
+    <details><summary>Ya tengo Microsoft Copilot incluido en mi licencia, ¿para qué te necesito?</summary><p>Tener la licencia activada no es lo mismo que haber cambiado el proceso. Por eso la mayoría de equipos abren Copilot dos veces y lo dejan. El trabajo aquí es rediseñar el proceso para que la herramienta —la que ya tienes o cualquier otra— se use de verdad, no venderte una licencia más.</p></details>
+    <details><summary>¿Y si lo que necesito es cumplir el Reglamento europeo de IA o el RGPD, no "optimizar"?</summary><p>El cumplimiento normativo es una parte del trabajo, no el objetivo. Si tu única prioridad es blindarte frente a una sanción, hay despachos especializados en eso. Si además quieres que el proceso sea más rápido y rentable, el diagnóstico cubre ambas cosas: qué es obligatorio y qué te hace ganar tiempo o dinero.</p></details>
+  </div>
+</div></section>
+
+<!-- 10 · Cierre -->
+<section class="cierre"><div class="wrap">
+  <span class="label">Diagnóstico 360º gratuito</span>
+  <h2>Tu empresa no necesita contratar un departamento de IA.</h2>
+  <p>Somos ese departamento mientras lo necesitéis: trabajamos con tu equipo, en tus procesos, hasta que lo llevéis vosotros. Empieza gratis: sabrás cuánto dinero se va, por dónde se cierra primero y cómo proteger tus datos.</p>
+  <div class="acciones">
+    <a class="btn btn-oro" href="/calculadora/?origen=web-cierre" data-evento="clic_calculadora">Calcula horas y dinero perdidos →</a>
+    <a class="btn btn-linea" href="/diagnostico/?origen=web-cierre" data-evento="clic_diagnostico">Reservar Diagnóstico 360º →</a>
+  </div>
+</div></section>
+</main>
+<footer class="pie"><div class="wrap">
+  <div><img src="/img/ag-oro-viejo.svg" alt="AG" style="height:34px;margin-bottom:12px"><p><b>Almudena Gázquez · IA para empresas</b></p><p class="small">Implantación de IA en empresas de 20 a 400 empleados.</p><p class="small" style="margin-top:8px">Web sin cookies ni rastreadores.</p></div>
+  <div><h4>Síguenos en</h4><a href="https://www.instagram.com/almudena.gazquez.ia/" target="_blank" rel="noopener" data-evento="clic_red">Instagram · @almudena.gazquez.ia</a><a href="https://www.youtube.com/@almudenagazquez" target="_blank" rel="noopener" data-evento="clic_red">YouTube · un vídeo corto cada día</a><a href="https://www.facebook.com/profile.php?id=61594792235784" target="_blank" rel="noopener" data-evento="clic_red">Facebook · Almudena Gázquez</a><a href="https://www.linkedin.com/in/almudena-g%C3%A1zquez-580327439" target="_blank" rel="noopener" data-evento="clic_red">LinkedIn · Almudena Gázquez</a></div>
+  <div><h4>Contacto</h4><a href="mailto:ag@almudenagazquez.com" data-evento="clic_correo">ag@almudenagazquez.com</a><a href="tel:+34613865925" data-evento="clic_telefono">613 86 59 25</a><a href="https://wa.me/34613865925?text=Hola%2C%20Almudena.%20Vengo%20de%20tu%20web%20y%20tengo%20una%20duda%20antes%20de%20reservar%20el%20Diagn%C3%B3stico%20360%C2%BA" target="_blank" rel="noopener" data-evento="clic_reservar_whatsapp">WhatsApp (dudas antes de reservar)</a><a href="/calculadora/?origen=web-pie" data-evento="clic_calculadora">Calculadora de horas perdidas</a><a href="/blog/">Blog</a></div>
+  <div class="legal"><span>© 2026 Almudena Gázquez</span><span><a href="/aviso-legal.html">Aviso legal</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/cookies.html">Cookies</a></span></div>
+</div></footer>
+<!-- Barra fija del móvil: calculadora; en la sección del Diagnóstico 360º, WhatsApp; se esconde si hay otro botón a la vista -->
+<div class="barra-movil" id="barra">
+  <a class="btn btn-oro" href="/calculadora/?origen=web-barra" data-evento="clic_calculadora">Calcula horas y dinero perdidos →</a>
+  <a class="btn btn-wa" href="https://wa.me/34613865925?text=Hola%2C%20quiero%20reservar%20el%20Diagn%C3%B3stico%20360%C2%BA.%20Ref.%20W8" target="_blank" rel="noopener" data-evento="clic_reservar_whatsapp">Reservar por WhatsApp →</a>
+</div>
+<script>
+(function(){
+  var barra=document.getElementById('barra'),vistos=new Set(),enDiag=false;
+  if(!('IntersectionObserver' in window))return;
+  var pinta=function(){barra.classList.toggle('oculta',vistos.size>0);barra.classList.toggle('wa',enDiag)};
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?vistos.add(e.target):vistos.delete(e.target)});pinta()});
+  document.querySelectorAll('main .btn-oro, main .btn-wa').forEach(function(b){io.observe(b)});
+  new IntersectionObserver(function(es){enDiag=es[0].isIntersecting;pinta()},{rootMargin:'-40% 0px -40% 0px'}).observe(document.getElementById('diagnostico'));
+})();
+</script>
 </body>
 </html>

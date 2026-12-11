@@ -1,0 +1,174 @@
+/* Web pública, piel B (encargo 688). Copia de Contenido/web/maquetas-688/opcion-b.css sin las marcas de revisión; se regenera con publicar_b.py. */
+/* Opción B de la web (11/12/2026, Almudena: «más contrastes entre los colores principales de la marca»).
+   Se carga DESPUÉS de maquetas.css; la opción A es maquetas.css solo. Mismos textos, solo cambia la piel.
+   Bloque destacado = el del SaaS estilo E (burdeos con malla de oro, punto, hilo con destello, píldoras traslúcidas,
+   títulos en oro subrayados), que Almudena llamó «perfecta». Ritmo de fondos: blanco, crema, verde suave, verde bosque
+   con malla y burdeos con malla, sin dos fondos iguales seguidos. */
+:root{
+  --b-malla:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cpath d='M-16.2 0.3L78.7 -1.7M115.6 -2.3L193.5 52.8M208.1 205.7L244.6 137.8M-15.4 137.8L62.4 187.3M189.6 142.6L193.5 52.8M189.6 142.6L208.1 205.7M189.6 142.6L244.6 137.8M243.8 260.3L252.5 185.4M72.8 71.7L125.6 134.2M72.8 71.7L132.1 62.0M244.6 137.8L249.7 71.8M-16.2 0.3L72.8 71.7M51.2 128.9L125.6 134.2M-15.4 137.8L51.2 128.9M-7.5 185.4L62.4 187.3M193.5 52.8L244.6 137.8M196.9 249.5L243.8 260.3M62.4 187.3L123.4 208.0M-16.2 260.3L62.4 187.3M72.8 71.7L115.6 -2.3M-15.4 137.8L-7.5 185.4M196.9 249.5L208.1 205.7M-16.2 260.3L78.7 258.3M72.8 71.7L78.7 -1.7M115.6 257.7L123.4 208.0M243.8 0.3L249.7 71.8M115.6 -2.3L132.1 62.0M193.5 52.8L243.8 0.3M115.6 -2.3L196.9 -10.5M-15.4 137.8L-10.3 71.8M125.6 134.2L193.5 52.8M51.2 128.9L72.8 71.7M244.6 137.8L252.5 185.4M125.6 134.2L208.1 205.7M-16.2 260.3L-7.5 185.4M193.5 52.8L249.7 71.8M193.5 52.8L196.9 -10.5M-10.3 71.8L72.8 71.7M62.4 187.3L115.6 257.7M62.4 187.3L78.7 258.3M125.6 134.2L189.6 142.6M-15.4 137.8L72.8 71.7M123.4 208.0L208.1 205.7M115.6 257.7L208.1 205.7M115.6 257.7L196.9 249.5M78.7 -1.7L115.6 -2.3M208.1 205.7L252.5 185.4M78.7 258.3L115.6 257.7M132.1 62.0L193.5 52.8M62.4 187.3L125.6 134.2M125.6 134.2L132.1 62.0M208.1 205.7L243.8 260.3M-16.2 0.3L-10.3 71.8M51.2 128.9L62.4 187.3M196.9 -10.5L243.8 0.3M123.4 208.0L125.6 134.2' fill='none' stroke='%23E9C25A' stroke-opacity='0.22' stroke-width='.7'/%3E%3Cg fill='%23F7DC8C' fill-opacity='0.7'%3E%3Ccircle cx='-16.2' cy='0.3' r='1.6'/%3E%3Ccircle cx='-7.5' cy='185.4' r='1.6'/%3E%3Ccircle cx='72.8' cy='71.7' r='1.6'/%3E%3Ccircle cx='125.6' cy='134.2' r='1.6'/%3E%3Ccircle cx='196.9' cy='-10.5' r='1.6'/%3E%3Ccircle cx='208.1' cy='205.7' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+  --b-malla-t:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cpath d='M-16.2 0.3L78.7 -1.7M115.6 -2.3L193.5 52.8M208.1 205.7L244.6 137.8M-15.4 137.8L62.4 187.3M189.6 142.6L193.5 52.8M189.6 142.6L208.1 205.7M189.6 142.6L244.6 137.8M243.8 260.3L252.5 185.4M72.8 71.7L125.6 134.2M72.8 71.7L132.1 62.0M244.6 137.8L249.7 71.8M-16.2 0.3L72.8 71.7M51.2 128.9L125.6 134.2M-15.4 137.8L51.2 128.9M-7.5 185.4L62.4 187.3M193.5 52.8L244.6 137.8M196.9 249.5L243.8 260.3M62.4 187.3L123.4 208.0M-16.2 260.3L62.4 187.3M72.8 71.7L115.6 -2.3M-15.4 137.8L-7.5 185.4M196.9 249.5L208.1 205.7M-16.2 260.3L78.7 258.3M72.8 71.7L78.7 -1.7M115.6 257.7L123.4 208.0M243.8 0.3L249.7 71.8M115.6 -2.3L132.1 62.0M193.5 52.8L243.8 0.3M115.6 -2.3L196.9 -10.5M-15.4 137.8L-10.3 71.8M125.6 134.2L193.5 52.8M51.2 128.9L72.8 71.7M244.6 137.8L252.5 185.4M125.6 134.2L208.1 205.7M-16.2 260.3L-7.5 185.4M193.5 52.8L249.7 71.8M193.5 52.8L196.9 -10.5M-10.3 71.8L72.8 71.7M62.4 187.3L115.6 257.7M62.4 187.3L78.7 258.3M125.6 134.2L189.6 142.6M-15.4 137.8L72.8 71.7M123.4 208.0L208.1 205.7M115.6 257.7L208.1 205.7M115.6 257.7L196.9 249.5M78.7 -1.7L115.6 -2.3M208.1 205.7L252.5 185.4M78.7 258.3L115.6 257.7M132.1 62.0L193.5 52.8M62.4 187.3L125.6 134.2M125.6 134.2L132.1 62.0M208.1 205.7L243.8 260.3M-16.2 0.3L-10.3 71.8M51.2 128.9L62.4 187.3M196.9 -10.5L243.8 0.3M123.4 208.0L125.6 134.2' fill='none' stroke='%23E9C25A' stroke-opacity='0.1' stroke-width='.7'/%3E%3Cg fill='%23F7DC8C' fill-opacity='0.32'%3E%3Ccircle cx='-16.2' cy='0.3' r='1.6'/%3E%3Ccircle cx='-7.5' cy='185.4' r='1.6'/%3E%3Ccircle cx='72.8' cy='71.7' r='1.6'/%3E%3Ccircle cx='125.6' cy='134.2' r='1.6'/%3E%3Ccircle cx='196.9' cy='-10.5' r='1.6'/%3E%3Ccircle cx='208.1' cy='205.7' r='1.6'/%3E%3C/g%3E%3C/svg%3E");
+  --b-dest:var(--b-malla) 0 0/260px 260px,radial-gradient(130% 100% at 25% 8%,#8E2440 0%,#6E1228 36%,#4A0A1B 70%,#2A0510 100%);
+  --b-verde:var(--b-malla-t) 0 0/260px 260px,radial-gradient(120% 60% at 0% 0%,rgba(46,110,82,.45),transparent 60%),radial-gradient(90% 50% at 100% 100%,rgba(110,18,40,.28),transparent 60%),#0F2A20;
+  --crema:#F5EFE3; --vsuave:#EEF3EF;
+}
+/* ---------- Fondos claros alternos ---------- */
+.b .cab{background:rgba(255,255,255,.97);border-bottom:0;box-shadow:0 1px 0 #ECE3C9}
+.b .cab::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:linear-gradient(90deg,#0F2A20,#1E4D3A 40%,#C9A458 50%,#6E1228 60%,#4A0A1B)}
+.b .crema{background:var(--crema)!important}
+.b .vsuave{background:var(--vsuave)!important}
+.b .blanco{background:#fff!important}
+
+/* ---------- Oscuros: verde bosque con malla y burdeos con malla ---------- */
+.b .osc-v{background:var(--b-verde)!important;color:#fff}
+.b .osc-g{background:var(--b-dest)!important;color:#fff}
+.b :is(.osc-v,.osc-g) :is(h1,h2,h3){color:#fff}
+.b :is(.osc-v,.osc-g) .label{color:#F2D57A}
+.b :is(.osc-v,.osc-g) :is(.lead,p,.small,.nota,.btn-sub,.hueco){color:rgba(255,255,255,.82)}
+.b :is(.osc-v,.osc-g) .hilo{background:linear-gradient(90deg,rgba(242,213,122,.15),#F2D57A 70%,#FFF1C2)}
+.b :is(.osc-v,.osc-g) .frase-calidad{color:#F7DC8C}
+.b :is(.osc-v,.osc-g) .btn-linea{color:#fff;border-color:rgba(242,213,122,.6)}
+.b :is(.osc-v,.osc-g) .btn-texto{color:#F7DC8C;border-bottom-color:rgba(247,220,140,.5)}
+/* tarjetas blancas sobre oscuro: contraste fuerte */
+.b :is(.osc-v,.osc-g) .card,.b :is(.osc-v,.osc-g) details,.b :is(.osc-v,.osc-g) .pasos,.b :is(.osc-v,.osc-g) .tabla{color:var(--tinta);box-shadow:0 14px 34px rgba(0,0,0,.22);border-color:rgba(242,213,122,.45)}
+.b :is(.osc-v,.osc-g) .card :is(p,.small),.b :is(.osc-v,.osc-g) details p,.b :is(.osc-v,.osc-g) .paso p{color:#3a2f30}
+.b :is(.osc-v,.osc-g) .card :is(h3),.b :is(.osc-v,.osc-g) .paso h3{color:var(--verde-t)}
+.b :is(.osc-v,.osc-g) .card .label,.b :is(.osc-v,.osc-g) .paso .n{color:var(--oro-texto)}
+
+/* ---------- El bloque destacado del SaaS (versión web) ---------- */
+.b .dest{position:relative;background:var(--b-dest)!important;color:#fff;border:0!important;border-radius:22px!important;
+  box-shadow:0 0 0 1px rgba(242,213,122,.45),0 22px 48px rgba(62,10,24,.30);overflow:hidden}
+.b .dest :is(h2,h3){color:#fff;font-family:var(--sans);font-style:normal;font-weight:700;letter-spacing:-.01em}
+.b .dest :is(p,.lead,.small,.btn-sub){color:rgba(255,255,255,.82)}
+.b .dest .label{color:#F2D57A}
+.b .dest .chip{color:#fff;background:rgba(255,255,255,.14);border-color:transparent}
+.b .dest a:not(.btn){color:#F7DC8C}
+.b .dest-tit{display:flex;align-items:center;gap:14px}
+.b .dest-tit::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#FFF3C4,#E9C25A 45%,#A9781C);box-shadow:0 0 0 4px rgba(242,213,122,.18),0 0 10px rgba(233,194,90,.55)}
+.b .dest .hilo{display:block;width:min(70%,620px);height:2px;margin:14px 0 22px;background:linear-gradient(90deg,rgba(242,213,122,.12),#F2D57A 80%,#FFF1C2)}
+.b .dest .hilo::after{content:"";position:absolute;right:-5px;top:-5px;width:12px;height:12px;border-radius:50%;background:#FFF3C4;box-shadow:0 0 10px 3px rgba(233,194,90,.8)}
+.b .dest .fila{display:block;background:rgba(255,255,255,.07);border-left:3px solid rgba(242,213,122,.55);border-radius:12px;padding:14px 18px;margin-top:10px;text-decoration:none}
+.b .dest .fila b{color:#F7DC8C;text-decoration:underline;text-decoration-color:rgba(247,220,140,.45);text-underline-offset:4px}
+.b .dest .pildora{display:inline-block;background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:5px 14px;font-size:13.5px;font-weight:600;margin:0 6px 6px 0}
+
+/* La calculadora, resaltada: bloque destacado y botón de oro más grande con brillo */
+.b .banda-calc{padding:40px 44px!important}
+.b .banda-calc h3{font-size:34px}
+.b .banda-calc .btn-oro{font-size:18px;padding:22px 34px;box-shadow:0 0 0 1px rgba(255,243,196,.55),0 10px 30px rgba(233,194,90,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+.b .banda-calc .btn-sub{color:rgba(255,255,255,.72)}
+
+/* ---------- Piezas concretas ---------- */
+.b .cinta{background:var(--b-verde)!important;border-bottom:2px solid #C9A458}
+.b .cinta .cifra b{background:var(--oro-t);-webkit-background-clip:text;background-clip:text;color:transparent}
+.b .sintoma{border-top:0;border-left:4px solid var(--granate);box-shadow:0 10px 26px rgba(22,16,15,.06)}
+.b .estudio b{color:var(--burdeos)}
+.b .banda-guia{background:var(--b-verde)!important;color:#fff;border:0;border-radius:18px;box-shadow:0 0 0 1px rgba(242,213,122,.4)}
+.b .banda-guia h3{color:#fff}.b .banda-guia p{color:rgba(255,255,255,.8)}.b .banda-guia .label{color:#F2D57A}
+.b .banda-guia .btn-guia{background:var(--oro);color:var(--tinta);border-color:#7E5F25}
+.b .pasos .paso:nth-child(odd){background:var(--vsuave)}
+.b .capas .tit{background:var(--b-dest)}
+.b .compromiso::before{display:none}
+.b .compromiso{background:var(--b-dest)!important;border-radius:18px;box-shadow:0 0 0 1px rgba(242,213,122,.45),0 16px 36px rgba(62,10,24,.25)}
+.b .tabla th{background:#0F2A20;color:#F2D57A}
+.b .reserva{background:#fff;border:0;border-top:4px solid #C9A458;box-shadow:0 18px 40px rgba(15,42,32,.12)}
+.b .video .mini{background:var(--b-verde)}
+.b .faq details{border-left:3px solid #C9A458}
+.b .cierre{background:var(--b-dest)!important;border-top:3px solid #C9A458}
+.b .cierre .btn-linea{border-color:rgba(242,213,122,.6)}
+.b .pie{background:var(--b-verde)!important;color:#fff;border-top:3px solid #C9A458}
+.b .pie a,.b .pie p,.b .pie div{color:rgba(255,255,255,.82)}
+.b .pie h4{color:#F2D57A}
+.b .pie .legal{border-top-color:rgba(242,213,122,.25);color:rgba(255,255,255,.6)}
+.b .pie img{filter:none}
+
+
+@media (max-width:760px){
+  .b .banda-calc{padding:26px 22px!important}
+  .b .banda-calc h3{font-size:27px}
+  .b .dest{border-radius:16px!important}
+}
+
+/* Rosa palo, con medida (Almudena, 11/12/2026: «puedes usarlo de forma medida»): un solo fondo por página como mucho
+   (Sobre mí de la portada, la reserva del diagnóstico y la escena de la guía), nunca de fondo general. */
+.b .rosa{background:#F8E9EC!important;border-top:1px solid #EBC9D0;border-bottom:1px solid #EBC9D0}
+.b .rosa .label{color:var(--burdeos)}
+.b .rosa .hilo{background:linear-gradient(90deg,#6E1228,#D9A9B0 70%,transparent)}
+/* El ejemplo de la calculadora sobre burdeos: letras claras */
+.b .mini-ejemplo.dest span{color:rgba(255,255,255,.8)}
+.b .mini-ejemplo.dest b{color:#fff}
+.b .mini-ejemplo.dest .label{color:#F2D57A}
+.b .mini-ejemplo.dest .tot{border-top-color:rgba(242,213,122,.4);background:var(--oro-t);-webkit-background-clip:text;background-clip:text;color:transparent}
+.b .mini-ejemplo.dest .tot .small{-webkit-text-fill-color:rgba(255,255,255,.8)}
+
+/* ===== Corrección del 11/12/2026 con el método de landings (lanzamientos-ia, A6.2.3, 5): «máximo 3 colores; el color de
+   acción solo en botones y en lo que se tiene que leer primero»; paleta limpia de blanco y grises con un oscuro.
+   Almudena: «demasiado colorido, parece un arcoíris». Fondos: blanco y marfil; verde bosque con malla solo en la cinta,
+   el cierre y el pie; UN bloque burdeos por página (la acción principal); oro solo en botones; rosa palo solo en «Sobre mí». */
+.b .crema{background:#FAF7F0!important}
+.b .vsuave{background:#FFFFFF!important}
+.b .rosa{background:#F8ECEE!important}
+.b .cierre{background:var(--b-verde)!important}
+.b .banda-guia{background:#fff!important;color:var(--tinta);border:1px solid var(--borde);border-left:4px solid #C9A458;box-shadow:none}
+.b .banda-guia h3{color:var(--verde-t)}.b .banda-guia p{color:#3a2f30}.b .banda-guia .label{color:var(--oro-texto)}
+.b .banda-guia .btn-guia{background:transparent;color:var(--burdeos);border:1.5px solid var(--burdeos)}
+.b .pasos .paso:nth-child(odd){background:#fff}
+.b .capas .tit{background:var(--b-verde)}
+.b .capa{background:#FAF7F0}
+.b .sintoma{border-left-color:#C9A458}
+.b .faq details{border-left:1px solid var(--borde)}
+.b .art-fila,.b .ficha-e{border-left:1px solid var(--borde)}
+.b .art-fila.destacada{background:#fff;box-shadow:none;border:1px solid var(--borde);border-top:3px solid #C9A458}
+.b .art-fila.destacada .t{color:var(--verde-t);font-family:var(--serif);font-style:italic;font-weight:400;text-decoration:none}
+.b .art-fila.destacada :is(.d,.meta){color:#3a2f30}.b .art-fila.destacada .n,.b .art-fila.destacada .n b{color:var(--granate)}
+/* En la portada el bloque burdeos es la calculadora: el compromiso pasa a tarjeta blanca con filo burdeos */
+.b-portada .compromiso{background:#fff!important;color:var(--tinta);border:1px solid var(--borde);border-left:4px solid var(--granate);box-shadow:none}
+.b-portada .compromiso p{color:var(--verde-t)}.b-portada .compromiso .label{color:var(--burdeos)}
+/* El artículo: la cifra en blanco con filo; el burdeos queda para la calculadora */
+.b .cifra-art.dest{background:#fff!important;box-shadow:none;border:1px solid var(--borde)!important;border-left:4px solid var(--granate)!important;border-radius:8px!important}
+.b .cifra-art.dest :is(p,.label){color:#3a2f30}.b .cifra-art.dest .label{color:var(--burdeos)}
+.b .cifra-art.dest b{color:var(--burdeos);font-family:var(--serif);font-style:italic;font-weight:400}
+.b .cifra-art.dest .dest-tit::before{display:none}
+.b .reserva{box-shadow:0 10px 30px rgba(15,42,32,.08)}
+
+/* Almudena, 11/12/2026: «el fondo verde claro, ponlo directamente blanco nuclear» */
+.b{--verde-suave:#FFFFFF}
+.b .paso .tag{border:1px solid #D7E2DA}
+.b .tabla th{background:#0F2A20}
+/* Almudena, 11/12/2026: «Sobre mí» con el fondo en negro y los títulos en dorado (el texto, claro: negro sobre negro no se lee) */
+.b .sobre.rosa{background:#0B0A0A!important;border:0;color:#fff}
+.b .sobre.rosa h2{background:var(--oro-t);-webkit-background-clip:text;background-clip:text;color:transparent}
+.b .sobre.rosa .label{color:#E9C25A}
+.b .sobre.rosa .hilo{background:linear-gradient(90deg,#B8862A,#F2D57A 70%,transparent)}
+.b .sobre.rosa p{color:rgba(255,255,255,.86)}
+.b .sobre.rosa .frases-sobre div{border-top-color:rgba(233,194,90,.45);color:rgba(255,255,255,.86)}
+.b .sobre.rosa .frases-sobre b{background:var(--oro-t);-webkit-background-clip:text;background-clip:text;color:transparent}
+.b .sobre.rosa .foto::before{border-color:rgba(233,194,90,.55)}
+
+
+/* Almudena, 11/12/2026: «los textos blancos sobre fondo negro los veo super apagados… un blanco luminoso».
+   Todo texto sobre fondo oscuro (verde, burdeos, negro), blanco puro sin transparencia. */
+.b :is(.osc-v,.osc-g,.dest,.cinta,.cierre,.pie,.sobre.rosa,.compromiso,.capas .tit,.video .mini) :is(p,span,div,a,li,small,em,.lead,.small,.btn-sub,.nota,.hueco,.legal){color:#FFFFFF}
+.b :is(.osc-v,.osc-g,.dest,.cinta,.cierre,.pie,.sobre.rosa,.compromiso) :is(.label,h4){color:#F7DC8C}
+.b .cinta .cifra span,.b .cinta .fuente{color:#FFFFFF}
+.b .pie .legal{color:#FFFFFF}
+.b .mini-ejemplo.dest span,.b .mini-ejemplo.dest .tot .small{color:#FFFFFF;-webkit-text-fill-color:#FFFFFF}
+.b .mini-ejemplo.dest .label{color:#F7DC8C;-webkit-text-fill-color:#F7DC8C}
+.b :is(.dest,.pie,.cierre,.sobre.rosa) a:not(.btn){color:#FFFFFF}
+.b .form-guia.dest .casilla{color:#FFFFFF}
+
+.b :is(.osc-v,.osc-g,.dest,.cierre,.pie,.sobre.rosa) .btn-oro,.b :is(.osc-v,.osc-g,.dest,.cierre) .btn-oro *{color:var(--tinta)}
+.b :is(.osc-v,.osc-g) .card :is(p,span,div,small,li),.b :is(.osc-v,.osc-g) details :is(p,span,div){color:#3a2f30}
+
+.b .sobre.rosa h2 *{-webkit-text-fill-color:transparent}
+.b .compromiso.dest p,.b-diagnostico .compromiso p{color:#fff}
+.b-portada .compromiso :is(p,span){color:var(--verde-t)}.b-portada .compromiso .label{color:var(--burdeos)}
+.b .cifra-art.dest :is(p,span){color:#3a2f30}.b .cifra-art.dest .label{color:var(--burdeos)}
+/* Tarjetas blancas dentro de una sección oscura: letra oscura (gana al blanco luminoso de la sección) */
+.b :is(.osc-v,.osc-g) :is(.card,.paso,details,.tabla,.pasos,.lista>li) :is(p,span,div,small,li,b,a,em,summary,td,th){color:#3a2f30}
+.b :is(.osc-v,.osc-g) :is(details summary,.card h3,.paso h3){color:var(--verde-t)}
+.b :is(.osc-v,.osc-g) .pasos.lista{background:#fff;border-radius:8px}
+.b :is(.osc-v,.osc-g) :is(.card,.paso,details,.tabla,.pasos) ,
+.b :is(.osc-v,.osc-g) :is(.card,.paso,details,.tabla,.pasos) :is(p,span,div,small,li,b,a,em,td,th){color:#3a2f30!important}
+.b :is(.osc-v,.osc-g) :is(details summary,.card h3,.paso h3){color:var(--verde-t)!important}
+.b :is(.osc-v,.osc-g) .paso .n{color:var(--oro-texto)!important}
+.b :is(.osc-v,.osc-g) .paso b{color:var(--verde-t)!important}
+

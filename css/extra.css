@@ -1,0 +1,198 @@
+/* Web pública, piel B (encargo 688). Copia de Contenido/web/maquetas-688/extra.css sin las marcas de revisión; se regenera con publicar_b.py. */
+/* Piezas de las páginas extra (blog, artículo, Radar, enlaces, guía, regalos y legal), 11/12/2026. Valen en A y en B. */
+.arts{display:flex;flex-direction:column;gap:12px;margin-top:16px}
+.art-fila{display:grid;grid-template-columns:90px 1fr 120px;gap:22px;align-items:start;background:#fff;border:1px solid var(--borde);border-radius:8px;padding:20px 24px;text-decoration:none}
+.art-fila .n{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--oro-texto)}
+.art-fila .n b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px;color:var(--granate);letter-spacing:0;text-transform:none}
+.art-fila .t{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:24px;color:var(--verde-t);line-height:1.15}
+.art-fila .d{display:block;font-size:14.5px;color:#3a2f30;margin-top:6px}
+.art-fila .meta{font-size:12.5px;color:var(--gris);text-align:right}
+.articulo{max-width:760px}
+.cuerpo-art p,.cuerpo-art li{font-size:18px;color:#2b2223;margin-bottom:16px}
+.cuerpo-art h2{font-size:34px;margin:36px 0 14px}
+.cuerpo-art ul,.cuerpo-art ol{padding-left:22px;margin-bottom:16px}
+.cifra-art{background:#fff;border:1px solid var(--borde);border-left:4px solid var(--granate);border-radius:8px;padding:24px 28px;margin:24px 0 28px}
+.cifra-art b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:44px;color:var(--burdeos);line-height:1.1;margin:6px 0 8px}
+.cifra-art p{font-size:15px!important;margin:0!important}
+.enlaces{max-width:640px}
+.ag-e{height:44px;margin-bottom:14px}
+.bloque-e{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:24px;margin-top:14px}
+.bloque-e h2{font-size:28px;margin-bottom:8px}
+.bloque-e p{font-size:15px;color:#3a2f30;margin-bottom:16px}
+.bloque-e .btn{width:100%}
+.ficha-e{display:grid;grid-template-columns:120px 1fr auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--borde);border-radius:8px;padding:14px 18px;margin-top:8px;text-decoration:none;font-size:14.5px}
+.ficha-e b{color:var(--verde-t)} .ficha-e span{color:#3a2f30} .ficha-e i{font-style:normal;color:var(--burdeos);font-weight:600}
+.form-guia{background:#fff;border:1px solid var(--borde);border-radius:10px;padding:28px;display:flex;flex-direction:column;gap:10px}
+.form-guia label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600}
+.form-guia input:not([type=checkbox]){border:1px solid #D9CFB6;border-radius:6px;padding:12px;font:inherit;background:#fff}
+.form-guia .casilla{flex-direction:row;font-weight:400;font-size:12.5px;gap:8px;align-items:flex-start}
+.escena{max-width:760px}.escena p{font-family:var(--serif);font-style:italic;font-size:24px;color:var(--verde-t);margin-top:12px}
+.regalo .caja-r{margin-top:18px}
+.campos-r{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin-top:14px}
+.campo-r{display:flex;flex-direction:column;gap:4px;font-size:14px;font-weight:600;color:var(--verde-t)}
+.campo-r small{font-weight:400;font-size:12px;color:var(--gris)}
+.campo-r input{border:1px solid #D9CFB6;border-radius:6px;padding:11px;font:inherit;background:#FFFDF8}
+.resultado-r{margin-top:22px;background:#fff;border:1px solid var(--borde);border-radius:10px;padding:28px}
+.regalo .reserva{grid-template-columns:1fr auto}
+.legal h1{font-size:44px;margin-bottom:18px}.legal h2{font-size:26px;margin:26px 0 8px}.legal p,.legal li{font-size:15.5px;margin-bottom:10px;color:#3a2f30}
+@media (max-width:760px){
+  .art-fila{grid-template-columns:1fr;gap:6px}.art-fila .meta{text-align:left}
+  .campos-r{grid-template-columns:1fr}.ficha-e{grid-template-columns:1fr}
+  .regalo .reserva{grid-template-columns:1fr}
+  .cuerpo-art h2{font-size:28px}
+}
+/* En B (corrección del 11/12): la primera entrada del blog va en blanco con filo de oro, en opcion-b.css */
+.b .osc-v-caja{background:var(--b-verde);border:0;color:#fff}.b .osc-v-caja h2{color:#fff}.b .osc-v-caja p{color:rgba(255,255,255,.82)}
+.b .osc-v-caja .btn-wa{background:var(--oro);color:var(--tinta);border-color:#7E5F25}
+.b .ficha-e{border-left:3px solid #C9A458}
+.b .cifra-art b{font-family:var(--sans);font-style:normal;font-weight:700;color:#F7DC8C}
+.b .form-guia.dest label{color:#fff}.b .form-guia.dest .casilla{color:rgba(255,255,255,.8)}
+.b .caja-r .label{color:var(--oro-texto)}
+.b .legal h2{border-left:3px solid #C9A458;padding-left:12px}
+
+/* ===== Web publicada (encargo 688, 11/12/2026): piezas de la web real que la maqueta no dibujaba ===== */
+/* Menú del móvil sin JavaScript (<details>). El <summary> nunca con display:flex/grid: en iPhone deja de abrir. */
+.menu-movil{display:none;margin-left:auto;position:relative}
+.menu-movil>summary{list-style:none;cursor:pointer}
+.menu-movil>summary::-webkit-details-marker{display:none}
+.menu-movil .burger{display:block;position:relative;margin-left:0}
+.menu-movil .burger i{position:absolute;left:11px;top:19px}
+.menu-movil nav{position:absolute;right:0;top:52px;z-index:80;min-width:240px;background:#fff;border:1px solid var(--borde);border-radius:8px;box-shadow:0 14px 34px rgba(22,16,15,.14);padding:6px 18px;display:flex;flex-direction:column}
+.menu-movil nav a{padding:11px 0;text-decoration:none;color:#3a2f30;border-bottom:1px solid #F1EBDA;font-size:15px}
+.menu-movil nav a:last-child{border-bottom:0;color:var(--burdeos);font-weight:600}
+@media (max-width:760px){.menu-movil{display:block}}
+.cab .marca img{width:auto}
+
+/* Síntomas: tarjetas en escritorio, acordeón nativo en el móvil */
+.sintomas-movil{display:none}
+.sintomas-movil summary .label{font-size:11px}
+@media (max-width:760px){.sintomas-escritorio{display:none}.sintomas-movil{display:grid}}
+
+/* Pie, enlaces legales en línea y el enlace discreto de privacidad junto a WhatsApp */
+.pie .legal a{display:inline;margin:0}
+.privacidad{font-size:12.5px;color:var(--gris);margin-left:6px}
+.reserva .lineas a{color:inherit}
+
+/* Artículos del blog */
+.autor{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--gris)}
+.autor img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.cuerpo-art .dato{background:#fff;border:1px solid var(--borde);border-left:4px solid var(--granate);border-radius:8px;padding:20px 24px;margin:22px 0 26px;display:flex;flex-direction:column;gap:6px}
+.cuerpo-art .dato b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:40px;color:var(--burdeos);line-height:1.1}
+.cuerpo-art .dato span{font-size:14.5px;color:#3a2f30}
+.cuerpo-art .frase{font-family:var(--serif);font-style:italic;font-size:26px;line-height:1.25;color:var(--verde-t);border-left:3px solid #C9A458;padding-left:18px;margin:26px 0 28px}
+.cuerpo-art h3{font-size:24px;margin:26px 0 8px}
+.cuerpo-art a{color:var(--burdeos)}
+.cuerpo-art img,.cuerpo-art video{max-width:100%;height:auto;border-radius:8px}
+.faq-art{margin:34px 0 0}
+.faq-art h2{font-size:34px;margin-bottom:14px}
+.faq-art details{background:#fff;border:1px solid var(--borde);border-radius:8px;padding:16px 20px;margin-top:10px}
+.faq-art summary{cursor:pointer;font-weight:600;color:var(--verde-t)}
+.faq-art details p{margin-top:10px;font-size:16px;color:#3a2f30}
+.mas-diag{margin-top:22px;text-align:center;font-size:15px;color:#3a2f30}
+
+/* Índice del blog y Radar: la fila lleva h2 y p de la web real */
+.art-fila h2.t{margin:0}
+.art-fila p.d{margin:6px 0 0}
+.art-fila:hover .t{color:var(--burdeos)}
+
+/* Legales */
+.legal table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--borde);margin:12px 0 18px;font-size:15px}
+.legal th,.legal td{text-align:left;padding:12px 16px;border-bottom:1px solid #F1EBDA;vertical-align:top}
+.legal th{width:34%;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--verde-t)}
+.legal td{color:#3a2f30}
+.legal a{color:var(--burdeos)}
+.legal .fecha{font-size:13px;color:var(--gris)}
+.legal .reserva a.btn{color:#fff}
+@media (max-width:760px){.legal th,.legal td{display:block;width:auto}.legal th{border-bottom:0;padding-bottom:2px}.legal h1{font-size:36px}}
+
+/* Guía: portada, formulario real y lo que sale tras descargar */
+.portada-libro{width:200px;height:auto;margin-top:26px;border-radius:3px;box-shadow:0 10px 26px rgba(22,16,15,.18)}
+.form-guia form,.form-guia .listo{display:flex;flex-direction:column;gap:10px}
+.form-guia [hidden]{display:none!important}
+.form-guia .trampa{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-guia input:not([type=checkbox]){color:var(--tinta);width:100%}
+.form-guia .casilla span{font-weight:400}
+.form-guia .aviso{background:#fff;color:var(--burdeos)!important;border-radius:6px;padding:8px 12px;font-size:14px}
+.form-guia .btn{width:100%}
+.b .form-guia.dest .btn-linea{color:#fff;border-color:rgba(242,213,122,.6)}
+@media (max-width:760px){.portada-libro{width:150px}}
+
+/* /calculadora/: el ejemplo de cálculo, la lista de bloques, la fórmula y los datos */
+.pasos.lista{grid-template-columns:1fr}
+.pasos.lista .paso{padding:13px 20px;border-right:0;border-bottom:1px solid var(--borde);font-size:15px}
+.pasos.lista .paso:last-child{border-bottom:0}
+.mini-ejemplo{display:grid;grid-template-columns:1fr auto;gap:8px 20px;font-size:14px;background:#fff;border:1px solid var(--borde);border-radius:8px;padding:24px 26px}
+.mini-ejemplo span{color:var(--gris)}
+.mini-ejemplo b{text-align:right}
+.mini-ejemplo .tot{grid-column:1/-1;border-top:1px solid var(--borde);padding-top:10px;font-family:var(--serif);font-style:italic;font-size:34px;color:var(--burdeos)}
+.formula{font-family:var(--serif);font-style:italic;font-size:26px;color:var(--verde-t);margin:10px 0 14px;line-height:1.2}
+.datos-calc ul{padding-left:20px}
+.datos-calc li{margin-bottom:10px;font-size:15.5px;color:#3a2f30}
+.datos-calc a{color:var(--burdeos)}
+
+/* Regalos de transporte: calculadoras propias (su JavaScript no cambia); el resultado es el bloque burdeos */
+.regalo-app{background:#FAF7F0;padding:56px 0 80px;--oliva:var(--oro-texto);--linea:#ECE3C9}
+.regalo-app>.wrap{max-width:760px}
+.regalo-app .mono{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--oro-texto)}
+.regalo-app h1{margin:10px 0 14px}
+.regalo-app h2{font-size:30px;margin:4px 0 6px}
+.regalo-app .sub{font-size:19px;color:#3a2f30;margin-bottom:8px}
+.regalo-app section{background:#fff;border:1px solid var(--borde);border-radius:8px;padding:26px 28px 22px;margin-top:22px}
+.regalo-app section.noimp{background:transparent;border:0;padding:0}
+.regalo-app .ayuda{font-size:14px;color:var(--gris);margin-bottom:16px}
+.regalo-app label{display:block;margin:14px 0 0;font-weight:600;font-size:15px;color:var(--verde-t)}
+.regalo-app label small{display:block;font-weight:400;font-size:13px;color:var(--gris);margin-top:2px}
+.regalo-app .campo{display:flex;align-items:center;border:1px solid #D9CFB6;border-radius:6px;background:#FFFDF8;margin-top:6px;min-height:48px}
+.regalo-app .campo input{flex:1;border:0;background:transparent;font:500 17px var(--sans);padding:12px;min-width:0;color:var(--tinta)}
+.regalo-app .campo input:focus{outline:2px solid #C9A458;outline-offset:-2px}
+.regalo-app .campo span{font-size:13px;padding:0 12px;color:var(--gris);white-space:nowrap}
+.regalo-app .dos{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.regalo-app .falta{border-left:3px solid #C9A458;padding:6px 0 6px 12px;font-size:14px;margin:18px 0}
+.regalo-app .cifra{font-family:var(--serif);font-style:italic;font-size:clamp(44px,10vw,60px);line-height:1;color:var(--burdeos);margin:8px 0 4px}
+.regalo-app .cifra-t{font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.2;margin-bottom:16px;color:var(--verde-t)}
+.regalo-app .res{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.regalo-app .caja{border:1px solid var(--borde);border-radius:8px;padding:14px;background:#fff}
+.regalo-app .caja b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:28px;margin-top:4px;color:var(--burdeos)}
+.regalo-app .barra{margin:10px 0}
+.regalo-app .barra .l{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px;gap:8px}
+.regalo-app .barra .l b{font-weight:600;white-space:nowrap}
+.regalo-app .barra .t{height:6px;background:#ECE3C9;border-radius:3px}
+.regalo-app .barra .t i{display:block;height:6px;background:var(--verde-t);border-radius:3px}
+.regalo-app .barra.max .t i{background:var(--burdeos)}
+.regalo-app .rojo{color:var(--burdeos)}
+.regalo-app .btn{display:flex;width:100%;min-height:48px;margin-top:12px;padding:14px;font-size:16px}
+.regalo-app .peq{font-size:12.5px;line-height:1.45;color:var(--gris);margin-top:10px}
+.regalo-app .nota-r{border-top:1px solid var(--borde);margin-top:40px;padding-top:16px;font-size:13px;color:var(--gris)}
+.regalo-app .cli{border:1px solid var(--borde);border-radius:8px;background:#FFFDF8;padding:4px 14px 14px;margin-top:16px}
+.b .regalo-app .cli .cab{position:static;display:flex;justify-content:space-between;align-items:center;margin-top:10px;background:none;backdrop-filter:none;border:0;box-shadow:none;z-index:auto}
+.b .regalo-app .cli .cab::after{display:none}
+.regalo-app .quitar{background:none;border:0;font-size:13px;font-weight:600;color:var(--burdeos);min-height:44px;padding:0 4px;cursor:pointer}
+.regalo-app table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+.regalo-app th{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;text-align:right;padding:8px 4px;border-bottom:1px solid var(--tinta)}
+.regalo-app th:first-child,.regalo-app td:first-child{text-align:left}
+.regalo-app td{padding:10px 4px;vertical-align:top;border-bottom:1px solid var(--borde);text-align:right;font-size:13px}
+.regalo-app td:first-child{font-size:15px;font-weight:600}
+.regalo-app tr.pierde td{color:var(--burdeos)}
+.b .regalo-app #resultado{background:var(--b-dest);border:0;border-radius:22px;box-shadow:0 0 0 1px rgba(242,213,122,.45),0 22px 48px rgba(62,10,24,.30)}
+.b .regalo-app #resultado :is(p,span,div,td,th,small,b,.cifra,.cifra-t,.falta,.peq){color:#FFFFFF}
+.b .regalo-app #resultado .mono{color:#F7DC8C!important}
+.b .regalo-app #resultado .caja{background:rgba(255,255,255,.08);border-color:rgba(242,213,122,.45)}
+.b .regalo-app #resultado .caja b{color:#F7DC8C}
+.b .regalo-app #resultado .barra .t{background:rgba(255,255,255,.2)}
+.b .regalo-app #resultado .barra .t i{background:#F2D57A}
+.b .regalo-app #resultado .barra.max .t i{background:#FFFFFF}
+.b .regalo-app #resultado th{border-bottom-color:rgba(255,255,255,.6)}
+.b .regalo-app #resultado td{border-bottom-color:rgba(255,255,255,.18)}
+.b .regalo-app #resultado :is(tr.pierde td,.rojo){color:#F7DC8C}
+.b .regalo-app #resultado .falta{border-left-color:#F2D57A}
+@media (max-width:520px){.regalo-app .dos,.regalo-app .res{grid-template-columns:1fr}.regalo-app section{padding:22px 18px}}
+@media print{
+  .cab,.pie,.barra-movil,.regalo-app .noimp{display:none!important}
+  .regalo-app{background:#fff;padding:0}
+  .regalo-app section{break-inside:avoid}
+  .b .regalo-app #resultado,.b .regalo-app #resultado *{background:#fff!important;color:#16100F!important;box-shadow:none!important}
+}
+
+/* En la portada el compromiso es tarjeta blanca: la regla general del texto blanco (más específica por el :is) no debe ganarle */
+.b.b-portada .compromiso p{color:var(--verde-t)!important}
+.b.b-portada .compromiso .label{color:var(--burdeos)!important}
