@@ -121,13 +121,25 @@
     var datos = new URLSearchParams({ tipo: 'libro', nombre: f.nombre.value, correo: correo, empresa: f.empresa.value, web: f.web.value,
       origen: origen, privacidad: 'si', comunicaciones: f.comunicaciones.checked ? 'si' : 'no' });
     f.querySelector('button').disabled = true;
+    var l = document.getElementById('listo');
     var listo = function () {
       f.hidden = true;
-      var l = document.getElementById('listo'); l.hidden = false; l.focus();
+      l.hidden = false; l.focus();
       document.getElementById('pdf').click();
     };
-    // shortcut: no-cors no deja leer la respuesta; si el CRM falla, la persona tiene su guía igual (no se le castiga por un fallo nuestro).
-    fetch(CRM, { method: 'POST', mode: 'no-cors', body: datos }).then(listo, listo);
+    // El CRM contesta «ok» o «no» y deja leerlo (CORS). Si falla, se reintenta una vez; si vuelve a fallar, la guía se da igual y se avisa.
+    var intentos = 0;
+    var fallo = function () {
+      if (++intentos < 2) return setTimeout(enviar, 2000);
+      aviso.textContent = 'No hemos podido guardar tus datos. La guía es tuya igual; si quieres que te escribamos, mándanos un correo a ag@almudenagazquez.com.';
+      aviso.hidden = false; l.insertBefore(aviso, l.querySelector('p'));
+      listo();
+    };
+    var enviar = function () {
+      fetch(CRM, { method: 'POST', body: datos }).then(function (r) { return r.text(); })
+        .then(function (t) { t.trim() === 'ok' ? listo() : fallo(); }, fallo);
+    };
+    enviar();
   });
 })();
 </script>
