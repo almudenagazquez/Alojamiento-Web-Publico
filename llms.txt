@@ -28,6 +28,7 @@ Estudios públicos sobre el efecto de la IA en el trabajo: Brynjolfsson, Li y Ra
 - Teléfono: 613 86 59 25
 
 ## Blog
+- [Proceso de selección de personal: el cuello es tu agenda](https://almudenagazquez.com/blog/proceso-de-seleccion-de-personal/): Si entrevistas tú a todos los candidatos, cada vacante espera tu agenda. Lo que cuesta un puesto vacío tres semanas en el proceso de selección.
 - [Digitalización de empresas: quedarse igual no es neutro](https://almudenagazquez.com/blog/digitalizacion-de-empresas/): Un Excel de hace tres años que «funciona» también cuesta dinero. La cuenta de no avanzar en la digitalización de empresas, al día, al mes y al año.
 - [Herramientas de IA sueltas en la empresa: más de 12.500 €](https://almudenagazquez.com/blog/herramientas-de-ia-sueltas-en-la-empresa/): Cada persona usa su herramienta de IA y el resultado se copia a mano en el Excel. La cuenta de tener herramientas de IA sueltas en la empresa.
 - [Información que se pierde en la empresa: cuánto cuesta](https://almudenagazquez.com/blog/informacion-que-se-pierde-en-la-empresa/): La información que se pierde en la empresa te hace pagar dos veces el mismo trabajo. Una hora al día rehaciendo son más de 6.500 € al año.
