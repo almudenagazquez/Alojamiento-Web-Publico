@@ -483,7 +483,7 @@ const DISENO = {
   1: { f: 'M', l: 'lado', k: '19:00', i: ['calendar-days', 'sparkles'], p: () => reloj(6, 55) },
   2: { f: 'B', l: 'lado', k: 'tu tiempo', i: ['user-round', 'user-round'], p: () => foto('juntas', 'arco', 'Almudena Gázquez y Marta Briz') },
   3: { f: 'R', l: 'arriba', m: 'no', p: s => tarjetas([['briefcase-business', s.puntos[0]], ['store', s.puntos[1]], ['compass', s.puntos[2]]]) },
-  4: { f: 'M', l: 'lado', i: ['wallet', 'route', 'monitor-play', 'shield-check'], p: () => foto('aguila', 'disco', '') },
+  4: { f: 'M', l: 'lado', i: ['wallet', 'route', 'monitor-play', 'shield-check'], p: () => P(`<figure class="foto"><img src="img/logo-grande.webp" alt="" style="width:720px;height:720px;object-fit:contain"></figure>`) },
   5: { f: 'B', l: 'arriba', m: 'no', p: s => tarjetas([['book-open', s.puntos[0]], ['handshake', s.puntos[1]], ['user-round-check', s.puntos[2]]]) },
   6: { f: 'R', l: 'izq', i: ['gift', 'users-round', 'check', 'calendar-check', 'package-check'], p: () => pz.regalo() },
   7: { f: 'M', l: 'lado', k: '¿Se me escucha?', i: ['volume-2', 'volume-x', 'wifi-off'], p: () => pz.altavoz() },
@@ -508,7 +508,7 @@ const DISENO = {
   26: { f: 'M', l: 'izq', i: ['graduation-cap', 'hourglass', 'door-open'], p: () => pz.niebla() },
   27: { f: 'R', l: 'lado', k: 'Marta', i: ['briefcase-business', 'trophy', 'heart-crack'], p: () => grande('trophy') },
   28: { f: 'M', l: 'izq', i: ['plane', 'house', 'utensils'], p: () => par(['alm-real', 'Almudena Gázquez'], ['marta-22', 'Marta Briz']) },
-  29: { f: 'B', l: 'lado', k: 'construir mi sueño', i: ['calendar-days', 'wallet', 'user-round-check'], p: () => foto('aguila', 'arco', '') },
+  29: { f: 'B', l: 'lado', k: 'construir mi sueño', i: ['calendar-days', 'wallet', 'user-round-check'], p: () => P(`<figure class="foto"><img src="img/logo-grande.webp" alt="" style="width:720px;height:720px;object-fit:contain"></figure>`) },
   30: { f: 'R', l: 'lado', p: () => grande('users') },
   31: { f: 'M', l: 'izq', k: 'primera edición', i: ['sprout', 'ban', 'monitor-play'], p: () => grande('shield-check') },
   32: { f: 'B', l: 'lado', k: 'la idea', i: ['lightbulb', 'briefcase-business', 'sprout'], p: () => pz.maletin() },
@@ -543,7 +543,7 @@ const DISENO = {
   61: { f: 'M', l: 'arriba', m: 'no', k: '2 caminos', p: s => vs(s, 'briefcase-business', 'sprout') },
   62: { f: 'B', l: 'arriba', m: 'no', p: s => dosHojas(s, 'user-round', 'users') },
   63: { f: 'R', l: 'lado', k: '22 de febrero', i: ['users', 'sparkles', 'calendar-check'], p: () => pz.fecha() },
-  64: { f: 'M', l: 'izq', i: ['clock', 'compass', 'route'], p: () => foto('aguila', 'recta', '') },
+  64: { f: 'M', l: 'izq', i: ['clock', 'compass', 'route'], p: () => P(`<figure class="foto"><img src="img/logo-grande.webp" alt="" style="width:720px;height:720px;object-fit:contain"></figure>`) },
   65: { f: 'B', l: 'izq', k: '1.ª edición', i: ['book-open', 'video', 'calendar-days', 'layout-grid'], p: () => bodegon([formacion(), entrada('calendar-days', '22 de febrero', '15 sesiones en directo', 2)], 'bod2 bod65') },
   66: { f: 'R', l: 'izq', k: 'Mentalidad', i: ['minus', 'check', 'heart'], p: () => P(libro('Módulo 1', 'Mentalidad', 'brain')) },
   67: { f: 'M', l: 'izq', k: 'Claude', i: ['minus', 'check', 'package-check'], p: () => P(libro('Módulo 2', 'Claude y las herramientas', 'bot', 'rosa')) },
@@ -590,7 +590,7 @@ const DISENO = {
   108: { f: 'R', l: 'izq', k: 'Bonus de 24 horas', i: ['check', 'calendar-check', 'package-check', 'timer'], p: () => P(caja('Bonus de 24 horas', 'La mastermind', 'users-round', 'rosa')), qr: faltaQR },
   109: { f: 'M', l: 'izq', m: 'no', p: s => tarjetas(s.puntos.map((t, k) => [['briefcase-business', 'store', 'stethoscope', 'baby', 'sparkles'][k], t]), 'filas'), qr: faltaQR },
   110: { f: 'B', l: 'izq', k: 'agenda', i: ['scan-qr-code', 'calendar-days', 'phone', 'list-checks'], p: () => agendaMovil(), qr: faltaQR },
-  111: { f: 'M', l: 'izq', k: 'tu tiempo', i: ['sprout', 'calendar-check'], p: () => foto('aguila', 'arco', ''), qr: faltaQR },
+  111: { f: 'M', l: 'izq', k: 'tu tiempo', i: ['sprout', 'calendar-check'], p: () => P(`<figure class="foto"><img src="img/logo-grande.webp" alt="" style="width:720px;height:720px;object-fit:contain"></figure>`), qr: faltaQR },
 };
 
 const MARCA = {"id": "ma2", "titulo": "Webinar de Mujeres Águila · Deja de vender tu tiempo", "pie": "MUJERES ÁGUILA", "logos": {"M": "img/logo.webp", "B": "img/logo.webp", "R": "img/logo.webp"}, "pasos": [{"nombre": "1 · Eliges tu negocio", "desde": 35, "hasta": 39}, {"nombre": "2 · Escribes tu oferta", "desde": 40, "hasta": 46}, {"nombre": "3 · Ordenas tu empresa", "desde": 47, "hasta": 53}, {"nombre": "4 · Lo construyes", "desde": 54, "hasta": 58}]};
