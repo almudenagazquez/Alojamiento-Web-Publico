@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tu regalo · Almudena Gázquez</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="preload" href="/fuentes/InstrumentSans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/maquetas.css">
+<link rel="stylesheet" href="/css/opcion-b.css">
+<link rel="stylesheet" href="/css/extra.css">
+<style>
+/* Una pregunta por pantalla, como el formulario de @tumadreanna (Almudena, 15/12/2026: copiar su recorrido tal cual). */
+.paso-c{min-height:100vh;display:flex;align-items:center}
+.paso-c .wrap{max-width:620px;width:100%}
+.paso[hidden]{display:none!important}
+.paso{display:flex;flex-direction:column;gap:14px}
+.paso h1,.paso h2{margin:0}
+.paso .n{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--oro-texto)}
+.paso input:not([type=checkbox]),.paso textarea{border:1px solid #D9CFB6;border-radius:6px;padding:14px;font:inherit;font-size:18px;background:#fff;width:100%;box-sizing:border-box}
+.paso textarea{min-height:110px}
+.opc{display:flex;flex-direction:column;gap:8px}
+.opc button{text-align:left;border:1px solid #D9CFB6;border-radius:6px;padding:13px 14px;background:#fff;font:inherit;font-size:16px;cursor:pointer;color:var(--verde-t)}
+.opc button:hover,.opc button:focus{border-color:var(--granate)}
+.paso .casilla{display:flex;gap:8px;align-items:flex-start;font-size:13px}
+.paso .aviso{color:var(--granate);font-weight:600}
+.trampa{position:absolute;left:-9999px}
+</style>
+</head>
+<body class="b">
+<main><section class="crema paso-c"><div class="wrap">
+<form id="f" novalidate>
+  <div class="paso" data-p="0">
+    <span class="n">Regalo gratuito</span>
+    <h1>¡Hola! Aquí vas a conseguir <span id="que">tu regalo</span></h1><span class="hilo"></span>
+    <p class="lead">Te va a llevar menos de un minuto y me ayudas mucho a saber qué contenido prepararte.</p>
+    <p><button class="btn btn-oro" type="button" data-sig>Comenzar →</button></p>
+  </div>
+  <div class="paso" data-p="1" hidden><span class="n">1 →</span><h2><label for="nombre">¿Cuál es tu nombre?*</label></h2>
+    <input id="nombre" name="nombre" autocomplete="given-name" maxlength="80" required><p><button class="btn btn-oro" type="button" data-sig>Aceptar</button></p></div>
+  <div class="paso" data-p="2" hidden><span class="n">2 →</span><h2><label for="instagram">¿Tu Instagram?*</label></h2>
+    <input id="instagram" name="instagram" maxlength="60" placeholder="@" autocapitalize="none" required><p><button class="btn btn-oro" type="button" data-sig>Aceptar</button></p></div>
+  <div class="paso" data-p="3" hidden><span class="n">3 →</span><h2><label for="empresa">¿Cómo se llama tu empresa?*</label></h2>
+    <input id="empresa" name="empresa" autocomplete="organization" maxlength="120" required><p><button class="btn btn-oro" type="button" data-sig>Aceptar</button></p></div>
+  <div class="paso" data-p="4" hidden><span class="n">4 →</span><h2>¿Qué cargo tienes en la empresa?*</h2>
+    <div class="opc" data-campo="cargo"><button type="button">Dueño o dueña</button><button type="button">Gerente o director general</button><button type="button">Director financiero</button><button type="button">Otro cargo de dirección</button><button type="button">Otro puesto</button></div></div>
+  <div class="paso" data-p="5" hidden><span class="n">5 →</span><h2>¿Cuántas personas trabajan en tu empresa?*</h2>
+    <div class="opc" data-campo="personas"><button type="button">Menos de 20</button><button type="button">De 20 a 50</button><button type="button">De 51 a 150</button><button type="button">De 151 a 400</button><button type="button">Más de 400</button></div></div>
+  <div class="paso" data-p="6" hidden><span class="n">6 →</span><h2><label for="objetivo">¿Qué te gustaría conseguir en tu empresa de aquí a 3 meses?*</label></h2>
+    <textarea id="objetivo" name="objetivo" maxlength="300" required></textarea><p><button class="btn btn-oro" type="button" data-sig>Aceptar</button></p></div>
+  <div class="paso" data-p="7" hidden><span class="n">7 →</span><h2><label for="correo">¿Tu correo?*</label></h2>
+    <input id="correo" name="correo" type="email" autocomplete="email" maxlength="120" required>
+    <div class="trampa" aria-hidden="true"><label for="web">No rellenes este campo</label><input id="web" name="web" tabindex="-1" autocomplete="off"></div>
+    <label class="casilla"><input type="checkbox" id="privacidad" required><span>He leído la <a href="/privacidad.html" target="_blank" rel="noopener">política de privacidad</a> y acepto que Almudena Gázquez guarde mis datos para darme el regalo y contactar conmigo sobre él.</span></label>
+    <label class="casilla"><input type="checkbox" id="comunicaciones"><span>Quiero recibir por correo ideas y recursos sobre IA para empresas. Puedo darme de baja cuando quiera.</span></label>
+    <p><button class="btn btn-oro" type="submit">Enviar</button></p></div>
+  <p class="aviso" id="aviso" role="alert" hidden></p>
+</form>
+<div class="paso" id="listo" hidden tabindex="-1">
+  <span class="n">¡Listo!</span>
+  <h2>Importante: no te olvides de recoger tu regalo</h2><span class="hilo"></span>
+  <p><a class="btn btn-oro" id="regalo" href="#" target="_blank" rel="noopener">QUIERO MI REGALO</a></p>
+  <p style="margin-top:18px">Y si quieres que mi equipo y yo miremos contigo, en una reunión de una hora, dónde se le van las horas a tu empresa y qué se puede automatizar primero, resérvala aquí:</p>
+  <p><a class="btn btn-linea" id="reunion" href="/diagnostico/">Reservar la reunión →</a></p>
+</div>
+</div></section></main>
+<script>
+/* Instagram (SignalCore) → esta página → el CRM (hoja «Contactos», doPost de Automatizacion/crm_contactos.gs) → el regalo.
+   ?r=horas|calculadora|gerente &origen=mensaje-… Sin cookies. */
+(function () {
+  var CRM = 'https://script.google.com/macros/s/AKfycbyxcY1EUWslVVwBHvDlNF6Yi-flPDYUwEsp6ok5SD_nq_03mL0C6gHCt66MzEctF7ODoQ/exec';
+  var REGALOS = {
+    horas: ['la checklist «Dónde pierde las horas tu empresa»', 'https://drive.google.com/file/d/1xL5Cz_APiATyHITZejw-GI7Qp6v4jOWA/view'],
+    calculadora: ['la calculadora de horas y dinero perdidos', '/calculadora/?origen=regalo-calculadora'],
+    gerente: ['la guía «El impuesto invisible»', '/guia/El-impuesto-invisible.pdf']
+  };
+  var q = new URLSearchParams(location.search);
+  var r = REGALOS[q.get('r')] ? q.get('r') : 'calculadora';
+  var o = q.get('origen');
+  var origen = o && /^[a-z0-9-]{1,40}$/.test(o) ? o : 'web';
+  document.getElementById('que').textContent = REGALOS[r][0];
+  document.getElementById('regalo').href = REGALOS[r][1];
+  document.getElementById('reunion').href = '/diagnostico/?origen=regalo-' + r;
+
+  var f = document.getElementById('f'), aviso = document.getElementById('aviso');
+  var pasos = f.querySelectorAll('.paso'), i = 0, elegido = {};
+  var ver = function (n) {
+    pasos[i].hidden = true; i = n; pasos[i].hidden = false; aviso.hidden = true;
+    var c = pasos[i].querySelector('input,textarea,.opc button'); if (c) c.focus();
+  };
+  var mal = function (t) { aviso.textContent = t; aviso.hidden = false; };
+  var valido = function () {
+    var c = pasos[i].querySelector('input:not([type=checkbox]):not(#web),textarea');
+    if (c && !c.value.trim()) { mal('Esta pregunta es obligatoria.'); return false; }
+    return true;
+  };
+  f.addEventListener('click', function (e) {
+    if (e.target.hasAttribute('data-sig')) { if (valido()) ver(i + 1); }
+    var g = e.target.closest('.opc button');
+    if (g) { elegido[g.parentNode.getAttribute('data-campo')] = g.textContent; ver(i + 1); }
+  });
+  f.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter' && e.target.tagName === 'INPUT' && i < pasos.length - 1) { e.preventDefault(); if (valido()) ver(i + 1); }
+  });
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var correo = f.correo.value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) return mal('Revisa tu correo: parece que le falta algo.');
+    if (!f.privacidad.checked) return mal('Para darte el regalo necesitamos que aceptes la política de privacidad.');
+    // tipo=libro: la misma entrada del CRM que la guía; «regalo» y los demás campos los guarda la versión del 15/12/2026.
+    var datos = new URLSearchParams({ tipo: 'libro', regalo: r, nombre: f.nombre.value, correo: correo, empresa: f.empresa.value,
+      instagram: f.instagram.value, cargo: elegido.cargo || '', personas: elegido.personas || '', objetivo: f.objetivo.value,
+      web: f.web.value, origen: origen, privacidad: 'si', comunicaciones: f.comunicaciones.checked ? 'si' : 'no' });
+    f.querySelector('[type=submit]').disabled = true;
+    var listo = function () { f.hidden = true; var l = document.getElementById('listo'); l.hidden = false; l.focus(); };
+    // Si el CRM falla dos veces, el regalo se da igual (no se castiga a quien ya ha dejado sus datos).
+    var intentos = 0;
+    var enviar = function () {
+      fetch(CRM, { method: 'POST', body: datos }).then(function (x) { return x.text(); })
+        .then(function (t) { t.trim() === 'ok' ? listo() : fallo(); }, fallo);
+    };
+    var fallo = function () { if (++intentos < 2) return setTimeout(enviar, 2000); listo(); };
+    enviar();
+  });
+})();
+</script>
+</body>
+</html>
