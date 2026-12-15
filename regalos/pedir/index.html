@@ -84,7 +84,8 @@
   var pasos = f.querySelectorAll('.paso'), i = 0, elegido = {};
   var ver = function (n) {
     pasos[i].hidden = true; i = n; pasos[i].hidden = false; aviso.hidden = true;
-    var c = pasos[i].querySelector('input,textarea,.opc button'); if (c) c.focus();
+    // Solo campos de texto: si el foco cae en una opción, el mismo Intro la elegiría.
+    var c = pasos[i].querySelector('input:not([type=checkbox]),textarea'); if (c) c.focus();
   };
   var mal = function (t) { aviso.textContent = t; aviso.hidden = false; };
   var valido = function () {
