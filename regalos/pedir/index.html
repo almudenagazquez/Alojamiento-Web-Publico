@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="/css/opcion-b.css">
 <link rel="stylesheet" href="/css/extra.css">
 <style>
-/* Una pregunta por pantalla, como el formulario de @tumadreanna (Almudena, 15/12/2026: copiar su recorrido tal cual). */
+/* Una pregunta por pantalla, como el formulario de @tumadreanna (Almudena, 15/12/2026: copiar su recorrido tal cual; preguntas adaptadas por ella: empresa, empleados, sector, correo y teléfono voluntario). */
 .paso-c{min-height:100vh;display:flex;align-items:center}
 .paso-c .wrap{max-width:620px;width:100%}
 .paso[hidden]{display:none!important}
@@ -38,20 +38,16 @@
     <p class="lead">Te va a llevar menos de un minuto y me ayudas mucho a saber qué contenido prepararte.</p>
     <p><button class="btn btn-oro" type="button" data-sig>Comenzar →</button></p>
   </div>
-  <div class="paso" data-p="1" hidden><span class="n">1 →</span><h2><label for="nombre">¿Cuál es tu nombre?*</label></h2>
-    <input id="nombre" name="nombre" autocomplete="given-name" maxlength="80" required><p><button class="btn btn-oro" type="button" data-sig>Aceptar</button></p></div>
-  <div class="paso" data-p="2" hidden><span class="n">2 →</span><h2><label for="instagram">¿Tu Instagram?*</label></h2>
-    <input id="instagram" name="instagram" maxlength="60" placeholder="@" autocapitalize="none" required><p><button class="btn btn-oro" type="button" data-sig>Aceptar</button></p></div>
-  <div class="paso" data-p="3" hidden><span class="n">3 →</span><h2><label for="empresa">¿Cómo se llama tu empresa?*</label></h2>
+  <div class="paso" data-p="1" hidden><span class="n">1 →</span><h2><label for="empresa">¿Cómo se llama tu empresa?*</label></h2>
     <input id="empresa" name="empresa" autocomplete="organization" maxlength="120" required><p><button class="btn btn-oro" type="button" data-sig>Aceptar</button></p></div>
-  <div class="paso" data-p="4" hidden><span class="n">4 →</span><h2>¿Qué cargo tienes en la empresa?*</h2>
-    <div class="opc" data-campo="cargo"><button type="button">Dueño o dueña</button><button type="button">Gerente o director general</button><button type="button">Director financiero</button><button type="button">Otro cargo de dirección</button><button type="button">Otro puesto</button></div></div>
-  <div class="paso" data-p="5" hidden><span class="n">5 →</span><h2>¿Cuántas personas trabajan en tu empresa?*</h2>
+  <div class="paso" data-p="2" hidden><span class="n">2 →</span><h2>¿Cuántos empleados tiene?*</h2>
     <div class="opc" data-campo="personas"><button type="button">Menos de 20</button><button type="button">De 20 a 50</button><button type="button">De 51 a 150</button><button type="button">De 151 a 400</button><button type="button">Más de 400</button></div></div>
-  <div class="paso" data-p="6" hidden><span class="n">6 →</span><h2><label for="objetivo">¿Qué te gustaría conseguir en tu empresa de aquí a 3 meses?*</label></h2>
-    <textarea id="objetivo" name="objetivo" maxlength="300" required></textarea><p><button class="btn btn-oro" type="button" data-sig>Aceptar</button></p></div>
-  <div class="paso" data-p="7" hidden><span class="n">7 →</span><h2><label for="correo">¿Tu correo?*</label></h2>
+  <div class="paso" data-p="3" hidden><span class="n">3 →</span><h2><label for="sector">¿De qué sector es?*</label></h2>
+    <input id="sector" name="sector" maxlength="80" placeholder="Por ejemplo: transporte, industria, alimentación…" required><p><button class="btn btn-oro" type="button" data-sig>Aceptar</button></p></div>
+  <div class="paso" data-p="4" hidden><span class="n">4 →</span><h2><label for="correo">¿Tu correo?*</label></h2>
     <input id="correo" name="correo" type="email" autocomplete="email" maxlength="120" required>
+    <label for="telefono">Tu teléfono (si quieres)</label>
+    <input id="telefono" name="telefono" type="tel" autocomplete="tel" maxlength="30">
     <div class="trampa" aria-hidden="true"><label for="web">No rellenes este campo</label><input id="web" name="web" tabindex="-1" autocomplete="off"></div>
     <label class="casilla"><input type="checkbox" id="privacidad" required><span>He leído la <a href="/privacidad.html" target="_blank" rel="noopener">política de privacidad</a> y acepto que Almudena Gázquez guarde mis datos para darme el regalo y contactar conmigo sobre él.</span></label>
     <label class="casilla"><input type="checkbox" id="comunicaciones"><span>Quiero recibir por correo ideas y recursos sobre IA para empresas. Puedo darme de baja cuando quiera.</span></label>
@@ -92,7 +88,7 @@
   };
   var mal = function (t) { aviso.textContent = t; aviso.hidden = false; };
   var valido = function () {
-    var c = pasos[i].querySelector('input:not([type=checkbox]):not(#web),textarea');
+    var c = pasos[i].querySelector('input[required]:not([type=checkbox]),textarea');
     if (c && !c.value.trim()) { mal('Esta pregunta es obligatoria.'); return false; }
     return true;
   };
@@ -110,9 +106,8 @@
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(correo)) return mal('Revisa tu correo: parece que le falta algo.');
     if (!f.privacidad.checked) return mal('Para darte el regalo necesitamos que aceptes la política de privacidad.');
     // tipo=libro: la misma entrada del CRM que la guía; «regalo» y los demás campos los guarda la versión del 15/12/2026.
-    var datos = new URLSearchParams({ tipo: 'libro', regalo: r, nombre: f.nombre.value, correo: correo, empresa: f.empresa.value,
-      instagram: f.instagram.value, cargo: elegido.cargo || '', personas: elegido.personas || '', objetivo: f.objetivo.value,
-      web: f.web.value, origen: origen, privacidad: 'si', comunicaciones: f.comunicaciones.checked ? 'si' : 'no' });
+    var datos = new URLSearchParams({ tipo: 'libro', regalo: r, correo: correo, empresa: f.empresa.value,
+      personas: elegido.personas || '', sector: f.sector.value, telefono: f.telefono.value, web: f.web.value, origen: origen, privacidad: 'si', comunicaciones: f.comunicaciones.checked ? 'si' : 'no' });
     f.querySelector('[type=submit]').disabled = true;
     var listo = function () { f.hidden = true; var l = document.getElementById('listo'); l.hidden = false; l.focus(); };
     // Si el CRM falla dos veces, el regalo se da igual (no se castiga a quien ya ha dejado sus datos).
