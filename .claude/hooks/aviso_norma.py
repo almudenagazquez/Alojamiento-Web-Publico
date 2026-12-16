@@ -1,4 +1,5 @@
-"""Disparador Stop de Claude Code: avisa si Almudena da una norma y no se escribe en ningún sitio.
+"""Disparador Stop de Claude Code: avisa si Almudena da una norma y no se escribe en ningún sitio,
+y si un turno que ya está ejecutando acaba pidiéndole permiso para un paso de su orden (norma estricta, 16/12/2026).
 
 Lee el JSON que Claude Code manda por la entrada estándar. Si en el turno que acaba hay un mensaje suyo
 con pinta de norma y después no se tocó ningún sitio de guardado, contesta {"decision":"block","reason":...};
@@ -16,6 +17,29 @@ MOTIVO = (
     "Si es una norma, aplica la skill escribir-norma. "
     "Si no es una norma, contesta solo «No es norma» y nada más."
 )
+
+MOTIVO_PERMISO = (
+    "Has terminado preguntándole permiso para un paso que hace falta para su orden. Norma estricta "
+    "(Almudena, 16/12/2026; holding-sistema/INSTRUCCIONES.md 0.2): si la única respuesta que deja terminar su orden "
+    "es sí, es sí. Hazlo y sigue hasta terminar, sin preguntar. Si de verdad es de lo que solo puede ella "
+    "(dinero, publicar o enviar, borrar sin copia, claves, altas, permisos o un choque con una formación), "
+    "contesta solo «Es de lo que solo puede ella»."
+)
+# Pregunta de permiso para seguir: «¿quieres que…?», «¿lo fusiono?», «¿sigo?»…
+PERMISO = re.compile(
+    r"\b(quieres que|prefieres que|te parece (bien )?que|te parece bien|doy (el|los) paso|me pongo|le doy"
+    r"|lo (hago|ejecuto|fusiono|subo|aplico|arreglo|corrijo|monto|lanzo|termino|dejo)"
+    r"|la (hago|ejecuto|fusiono|subo|aplico|arreglo|corrijo|monto|lanzo|termino)"
+    r"|sigo|contin[uú]o|seguimos|procedo|empiezo|arranco|avanzo|ejecuto)\b",
+    re.I,
+)
+# Lo que solo puede ella: esa pregunta sí vale (0.2 y 0.3).
+SOLO_ELLA = re.compile(
+    r"dinero|pag[oaá]|cobr|€|precio|cr[eé]dito|publi[cq]|env[ií]|mand[oa]|borr|elimin|contrase|credencial|clave"
+    r"|c[oó]digo de|alta|permiso|formaci[oó]n|cliente|whatsapp",
+    re.I,
+)
+EJECUTA = ("Edit", "Write", "MultiEdit", "NotebookEdit")
 
 NORMA = re.compile(
     r"\b(a partir de ahora|de ahora en adelante|desde ahora|de aqu[ií] en adelante|en adelante"
@@ -150,13 +174,52 @@ def hay_norma_sin_guardar(eventos, transcript, hasta=None):
     return not subagentes_guardan(transcript, eventos[primera].get("timestamp", ""), hasta)
 
 
+def ejecuta(e):
+    """True si el evento cambia algo: un archivo editado o un commit."""
+    if e.get("type") != "assistant":
+        return False
+    contenido = (e.get("message") or {}).get("content")
+    for b in contenido if isinstance(contenido, list) else []:
+        if isinstance(b, dict) and b.get("type") == "tool_use":
+            if b.get("name") in EJECUTA:
+                return True
+            if b.get("name") in ("Bash", "PowerShell") and GIT_COMMIT.search(str((b.get("input") or {}).get("command", ""))):
+                return True
+    return False
+
+
+def ultimo_texto(eventos):
+    for e in reversed(eventos):
+        if e.get("type") == "assistant":
+            t = texto_de((e.get("message") or {}).get("content")).strip()
+            if t:
+                return t
+    return ""
+
+
+def pide_permiso(eventos, ultimo=None):
+    """True si el turno ya ejecutaba y acaba con una pregunta de permiso que no es de lo que solo puede ella.
+    Un turno sin cambios (la estrategia del principio, 0.2) puede acabar pidiendo su visto bueno."""
+    if not any(ejecuta(e) for e in eventos):
+        return False
+    lineas = [l for l in (ultimo or ultimo_texto(eventos)).strip().splitlines() if l.strip()]
+    final = lineas[-1].strip() if lineas else ""
+    if not final.endswith("?"):
+        return False
+    return bool(PERMISO.search(final)) and not SOLO_ELLA.search(final)
+
+
 def main():
     datos = json.loads(sys.stdin.buffer.read().decode("utf-8"))
     if datos.get("stop_hook_active"):  # ya avisó en este turno: sin esto entraría en bucle
         return
     ruta = datos["transcript_path"]
-    if hay_norma_sin_guardar(turno_actual(leer(ruta)), ruta):
+    todos = leer(ruta)
+    eventos = turno_actual(todos)
+    if hay_norma_sin_guardar(eventos, ruta):
         sys.stdout.write(json.dumps({"decision": "block", "reason": MOTIVO}))
+    elif pide_permiso(eventos, datos.get("last_assistant_message") or ultimo_texto(todos)):
+        sys.stdout.write(json.dumps({"decision": "block", "reason": MOTIVO_PERMISO}))
 
 
 if __name__ == "__main__":
