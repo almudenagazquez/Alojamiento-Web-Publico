@@ -27,18 +27,19 @@ MOTIVO_PERMISO = (
 )
 # Pregunta de permiso para seguir: «¿quieres que…?», «¿lo fusiono?», «¿sigo?»…
 PERMISO = re.compile(
-    r"\b(quieres que|prefieres que|te parece (bien )?que|te parece bien|doy (el|los) paso|me pongo|le doy"
-    r"|lo (hago|ejecuto|fusiono|subo|aplico|arreglo|corrijo|monto|lanzo|termino|dejo)"
-    r"|la (hago|ejecuto|fusiono|subo|aplico|arreglo|corrijo|monto|lanzo|termino)"
+    r"\b(quieres que|prefieres que|te parece|confirmas|doy (el|los) paso|me pongo|le doy|hago (el|la|los|las)"
+    r"|l[oa]s? (hago|ejecuto|fusiono|subo|aplico|arreglo|corrijo|monto|lanzo|termino|dejo|cierro|pruebo|guardo|paso|meto|arranco|empiezo)"
     r"|sigo|contin[uú]o|seguimos|procedo|empiezo|arranco|avanzo|ejecuto)\b",
     re.I,
 )
-# Lo que solo puede ella: esa pregunta sí vale (0.2 y 0.3).
+# Lo que solo puede ella: esa pregunta sí vale (0.2 y 0.3), y la estrategia del principio también.
 SOLO_ELLA = re.compile(
-    r"dinero|pag[oaá]|cobr|€|precio|cr[eé]dito|publi[cq]|env[ií]|mand[oa]|borr|elimin|contrase|credencial|clave"
-    r"|c[oó]digo de|alta|permiso|formaci[oó]n|cliente|whatsapp",
+    r"dinero|\bpag(o|ar|ue|as)\b|\bcobr|€|precio|cr[eé]ditos?\b|publi[cq]|\benv[ií]|\bborr(ar|o|e|es|amos)\b|elimin"
+    r"|contrase|credencial|\bclaves?\b|c[oó]digo de|\balta\b|\baltas\b|permiso de|\bformaci[oó]n\b|whatsapp"
+    r"|estrategia|visto bueno",
     re.I,
 )
+ESCRIBE_CONSOLA = re.compile(r"\bgit\b[^|;&\n]*\b(commit|push|merge)\b|\bgh pr (create|merge)\b|\bsed -i\b|Set-Content|Out-File|\bcp\b|\bmv\b|>\s*[\w./]")
 EJECUTA = ("Edit", "Write", "MultiEdit", "NotebookEdit")
 
 NORMA = re.compile(
@@ -183,7 +184,7 @@ def ejecuta(e):
         if isinstance(b, dict) and b.get("type") == "tool_use":
             if b.get("name") in EJECUTA:
                 return True
-            if b.get("name") in ("Bash", "PowerShell") and GIT_COMMIT.search(str((b.get("input") or {}).get("command", ""))):
+            if b.get("name") in ("Bash", "PowerShell") and ESCRIBE_CONSOLA.search(str((b.get("input") or {}).get("command", ""))):
                 return True
     return False
 
@@ -202,11 +203,11 @@ def pide_permiso(eventos, ultimo=None):
     Un turno sin cambios (la estrategia del principio, 0.2) puede acabar pidiendo su visto bueno."""
     if not any(ejecuta(e) for e in eventos):
         return False
-    lineas = [l for l in (ultimo or ultimo_texto(eventos)).strip().splitlines() if l.strip()]
-    final = lineas[-1].strip() if lineas else ""
-    if not final.endswith("?"):
-        return False
-    return bool(PERMISO.search(final)) and not SOLO_ELLA.search(final)
+    lineas = [re.sub(r"[*_`>#\s]+$|^[*_`>#\-\s]+", "", l) for l in (ultimo or ultimo_texto(eventos)).splitlines()]
+    for final in [l for l in lineas if l][-3:]:
+        if final.endswith("?") and PERMISO.search(final) and not SOLO_ELLA.search(final):
+            return True
+    return False
 
 
 def main():
