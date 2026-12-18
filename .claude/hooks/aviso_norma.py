@@ -1,5 +1,7 @@
 """Disparador Stop de Claude Code: avisa si Almudena da una norma y no se escribe en ningún sitio,
-y si un turno que ya está ejecutando acaba pidiéndole permiso para un paso de su orden (norma estricta, 16/12/2026).
+si se envía algo por WhatsApp sin dejar el chat como no leído (0.3a, 18/12/2026),
+y si un turno que ya está ejecutando acaba pidiéndole permiso para un paso de su orden (grupo 1, 0.2; 16 y 17/12/2026).
+Deja pasar lo que solo puede ella y los avisos de riesgo que llevan sus tres partes: motivo, opción mejor y lo que se hace mientras.
 
 Lee el JSON que Claude Code manda por la entrada estándar. Si en el turno que acaba hay un mensaje suyo
 con pinta de norma y después no se tocó ningún sitio de guardado, contesta {"decision":"block","reason":...};
@@ -19,11 +21,11 @@ MOTIVO = (
 )
 
 MOTIVO_PERMISO = (
-    "Has terminado preguntándole permiso para un paso que hace falta para su orden. Norma estricta "
-    "(Almudena, 16/12/2026; holding-sistema/INSTRUCCIONES.md 0.2): si la única respuesta que deja terminar su orden "
-    "es sí, es sí. Hazlo y sigue hasta terminar, sin preguntar. Si de verdad es de lo que solo puede ella "
-    "(dinero, publicar o enviar, borrar sin copia, claves, altas, permisos o un choque con una formación), "
-    "contesta solo «Es de lo que solo puede ella»."
+    "Has terminado preguntándole permiso para un paso que hace falta para su orden (grupo 1; "
+    "holding-sistema/INSTRUCCIONES.md 0.2): si la única respuesta que deja terminar su orden es sí, es sí. "
+    "Hazlo y sigue hasta terminar, sin preguntar. Si de verdad es de lo que solo puede ella "
+    "(dinero, publicar o enviar, borrar sin copia, claves, altas o permisos), contesta solo «Es de lo que solo puede ella». "
+    "Si es un aviso de riesgo, dáselo con sus tres partes: el motivo, la opción mejor y lo que haces mientras contesta."
 )
 # Pregunta de permiso para seguir: «¿quieres que…?», «¿lo fusiono?», «¿sigo?»…
 PERMISO = re.compile(
@@ -39,8 +41,23 @@ SOLO_ELLA = re.compile(
     r"|estrategia|visto bueno",
     re.I,
 )
+# Aviso de riesgo (0.2, grupo 3): lleva las tres partes, en cualquier orden, en el último mensaje.
+RIESGO_MOTIVO = re.compile(r"\b(porque|motivo|riesgo|peligro|pone en juego)\b", re.I)
+RIESGO_OPCION = re.compile(r"opci[oó]n mejor|mejor opci[oó]n|\brecomiendo\b|\brecomendaci[oó]n\b|\bmi consejo\b", re.I)
+RIESGO_MIENTRAS = re.compile(r"\bmientras\b", re.I)
 ESCRIBE_CONSOLA = re.compile(r"\bgit\b[^|;&\n]*\b(commit|push|merge)\b|\bgh pr (create|merge)\b|\bsed -i\b|Set-Content|Out-File|\bcp\b|\bmv\b|>\s*[\w./]")
 EJECUTA = ("Edit", "Write", "MultiEdit", "NotebookEdit")
+
+MOTIVO_WHATSAPP = (
+    "Has enviado algo por WhatsApp y el chat no ha quedado marcado como no leído (holding-sistema/INSTRUCCIONES.md 0.3a; "
+    "Almudena, 18/12/2026). Pulsa Escape para cerrar el chat y pega en javascript_tool "
+    "almudena-gazquez-sistema/Automatizacion/whatsapp/marcar_no_leido.js con el nombre del chat; tiene que decir «OK no leído». "
+    "Si en realidad no enviaste nada (solo leíste o buscaste), contesta solo «No envié nada»."
+)
+CHROME = "mcp__claude-in-chrome__"
+# Envío: Intro en el cuadro del mensaje o un clic cuyo resumen dice que envía.
+ENVIA = re.compile(r"\benv(í|i)(a|o|ar)\b|\bsend", re.I)
+NO_LEIDO = re.compile(r"no le(í|i)do|marcar_no_leido|unread", re.I)
 
 NORMA = re.compile(
     r"\b(a partir de ahora|de ahora en adelante|desde ahora|de aqu[ií] en adelante|en adelante"
@@ -203,11 +220,40 @@ def pide_permiso(eventos, ultimo=None):
     Un turno sin cambios (la estrategia del principio, 0.2) puede acabar pidiendo su visto bueno."""
     if not any(ejecuta(e) for e in eventos):
         return False
-    lineas = [re.sub(r"[*_`>#\s]+$|^[*_`>#\-\s]+", "", l) for l in (ultimo or ultimo_texto(eventos)).splitlines()]
+    texto = ultimo or ultimo_texto(eventos)
+    if RIESGO_MOTIVO.search(texto) and RIESGO_OPCION.search(texto) and RIESGO_MIENTRAS.search(texto):
+        return False  # aviso de riesgo con sus tres partes: vale
+    lineas = [re.sub(r"[*_`>#\s]+$|^[*_`>#\-\s]+", "", l) for l in texto.splitlines()]
     for final in [l for l in lineas if l][-3:]:
         if final.endswith("?") and PERMISO.search(final) and not SOLO_ELLA.search(final):
             return True
     return False
+
+
+def bloques_chrome(eventos):
+    for e in eventos:
+        if e.get("type") != "assistant":
+            continue
+        contenido = (e.get("message") or {}).get("content")
+        for b in contenido if isinstance(contenido, list) else []:
+            if isinstance(b, dict) and b.get("type") == "tool_use" and str(b.get("name", "")).startswith(CHROME):
+                yield b.get("input") or {}
+
+
+def whatsapp_sin_no_leido(eventos):
+    """True si en el turno se envió algo en WhatsApp Web y después nada lo marcó como no leído (0.3a)."""
+    entradas = list(bloques_chrome(eventos))
+    if not any("whatsapp" in json.dumps(x, ensure_ascii=False).lower() for x in entradas):
+        return False
+    ultimo_envio = None
+    for i, x in enumerate(entradas):
+        tecla = x.get("action") == "key" and str(x.get("text", "")).strip().lower() in ("return", "enter")
+        clic = x.get("action") in ("left_click", "double_click") and ENVIA.search(str(x.get("action_summary", "")))
+        if tecla or clic:
+            ultimo_envio = i
+    if ultimo_envio is None:
+        return False
+    return not any(NO_LEIDO.search(json.dumps(x, ensure_ascii=False)) for x in entradas[ultimo_envio + 1:])
 
 
 def main():
@@ -219,6 +265,8 @@ def main():
     eventos = turno_actual(todos)
     if hay_norma_sin_guardar(eventos, ruta):
         sys.stdout.write(json.dumps({"decision": "block", "reason": MOTIVO}))
+    elif whatsapp_sin_no_leido(eventos):
+        sys.stdout.write(json.dumps({"decision": "block", "reason": MOTIVO_WHATSAPP}))
     elif pide_permiso(eventos, datos.get("last_assistant_message") or ultimo_texto(todos)):
         sys.stdout.write(json.dumps({"decision": "block", "reason": MOTIVO_PERMISO}))
 
