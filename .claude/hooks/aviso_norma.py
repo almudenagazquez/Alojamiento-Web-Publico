@@ -1,6 +1,11 @@
 """Disparador Stop de Claude Code: avisa si Almudena da una norma y no se escribe en ningún sitio,
 si se envía algo por WhatsApp sin dejar el chat como no leído (0.3a, 18/12/2026),
 y si un turno que ya está ejecutando acaba pidiéndole permiso para un paso de su orden (grupo 1, 0.2; 16 y 17/12/2026).
+También repasa el último mensaje (`repasar`, «normas a programas 1/5», 24/12/2026): código o comandos sin que los pida,
+un archivo sin su ruta entera, pedirle que copie o traiga algo de otro chat, un PDF que no ha pedido y el IVA en una pieza.
+Y las tres de «Plazos, estados y relevos, comprobados» (0.5, encargo 847): un plazo a ojo, un «sigue en el chat X» sin comprobar
+y pararse a esperar que ella lance algo que su orden ya cubría (`sin_comprobar`).
+Y «Primero, la pregunta que te conviene» (0.2b, encargo 929): pide un trabajo nuevo y la respuesta no trae esas líneas (`falta_pregunta`).
 Deja pasar lo que solo puede ella y los avisos de riesgo que llevan sus tres partes: motivo, opción mejor y lo que se hace mientras.
 
 Lee el JSON que Claude Code manda por la entrada estándar. Si en el turno que acaba hay un mensaje suyo
@@ -256,6 +261,194 @@ def whatsapp_sin_no_leido(eventos):
     return not any(NO_LEIDO.search(json.dumps(x, ensure_ascii=False)) for x in entradas[ultimo_envio + 1:])
 
 
+# Repaso del último mensaje (0.3b y 0.4; 24/12/2026). Cada aviso se calla si ella ha hablado de eso en el turno.
+CODIGO = re.compile(
+    r"^[ \t]*```[ \t]*(?i:python|py|bash|sh|shell|zsh|powershell|ps1|cmd|bat|js|javascript|ts|typescript|jsx|tsx|json|ya?ml|toml|html|css|sql|diff)\b"
+    r"|^[ \t]*(\$ |PS [A-Z]:\\|>>> )?(git (add|commit|push|pull|merge|checkout|fetch|status)|gh (pr|run|api|auth|repo)|npm (run|i|install)|npx"
+    r"|pip install|winget|claude (update|mcp|login)|python3? \S+\.py)\b"
+    r"|`(git|gh|npm|npx|pip|python3?|winget) \S+ [^`\n]+`|^(diff --git |@@ -\d)", re.M)
+PIDE_CODIGO = re.compile(r"c[oó]digo|comando|script|terminal|consola|powershell|\bbash\b|\b(el|un|este|ese) (prompt|programa)\b|\bgit\b|\bjson\b|\bhtml\b", re.I)
+DOCUMENTO = r"[^`*«»\"“”()\[\]|<>\n]{1,120}\.(?:pdf|docx?|xlsx?|pptx?|png|jpe?g|mp4|mov|mp3|wav|zip)"
+SIN_RUTA = re.compile(r"(?:`|«|\*\*|\"|“)" + DOCUMENTO + r"(?:`|»|\*\*|\"|”)", re.I)
+CON_RUTA = re.compile(r"https?:|\]\(|\b[A-Z]:[\\/]|\\\\", re.I)  # con enlace o con la ruta desde la unidad
+OTRO_CHAT = re.compile(
+    r"\b(copia y pega|c[oó]pia(me|lo|la|los|las|melo)|copiar(me|lo|la)?|p[eé]ga(me|lo|la|los|las|melo)|pegar(me|lo|la)?|me copias|me pegas|copies|pegues"
+    r"|tr[aá]e(me|lo|la|melo)|traigas|p[aá]sa(me|melo)|dime|cu[eé]ntame)\b"
+    r"[^.\n]{0,80}\b(otr[oa]s? (chat|conversaci[oó]n|sesi[oó]n)|(en|al) (un )?(chat nuevo|nuevo chat)|(el|del|al) chat (de|que|«))"
+    r"|\bdel otro chat\b[^.\n]{0,40}\b(tr[aá]e|c[oó]pia|p[eé]ga|p[aá]sa)me\b", re.I)
+DE_WHATSAPP = re.compile(r"whatsapp|\bgrupo\b", re.I)  # un mensaje que solo puede mandar ella no es de otro chat de Claude
+IVA = re.compile(r"(€|\beuros?)\W{0,3}(\+|\bm[aá]s|\bsin|\bcon)\s*(el\s+)?(\d+\s*%\s*(de\s+)?)?IVA\b|\bIVA\s+(incl|aparte|no incl)", re.I)
+HABLA_IVA = re.compile(r"\bIVA\b|factura|impuesto|hacienda|gestor", re.I)
+
+MOTIVO_REPASO = (
+    "Tu último mensaje a Almudena %s. Mándale solo esa parte corregida, corta y sin repetir el resto. "
+    "Si aquí la norma no se aplica, contesta solo «Está bien así»."
+)
+AVISOS_REPASO = {
+    "codigo": "lleva código o comandos y ella no los ha pedido (0.4): cuéntalo con palabras, qué se ha hecho y qué ha salido",
+    "ruta": "nombra un archivo sin su ruta entera ni enlace (0.4): ponle la ruta completa como ella la ve, o el enlace directo",
+    "otro_chat": "le pide copiar o traer algo de otro chat (0.4): léelo o búscalo tú",
+    "pdf": "le manda un PDF que no ha pedido (0.4): la respuesta va en el chat; el PDF, solo si lo pide o es un documento para un cliente",
+    "plazo": "da un plazo en horas o días sin decir que es una estimación y de dónde sale (0.5): compruébalo en la fuente real, o di que es estimación, por qué, y separa el trabajo de las esperas",
+    "relevo": "dice que algo sigue o está en marcha en otro chat sin haberlo comprobado después de abrirlo (0.5): mira la lista de chats y, si no existe, ábrelo",
+    "espera": "se para esperando que ella lance algo que su orden ya cubría (0.2 y 0.6): hazlo y sigue hasta terminar, salvo lo que necesita su ok (0.3a: gastar, publicar, enviar o borrar)",
+    "pregunta": "no trae la pregunta que le conviene y ella ha pedido un trabajo nuevo (0.2b): dale tres líneas, qué ha pedido, cuál es la pregunta que le conviene y por qué lleva a un resultado mejor, o una sola diciendo que su pregunta ya es la buena; si la nueva cambia el resultado, para y espera a que ella elija",
+    "iva": "menciona el IVA junto a un precio (0.3b): el precio va limpio («40 €»), sin nombrar el IVA",
+}
+
+
+# Plazos, estados y relevos, comprobados (0.5; Almudena, 17/12/2026; encargo 847)
+CANTIDAD = r"(?:\d+(?:[.,]\d+)?|una?|dos|tres|cuatro|cinco|seis|siete|ocho|nueve|diez|doce|quince|media|(?:un )?par de)"
+PLAZO = re.compile(  # solo lo que promete Claude: ni el pasado («tardó») ni los días que faltan para una fecha
+    r"\b(?:tardar[eé]|tardar[aá]n?|tardaremos|tardo|tarda|(?:me |nos )?llevar[aá]n?|me lleva|faltan?|quedan?|necesit(?:o|ar[eé]|amos)|calculo"
+    r"|estar[aá]n?|(?:lo |la |los |las )(?:tienes|tendr[aá]s)|tendr[eé]|(?:lo |la )?(?:termino|terminar[eé]|acabo|acabar[eé])|list[oa]s?|pasos? [\d y,a-]+[,:]?)"
+    r"(?:\s+(?!(?:no|hace|cada|durante|disponibles?|desde)\b)\w+){0,3}?\s+" + CANTIDAD
+    + r"(?:\s*(?:-|–|a|o|y)\s*" + CANTIDAD + r")?\s*(?:h|horas?|d[ií]as?|semanas?)\b(?!\s+(?:para (?:el|la|los|las|que)|hasta|de (?:prueba|plazo|garant[ií]a|grabaci[oó]n))\b)", re.I)
+MARCAS = re.compile(r"[*_~≈]+")
+ESTIMA = re.compile(r"\bestima\w*", re.I)
+DE_DONDE = re.compile(r"\bporque\b|\bya que\b|\bsale de\b|\bseg[uú]n\b|\bmedid[oa]s?\b|\ba partir de\b|\bbasad[oa]\b|\blo que (tard|llev)\w+", re.I)
+RELEVO = re.compile(
+    r"\b(?:sigue|seguir[aá]|contin[uú]a|continuar[aá])\b[^.\n]{0,40}\b(?:en|con) (?:el|un|otro) (?:nuevo )?chat\b"
+    r"|\b(?:chat|sesi[oó]n|relevo|continuaci[oó]n|encargo)\b[^.\n]{0,60}\bya est[aá]n? (?:en marcha|trabajando|arrancad[oa]|abiert[oa])"
+    r"|\bya est[aá]n? en marcha\b[^.\n]{0,40}\b(?:chat|sesi[oó]n|relevo|continuaci[oó]n)\b", re.I)
+ESPERA = re.compile(
+    r"\bcuando (?:quieras|me digas|t[uú] digas)\b[^.\n]{0,40}\b(?:dime|lanz\w+|arranc\w+|sigo|empiezo|contin[uú]o)\b"
+    r"|\b(?:dime|di|escr[ií]beme) [«\"“](?:lanza|sigue|adelante|arranca|contin[uú]a)"
+    r"|\bno l[oa]s? he (?:arrancado|lanzado)\b|\b(?:espero|a la espera de) (?:a )?que (?:l[oa]s? )?(?:lances|arranques|me digas)\b", re.I)
+ORDEN_TODO = re.compile(
+    r"\b(?:avanza|sigue|contin[uú]a|adelante) con todo\b|\bterm[ií]na(?:lo|la|los|las)? tod[oa]s?\b|\bhasta (?:el final|terminar(?:lo)?|acabar(?:lo)?)\b"
+    r"|\b(?:sigue|haz|termina|ejecuta) (?:con )?el encargo\b", re.I)
+# Con «sigue el encargo» a secas no se lanza la creación de un agente; con «avanza con todo», sí (0.6, 17/12/2026).
+SOLO_ENCARGO = re.compile(r"el encargo\b", re.I)
+# Esperar su visto bueno aquí es lo correcto (0.3a), además de SOLO_ELLA.
+CON_SU_OK = re.compile(r"campa[ñn]a|anuncio|\bmeta\b|\bsetter\b|\bleads?\b|\bcliente", re.I)
+LANZA_RELEVO = re.compile(r"\bpython\w*\s+\S*lanzar_relevo\.py(?![^|;&\n]*--prueba)")
+VE_CHATS = re.compile(r"(?:list_sessions|get_session)$")
+
+
+def usos(eventos):
+    for e in eventos:
+        contenido = (e.get("message") or {}).get("content") if e.get("type") == "assistant" else None
+        for b in contenido if isinstance(contenido, list) else []:
+            if isinstance(b, dict) and b.get("type") == "tool_use":
+                yield str(b.get("name", "")), b.get("input") or {}
+
+
+def chat_comprobado(eventos, todos):
+    """True si se miró la lista de chats después de abrir el último, o lo lanzó lanzar_relevo.py, que ya comprueba que arranca.
+    Si en la conversación no se ha abierto ninguno, solo vale haber mirado la lista en este turno."""
+    abierto = visto = False
+    for nombre, entrada in usos(todos):
+        if nombre.endswith("start_session"):
+            abierto, visto = True, False
+        elif LANZA_RELEVO.search(str(entrada.get("command", ""))):
+            abierto = visto = True
+        elif VE_CHATS.search(nombre):
+            visto = True
+    return visto if abierto else any(VE_CHATS.search(nombre) for nombre, _ in usos(eventos))
+
+
+def sin_comprobar(eventos, ultimo, todos):
+    """Plazo a ojo, relevo sin comprobar o espera innecesaria en el último mensaje, sin contar lo que va entre comillas."""
+    faltas, texto = [], MARCAS.sub("", ENTRECOMILLADO.sub("", ultimo))
+    if PLAZO.search(texto) and not (ESTIMA.search(texto) and DE_DONDE.search(texto)):
+        faltas.append("plazo")
+    if RELEVO.search(texto) and not chat_comprobado(eventos, todos):
+        faltas.append("relevo")
+    ordenes = [m.group() for m in map(ORDEN_TODO.search, map(mensaje_suyo, todos)) if m]
+    solo_encargo = all(SOLO_ENCARGO.search(o) for o in ordenes)
+    # Si le ha dado la pregunta que le conviene, esperar a que elija es lo que toca (0.2b).
+    if ordenes and not PREGUNTA_DADA.search(texto) and any(ESPERA.search(l) and not SOLO_ELLA.search(l) and not CON_SU_OK.search(l)
+                       and not (solo_encargo and "agente" in l.lower()) for l in ultimo.splitlines()):
+        faltas.append("espera")
+    return faltas
+
+
+# Primero, la pregunta que te conviene (0.2b; Almudena, 27/12/2026; encargo 929)
+# shortcut: solo un trabajo pedido con «un…» o «nuevo…»; «el mapa», «la estrategia» suelen ser algo en marcha. Ampliar si se escapan muchos.
+QUIERE = r"(?:vamos a|quiero|voy a querer|querr[ií]a|necesit(?:o|amos)|me gustar[ií]a|me encantar[ií]a|tienes que|tenemos que|puedes|podr[ií]as)"
+CREAR = (r"(?:cre(?:ar|es|emos)|hac(?:er|emos)|hag(?:as|amos)|gener(?:ar|es|emos)|mont(?:ar|es|emos)|dise[ñn](?:ar|es|emos)|prepar(?:ar|es|emos)"
+         r"|desarroll(?:ar|es|emos)|constru(?:ir|yas|yamos)|elabor(?:ar|es|emos))(?:me|nos|le|les)?")
+MANDA = r"(?:cr[eé]a|haz|gen[eé]ra|m[oó]nta|dis[eé][ñn]a|prep[aá]ra|desarr[oó]lla|constr[uú]ye|elab[oó]ra|escr[ií]be)(?:me|nos|le|les)?"
+OBRA = re.compile(
+    r"(?:(?<!si )(?<!no )\b" + QUIERE + r"\s+(?:(?!(?:si|no|saber)\b)\w+\s+){0,4}?" + CREAR
+    + r"|(?<!si )(?<!no )\b(?:quiero|necesit(?:o|amos)|querr[ií]a|me (?:creas|haces|generas|montas|preparas|dise[ñn]as))"
+    r"|(?:^|[.,;:!?¿¡\n]|\b(?:y|ahora|querido|favor|tambi[eé]n|vale|ok))\s*" + MANDA + r")"
+    r"\s+(?:(?:ya|ahora|tambi[eé]n|aqu[ií])\s+)?(?:(?:el|la|los|las)\s+)?(?:una?|unos|unas|otr[oa]|nuev[oa]s?)\s+(?:(?!(?:de|del|para|en|con|que|y|a)\b)[\w-]+\s+){0,2}?"
+    r"(estudio|mapa|agente|estrategia|producto|sistema|skill|programa|app|aplicaci[oó]n|plan|embudo|laboratorio|manual|formaci[oó]n|curso)(?:e?s)?\b", re.I)
+EN_MARCHA = re.compile(r"^\W*(sigue|contin[uú]a|termina|retoma)\b|\bencargo \d", re.I)
+ACEPTA = re.compile(r"^\W*(ok|s[ií]|vale|adelante|perfecto|hazlo|de acuerdo)\b", re.I)
+TRASPASO = re.compile(r"^\s*(Background \(from the session|Lee \S+[/\\]|(ejecuta|sigue|termina|haz)\b.{0,12}\bencargo \d)|\btraspaso\b", re.I)
+PREGUNTA_DADA = re.compile(r"\bpregunta\b[^.\n]{0,40}\b(conviene|buena|correcta|acertada|adecuada|bien (planteada|hecha|formulada))\b", re.I)
+
+
+def de_traspaso(todos):
+    """True si el chat lo abrió un traspaso, un encargo u otro chat, no una petición suya."""
+    for e in todos:
+        if e.get("type") == "user" and not e.get("isMeta"):
+            texto = BLOQUES_AJENOS.sub("", texto_de((e.get("message") or {}).get("content"))).strip()
+            if texto:
+                return bool(TRASPASO.search(texto)) or (e.get("origin") or {}).get("kind", "human") != "human"
+    return False
+
+
+def trabajo_nuevo(eventos, todos):
+    """True si en este turno pide un trabajo nuevo: ni contesta a una pregunta de Claude, ni acepta su propuesta, ni lo había pedido ya en el chat."""
+    if de_traspaso(todos):
+        return False
+    actuales, pedidos, previo = {id(e) for e in eventos}, set(), ""
+    for e in todos:
+        suyo = mensaje_suyo(e)
+        if suyo and len(suyo) <= LARGO_MAXIMO:
+            obras = {o.lower() for o in OBRA.findall(ENTRECOMILLADO.sub("", suyo))}
+            acepta = ACEPTA.search(suyo) and any(o in previo.lower() for o in obras)
+            if id(e) in actuales and obras - pedidos and not (acepta or EN_MARCHA.search(suyo) or "?" in previo[-3:]):
+                return True
+            pedidos |= obras
+        elif e.get("type") == "assistant":
+            previo = texto_de((e.get("message") or {}).get("content")).strip() or previo
+    return False
+
+
+def falta_pregunta(eventos, ultimo, todos):
+    dicho = [texto_de((e.get("message") or {}).get("content")) for e in eventos if e.get("type") == "assistant"]
+    return not any(PREGUNTA_DADA.search(MARCAS.sub("", t)) for t in dicho + [ultimo]) and trabajo_nuevo(eventos, todos)
+
+
+def pdf_enviado(eventos):
+    for e in eventos:
+        contenido = (e.get("message") or {}).get("content") if e.get("type") == "assistant" else None
+        for b in contenido if isinstance(contenido, list) else []:
+            if isinstance(b, dict) and b.get("type") == "tool_use" and b.get("name") == "SendUserFile":
+                if any(str(f).lower().endswith(".pdf") for f in (b.get("input") or {}).get("files") or []):
+                    return True
+    return False
+
+
+def repasar(eventos, ultimo, todos):
+    """Las normas de forma que se salta el último mensaje (claves de AVISOS_REPASO). Las de forma, solo si el turno lo abrió ella."""
+    suyos = "\n".join(filter(None, map(mensaje_suyo, eventos)))
+    faltas = sin_comprobar(eventos, ultimo, todos)  # también si el turno lo abrió un aviso: ahí se dicen los relevos
+    if not suyos:
+        return faltas
+    if CODIGO.search(ultimo) and not PIDE_CODIGO.search(suyos):
+        faltas.append("codigo")
+    lineas = ultimo.splitlines()
+    if any(SIN_RUTA.search(l) and not CON_RUTA.search(l) for l in lineas):
+        faltas.append("ruta")
+    if any(not re.search(r"\bno\b[^.;:\n]{0,20}$", l[:m.start()], re.I)
+           for l in lineas if not DE_WHATSAPP.search(l) for m in OTRO_CHAT.finditer(l)):
+        faltas.append("otro_chat")
+    hablado = "\n".join(filter(None, map(mensaje_suyo, todos)))
+    if pdf_enviado(eventos) and not re.search(r"\bpdf|documento|\bcliente", hablado, re.I) and not re.search(r"\bcliente", ultimo, re.I):
+        faltas.append("pdf")
+    if IVA.search(ultimo) and not HABLA_IVA.search(suyos):
+        faltas.append("iva")
+    if falta_pregunta(eventos, ultimo, todos):
+        faltas.append("pregunta")
+    return faltas
+
+
 def main():
     datos = json.loads(sys.stdin.buffer.read().decode("utf-8"))
     if datos.get("stop_hook_active"):  # ya avisó en este turno: sin esto entraría en bucle
@@ -267,8 +460,15 @@ def main():
         sys.stdout.write(json.dumps({"decision": "block", "reason": MOTIVO}))
     elif whatsapp_sin_no_leido(eventos):
         sys.stdout.write(json.dumps({"decision": "block", "reason": MOTIVO_WHATSAPP}))
-    elif pide_permiso(eventos, datos.get("last_assistant_message") or ultimo_texto(todos)):
-        sys.stdout.write(json.dumps({"decision": "block", "reason": MOTIVO_PERMISO}))
+    else:
+        ultimo = datos.get("last_assistant_message") or ultimo_texto(todos)
+        if pide_permiso(eventos, ultimo):
+            sys.stdout.write(json.dumps({"decision": "block", "reason": MOTIVO_PERMISO}))
+            return
+        faltas = repasar(eventos, ultimo, todos)
+        if faltas:
+            motivo = MOTIVO_REPASO % "; ".join(AVISOS_REPASO[f] for f in faltas)
+            sys.stdout.write(json.dumps({"decision": "block", "reason": motivo}))
 
 
 if __name__ == "__main__":
