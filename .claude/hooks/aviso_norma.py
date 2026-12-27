@@ -226,6 +226,8 @@ def pide_permiso(eventos, ultimo=None):
     if not any(ejecuta(e) for e in eventos):
         return False
     texto = ultimo or ultimo_texto(eventos)
+    if PREGUNTA_DADA.search(MARCAS.sub("", texto)):
+        return False  # le ha dado la pregunta que le conviene y espera a que elija (0.2b)
     if RIESGO_MOTIVO.search(texto) and RIESGO_OPCION.search(texto) and RIESGO_MIENTRAS.search(texto):
         return False  # aviso de riesgo con sus tres partes: vale
     lineas = [re.sub(r"[*_`>#\s]+$|^[*_`>#\-\s]+", "", l) for l in texto.splitlines()]
@@ -366,20 +368,24 @@ def sin_comprobar(eventos, ultimo, todos):
 
 # Primero, la pregunta que te conviene (0.2b; Almudena, 27/12/2026; encargo 929)
 # shortcut: solo un trabajo pedido con «un…» o «nuevo…»; «el mapa», «la estrategia» suelen ser algo en marcha. Ampliar si se escapan muchos.
-QUIERE = r"(?:vamos a|quiero|voy a querer|querr[ií]a|necesit(?:o|amos)|me gustar[ií]a|me encantar[ií]a|tienes que|tenemos que|puedes|podr[ií]as)"
+QUIERE = r"(?:vamos a|quiero|voy a querer|querr[ií]a|necesit(?:o|amos)|me gustar[ií]a|me encantar[ií]a|tienes que|tenemos que|hay que|habr[ií]a que|deber[ií]amos|deberemos|me vas a|te propongo que|puedes|podr[ií]as)"
 CREAR = (r"(?:cre(?:ar|es|emos)|hac(?:er|emos)|hag(?:as|amos)|gener(?:ar|es|emos)|mont(?:ar|es|emos)|dise[ñn](?:ar|es|emos)|prepar(?:ar|es|emos)"
          r"|desarroll(?:ar|es|emos)|constru(?:ir|yas|yamos)|elabor(?:ar|es|emos))(?:me|nos|le|les)?")
 MANDA = r"(?:cr[eé]a|haz|gen[eé]ra|m[oó]nta|dis[eé][ñn]a|prep[aá]ra|desarr[oó]lla|constr[uú]ye|elab[oó]ra|escr[ií]be)(?:me|nos|le|les)?"
 OBRA = re.compile(
     r"(?:(?<!si )(?<!no )\b" + QUIERE + r"\s+(?:(?!(?:si|no|saber)\b)\w+\s+){0,4}?" + CREAR
     + r"|(?<!si )(?<!no )\b(?:quiero|necesit(?:o|amos)|querr[ií]a|me (?:creas|haces|generas|montas|preparas|dise[ñn]as))"
-    r"|(?:^|[.,;:!?¿¡\n]|\b(?:y|ahora|querido|favor|tambi[eé]n|vale|ok))\s*" + MANDA + r")"
-    r"\s+(?:(?:ya|ahora|tambi[eé]n|aqu[ií])\s+)?(?:(?:el|la|los|las)\s+)?(?:una?|unos|unas|otr[oa]|nuev[oa]s?)\s+(?:(?!(?:de|del|para|en|con|que|y|a)\b)[\w-]+\s+){0,2}?"
+    r"|(?:^|[.,;:!?¿¡\n]|\b(?:y|ahora|querido|arquitecto|hola|favor|tambi[eé]n|vale|ok))\s*" + MANDA + r")"
+    r"\s+(?:(?:ya|ahora|tambi[eé]n|aqu[ií])\s+)?(?:(?:el|la|los|las)\s+)?(?:una?|unos|unas|otr[oa]|nuev[oa]s?)\s+(?:(?!(?:de|del|para|en|con|que|y|a|al|sobre|por|revisi[oó]n|copia|prueba|comprobaci[oó]n)\b)[\w-]+\s+){0,2}?"
     r"(estudio|mapa|agente|estrategia|producto|sistema|skill|programa|app|aplicaci[oó]n|plan|embudo|laboratorio|manual|formaci[oó]n|curso)(?:e?s)?\b", re.I)
+OBRAS = re.compile(r"(?<!si )(?<!no )\b" + QUIERE + r"\s+(?:(?!(?:si|no|saber)\b)\w+\s+){0,4}?" + CREAR
+                   + r"\s+(estudio|mapa|agente|estrategia|producto|sistema|skill|programa|app|embudo|curso)s\b", re.I)  # «quiero crear agentes para…»
 EN_MARCHA = re.compile(r"^\W*(sigue|contin[uú]a|termina|retoma)\b|\bencargo \d", re.I)
 ACEPTA = re.compile(r"^\W*(ok|s[ií]|vale|adelante|perfecto|hazlo|de acuerdo)\b", re.I)
-TRASPASO = re.compile(r"^\s*(Background \(from the session|Lee \S+[/\\]|(ejecuta|sigue|termina|haz)\b.{0,12}\bencargo \d)|\btraspaso\b", re.I)
-PREGUNTA_DADA = re.compile(r"\bpregunta\b[^.\n]{0,40}\b(conviene|buena|correcta|acertada|adecuada|bien (planteada|hecha|formulada))\b", re.I)
+TRASPASO = re.compile(r"^\s*(Background \(from the session|Lee \S+[/\\]|(ejecuta|sigue|termina|haz)\b.{0,12}\bencargo \d)|\btraspasos/", re.I)
+PREGUNTA_DADA = re.compile(
+    r"\b(?:pregunta|petici[oó]n)\b[^.\n]{0,40}\b(?:conviene|buena|correcta|acertada|adecuada|bien (?:planteada|hecha|formulada))\b"
+    r"|\bconviene\b[^.\n]{0,30}\bpregunta(?:r|rme)?\b|\bmejor pregunta\b", re.I)
 
 
 def de_traspaso(todos):
@@ -393,16 +399,18 @@ def de_traspaso(todos):
 
 
 def trabajo_nuevo(eventos, todos):
-    """True si en este turno pide un trabajo nuevo: ni contesta a una pregunta de Claude, ni acepta su propuesta, ni lo había pedido ya en el chat."""
+    """True si en este turno pide un trabajo nuevo: ni contesta a Claude sobre ese trabajo (pregunta o propuesta), ni lo había pedido ya en el chat."""
     if de_traspaso(todos):
         return False
     actuales, pedidos, previo = {id(e) for e in eventos}, set(), ""
     for e in todos:
         suyo = mensaje_suyo(e)
         if suyo and len(suyo) <= LARGO_MAXIMO:
-            obras = {o.lower() for o in OBRA.findall(ENTRECOMILLADO.sub("", suyo))}
-            acepta = ACEPTA.search(suyo) and any(o in previo.lower() for o in obras)
-            if id(e) in actuales and obras - pedidos and not (acepta or EN_MARCHA.search(suyo) or "?" in previo[-3:]):
+            limpio = ENTRECOMILLADO.sub("", suyo)
+            obras = {o.lower() for o in OBRA.findall(limpio) + OBRAS.findall(limpio)}
+            hablado = any(re.search(r"\b%s(e?s)?\b" % o, previo, re.I) for o in obras)  # Claude acababa de hablar de ese trabajo
+            contesta = hablado and (ACEPTA.search(suyo) or "?" in previo[-3:])
+            if id(e) in actuales and obras - pedidos and not (contesta or EN_MARCHA.search(suyo)):
                 return True
             pedidos |= obras
         elif e.get("type") == "assistant":
