@@ -388,20 +388,9 @@ PREGUNTA_DADA = re.compile(
     r"|\bconviene\b[^.\n]{0,30}\bpregunta(?:r|rme)?\b|\bmejor pregunta\b", re.I)
 
 
-def de_traspaso(todos):
-    """True si el chat lo abrió un traspaso, un encargo u otro chat, no una petición suya."""
-    for e in todos:
-        if e.get("type") == "user" and not e.get("isMeta"):
-            texto = BLOQUES_AJENOS.sub("", texto_de((e.get("message") or {}).get("content"))).strip()
-            if texto:
-                return bool(TRASPASO.search(texto)) or (e.get("origin") or {}).get("kind", "human") != "human"
-    return False
-
-
 def trabajo_nuevo(eventos, todos):
-    """True si en este turno pide un trabajo nuevo: ni contesta a Claude sobre ese trabajo (pregunta o propuesta), ni lo había pedido ya en el chat."""
-    if de_traspaso(todos):
-        return False
+    """True si en este turno pide un trabajo nuevo: ni contesta a Claude sobre ese trabajo (pregunta o propuesta), ni lo había pedido ya en el chat.
+    En los chats que abre otro chat, igual (Almudena, 27/12/2026: «actívalo también en los chats de continuación»); solo se salta la orden que los abre."""
     actuales, pedidos, previo = {id(e) for e in eventos}, set(), ""
     for e in todos:
         suyo = mensaje_suyo(e)
@@ -410,7 +399,7 @@ def trabajo_nuevo(eventos, todos):
             obras = {o.lower() for o in OBRA.findall(limpio) + OBRAS.findall(limpio)}
             hablado = any(re.search(r"\b%s(e?s)?\b" % o, previo, re.I) for o in obras)  # Claude acababa de hablar de ese trabajo
             contesta = hablado and (ACEPTA.search(suyo) or "?" in previo[-3:])
-            if id(e) in actuales and obras - pedidos and not (contesta or EN_MARCHA.search(suyo)):
+            if id(e) in actuales and obras - pedidos and not (contesta or EN_MARCHA.search(suyo) or TRASPASO.search(suyo)):
                 return True
             pedidos |= obras
         elif e.get("type") == "assistant":
