@@ -26,6 +26,7 @@
 .opc button:hover,.opc button:focus{border-color:var(--granate)}
 .paso .casilla{display:flex;gap:8px;align-items:flex-start;font-size:13px}
 .paso .aviso{color:var(--granate);font-weight:600}
+#sectores:not([hidden]){display:flex;flex-direction:column;gap:14px}
 .trampa{position:absolute;left:-9999px}
 </style>
 </head>
@@ -58,26 +59,33 @@
   <span class="n">¡Listo!</span>
   <h2>Importante: no te olvides de recoger tu regalo</h2><span class="hilo"></span>
   <p><a class="btn btn-oro" id="regalo" href="#" target="_blank" rel="noopener">QUIERO MI REGALO</a></p>
+  <div id="sectores" hidden>
+    <p>Elige el mapa de tu sector. Si el tuyo es otro, abre el que más se le parezca.</p>
+    <p><a class="btn btn-oro" href="/regalos/pdf/mapa-agentes-transporte.pdf" target="_blank" rel="noopener">TRANSPORTE</a></p>
+    <p><a class="btn btn-oro" href="/regalos/pdf/mapa-agentes-agroalimentario.pdf" target="_blank" rel="noopener">AGROALIMENTARIO</a></p>
+  </div>
   <p style="margin-top:18px">Y si quieres que mi equipo y yo miremos contigo, en una reunión de una hora, dónde se le van las horas a tu empresa y qué se puede automatizar primero, resérvala aquí:</p>
   <p><a class="btn btn-linea" id="reunion" href="/diagnostico/">Reservar la reunión →</a></p>
 </div>
 </div></section></main>
 <script>
 /* Instagram (SignalCore) → esta página → el CRM (hoja «Contactos», doPost de Automatizacion/crm_contactos.gs) → el regalo.
-   ?r=horas|calculadora|gerente &origen=mensaje-… Sin cookies. */
+   ?r=horas|calculadora|gerente|agentes &origen=mensaje-… Sin cookies. */
 (function () {
   var CRM = 'https://script.google.com/macros/s/AKfycbyxcY1EUWslVVwBHvDlNF6Yi-flPDYUwEsp6ok5SD_nq_03mL0C6gHCt66MzEctF7ODoQ/exec';
   var REGALOS = {
     horas: ['la checklist «Dónde pierde las horas tu empresa»', 'https://drive.google.com/file/d/1xL5Cz_APiATyHITZejw-GI7Qp6v4jOWA/view'],
     calculadora: ['la calculadora de horas y dinero perdidos', '/calculadora/?origen=regalo-calculadora'],
-    gerente: ['la guía «El impuesto invisible»', '/guia/El-impuesto-invisible.pdf']
+    gerente: ['la guía «El impuesto invisible»', '/guia/El-impuesto-invisible.pdf'],
+    agentes: ['el mapa de tu empresa con agentes de IA'] // sin enlace: un botón por sector (#sectores)
   };
   var q = new URLSearchParams(location.search);
   var r = REGALOS[q.get('r')] ? q.get('r') : 'calculadora';
   var o = q.get('origen');
   var origen = o && /^[a-z0-9-]{1,40}$/.test(o) ? o : 'web';
   document.getElementById('que').textContent = REGALOS[r][0];
-  document.getElementById('regalo').href = REGALOS[r][1];
+  if (REGALOS[r][1]) document.getElementById('regalo').href = REGALOS[r][1];
+  else { document.getElementById('regalo').parentNode.hidden = true; document.getElementById('sectores').hidden = false; }
   document.getElementById('reunion').href = '/diagnostico/?origen=regalo-' + r;
 
   var f = document.getElementById('f'), aviso = document.getElementById('aviso');
