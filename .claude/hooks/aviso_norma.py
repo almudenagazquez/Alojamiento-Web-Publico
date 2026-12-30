@@ -290,7 +290,7 @@ AVISOS_REPASO = {
     "codigo": "lleva código o comandos y ella no los ha pedido (0.4): cuéntalo con palabras, qué se ha hecho y qué ha salido",
     "ruta": "nombra un archivo sin su ruta entera ni enlace (0.4): ponle la ruta completa como ella la ve, o el enlace directo",
     "otro_chat": "le pide copiar o traer algo de otro chat (0.4): léelo o búscalo tú",
-    "pdf": "le manda un PDF que no ha pedido (0.4): la respuesta va en el chat; el PDF, solo si lo pide o es un documento para un cliente",
+    "pdf": "le manda un PDF que no ha pedido (0.4): la respuesta va en el chat; el PDF, solo si lo pide, si es un entregable de un cliente o de un agente de IA, o si es un contrato, una factura, una propuesta, un regalo, una guía para el público o un carrusel",
     "plazo": "da un plazo en horas o días sin decir que es una estimación y de dónde sale (0.5): compruébalo en la fuente real, o di que es estimación, por qué, y separa el trabajo de las esperas",
     "relevo": "dice que algo sigue o está en marcha en otro chat sin haberlo comprobado después de abrirlo (0.5): mira la lista de chats y, si no existe, ábrelo",
     "espera": "se para esperando que ella lance algo que su orden ya cubría (0.2 y 0.6): hazlo y sigue hasta terminar, salvo lo que necesita su ok (0.3a: gastar, publicar, enviar o borrar)",
@@ -412,6 +412,11 @@ def falta_pregunta(eventos, ultimo, todos):
     return not any(PREGUNTA_DADA.search(MARCAS.sub("", t)) for t in dicho + [ultimo]) and trabajo_nuevo(eventos, todos)
 
 
+# 0.4, «PDF, solo donde se usan» (30/12/2026). «Agente» a secas no basta: también son agentes los ayudantes de Claude.
+PDF_PERMITIDO = re.compile(r"\bcliente|\bcontrato|\bfactura|\bpropuesta|\bregalo|\bguía|\bcarrusel|"
+                           r"\b(?:manual(?:es)?|mapas?|estudios?|textos?)\b[^\n]{0,80}\bagente|\bagentes?\b[^\n]{0,80}\b(?:manual(?:es)?|mapas?|estudios?|textos?)\b", re.I)
+
+
 def pdf_enviado(eventos):
     for e in eventos:
         contenido = (e.get("message") or {}).get("content") if e.get("type") == "assistant" else None
@@ -437,7 +442,7 @@ def repasar(eventos, ultimo, todos):
            for l in lineas if not DE_WHATSAPP.search(l) for m in OTRO_CHAT.finditer(l)):
         faltas.append("otro_chat")
     hablado = "\n".join(filter(None, map(mensaje_suyo, todos)))
-    if pdf_enviado(eventos) and not re.search(r"\bpdf|documento|\bcliente", hablado, re.I) and not re.search(r"\bcliente", ultimo, re.I):
+    if pdf_enviado(eventos) and not re.search(r"\bpdf|documento|\bcliente", hablado, re.I) and not PDF_PERMITIDO.search(ultimo):
         faltas.append("pdf")
     if IVA.search(ultimo) and not HABLA_IVA.search(suyos):
         faltas.append("iva")
