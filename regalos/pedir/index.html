@@ -26,6 +26,7 @@
 .opc button:hover,.opc button:focus{border-color:var(--granate)}
 .paso .casilla{display:flex;gap:8px;align-items:flex-start;font-size:13px}
 .paso .aviso{color:var(--granate);font-weight:600}
+#sectores:not([hidden]){display:flex;flex-direction:column;gap:14px}
 .trampa{position:absolute;left:-9999px}
 </style>
 </head>
@@ -58,7 +59,7 @@
   <span class="n">¡Listo!</span>
   <h2>Importante: no te olvides de recoger tu regalo</h2><span class="hilo"></span>
   <p><a class="btn btn-oro" id="regalo" href="#" target="_blank" rel="noopener">QUIERO MI REGALO</a></p>
-  <div class="paso" id="sectores" hidden>
+  <div id="sectores" hidden>
     <p>Elige el mapa de tu sector. Si el tuyo es otro, abre el que más se le parezca.</p>
     <p><a class="btn btn-oro" href="/regalos/pdf/mapa-agentes-transporte.pdf" target="_blank" rel="noopener">TRANSPORTE</a></p>
     <p><a class="btn btn-oro" href="/regalos/pdf/mapa-agentes-agroalimentario.pdf" target="_blank" rel="noopener">AGROALIMENTARIO</a></p>
